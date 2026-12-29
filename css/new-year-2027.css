@@ -1,0 +1,269 @@
+/* ==========================================================================
+   NEW YEAR 2027 — FESTIVAL THEME MODULE
+   Remove this file and its index.html link to uninstall the visual layer.
+   Main site palette, layout and component styles are intentionally untouched.
+   ========================================================================== */
+
+:root {
+  --ny27-gold: #d8bc82;
+  --ny27-gold-soft: rgba(216, 188, 130, .16);
+  --ny27-ink: rgba(8, 11, 18, .94);
+  --ny27-line: rgba(216, 188, 130, .28);
+}
+
+.ny27-banner {
+  position: relative;
+  z-index: 11;
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 24px);
+  padding: 8px 48px 8px 18px;
+  border-bottom: 1px solid var(--ny27-line);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(216, 188, 130, .11), transparent 60%),
+    linear-gradient(90deg, rgba(13, 20, 36, .98), var(--ny27-ink), rgba(13, 20, 36, .98));
+  color: var(--white, #edf3ff);
+  text-align: center;
+  isolation: isolate;
+}
+
+.ny27-banner::before,
+.ny27-banner::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--ny27-gold);
+  transform: translateY(-50%) rotate(45deg);
+  opacity: .8;
+  pointer-events: none;
+}
+
+.ny27-banner::before { left: 18px; }
+.ny27-banner::after { right: 44px; }
+
+.ny27-banner__message {
+  margin: 0;
+  color: #e7d7b5;
+  font: 500 10px/1.5 var(--mono, "JetBrains Mono", monospace);
+  letter-spacing: .09em;
+}
+
+.ny27-banner__message span {
+  color: #c6cddd;
+  font-family: var(--thai, "IBM Plex Sans Thai", sans-serif);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-left: 7px;
+}
+
+.ny27-banner__countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ny27-gold);
+  font: 500 9px/1 var(--mono, "JetBrains Mono", monospace);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+
+.ny27-banner__countdown-label {
+  color: rgba(237, 243, 255, .55);
+  font-size: 8px;
+  letter-spacing: .09em;
+}
+
+.ny27-banner__close {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(216, 188, 130, .23);
+  border-radius: 50%;
+  background: rgba(8, 11, 18, .32);
+  color: #c8b487;
+  font: 18px/1 var(--display, sans-serif);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+
+.ny27-banner__close:hover {
+  border-color: var(--ny27-gold);
+  background: rgba(216, 188, 130, .12);
+  color: #fff1d2;
+}
+
+#ny27-effects {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none !important;
+  touch-action: none;
+  user-select: none;
+  opacity: 1;
+  transition: opacity .25s ease;
+}
+
+#ny27-effects[hidden],
+html.ny27-off #ny27-effects {
+  display: none !important;
+}
+
+.ny27-theme-toggle {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 5px 12px 5px 8px;
+  border: 1px solid rgba(216, 188, 130, .35);
+  border-radius: 999px;
+  background: rgba(8, 11, 18, .88);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .26), inset 0 0 14px rgba(216, 188, 130, .035);
+  color: #e8ddc5;
+  font: 9px/1 var(--mono, "JetBrains Mono", monospace);
+  letter-spacing: .08em;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: border-color .2s ease, background .2s ease, transform .2s ease, opacity .2s ease;
+}
+
+.ny27-theme-toggle:hover {
+  transform: translateY(-2px);
+  border-color: rgba(216, 188, 130, .7);
+  background: rgba(17, 23, 35, .96);
+}
+
+.ny27-theme-toggle:focus-visible,
+.ny27-banner__close:focus-visible {
+  outline: 2px solid var(--ny27-gold);
+  outline-offset: 3px;
+}
+
+.ny27-theme-toggle__track {
+  position: relative;
+  width: 27px;
+  height: 16px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(216, 188, 130, .42);
+  border-radius: 999px;
+  background: rgba(216, 188, 130, .11);
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.ny27-theme-toggle__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #8b96a8;
+  box-shadow: 0 0 7px rgba(137, 150, 172, .28);
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.ny27-theme-toggle[aria-pressed="true"] .ny27-theme-toggle__track {
+  border-color: rgba(216, 188, 130, .8);
+  background: rgba(216, 188, 130, .23);
+}
+
+.ny27-theme-toggle[aria-pressed="true"] .ny27-theme-toggle__knob {
+  transform: translateX(11px);
+  background: var(--ny27-gold);
+  box-shadow: 0 0 9px rgba(216, 188, 130, .7);
+}
+
+.ny27-theme-toggle__state {
+  color: var(--ny27-gold);
+  min-width: 18px;
+  text-align: left;
+}
+
+html.ny27-off .ny27-banner {
+  display: none !important;
+}
+
+html.ny27-off .ny27-theme-toggle {
+  border-color: rgba(137, 150, 172, .28);
+  color: #98a4b7;
+}
+
+html.ny27-off .ny27-theme-toggle__state {
+  color: #98a4b7;
+}
+
+@media (max-width: 600px) {
+  .ny27-banner {
+    min-height: 48px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    column-gap: 10px;
+    row-gap: 3px;
+    padding: 7px 42px 7px 28px;
+    text-align: left;
+  }
+
+  .ny27-banner::before { left: 12px; }
+  .ny27-banner::after { display: none; }
+
+  .ny27-banner__message {
+    width: 100%;
+    font-size: 9px;
+  }
+
+  .ny27-banner__message span {
+    margin-left: 4px;
+    font-size: 10px;
+  }
+
+  .ny27-banner__countdown {
+    gap: 5px;
+    font-size: 8px;
+  }
+
+  .ny27-banner__countdown-label {
+    font-size: 7px;
+  }
+
+  .ny27-banner__close {
+    right: 9px;
+  }
+
+  .ny27-theme-toggle {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    min-height: 35px;
+    gap: 7px;
+    padding-right: 9px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ny27-banner__close,
+  .ny27-theme-toggle,
+  .ny27-theme-toggle__track,
+  .ny27-theme-toggle__knob,
+  #ny27-effects {
+    transition-duration: .01ms !important;
+  }
+}
