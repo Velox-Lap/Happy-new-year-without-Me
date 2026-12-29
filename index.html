@@ -52,6 +52,10 @@
         <button class="icon-button" id="sound-toggle" type="button" aria-label="Turn sound on" aria-pressed="false" title="Sound off">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="m17 9 4 6m0-6-4 6"/></svg>
         </button>
+        <label class="volume-wrap" for="sound-volume">
+          <span class="sr-only">Sound volume</span>
+          <input id="sound-volume" class="volume-control" type="range" min="0" max="100" value="22" aria-label="Sound volume">
+        </label>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
       </div>
     </header>
@@ -173,6 +177,7 @@
         </div>
         <div class="mission-intro reveal"><span class="mission-orbit" aria-hidden="true"></span><p>ไม่จำเป็นต้องมีแผนที่สมบูรณ์ตั้งแต่วันแรก ค่อย ๆ เลือกสิ่งที่อยากลอง แล้วเติบโตไปในจังหวะของตัวเอง</p><span class="mono-label">YOUR YEAR / YOUR PACE</span></div>
         <div class="mission-grid" id="mission-grid"></div>
+        <p class="storage-note" id="mission-storage-note" aria-live="polite"></p>
         <div class="mission-bottom"><span class="mono-label">PROGRESS IS PERSONAL — NO DEADLINES ATTACHED</span><button class="text-button" id="reset-missions" type="button">RESET CHECKLIST ↺</button></div>
       </section>
 
