@@ -81,7 +81,7 @@ function runLab() {
     socket.binaryType = "blob";
     socket.onopen = () => {
       setStatus("running", "LIVE");
-      writeConsole("Python renderer connected. Streaming live frames at up to 10 FPS.");
+      writeConsole("Python renderer connected. Streaming live frames at up to 8 FPS.");
     };
     socket.onmessage = (event) => {
       if (event.data instanceof Blob) setFrame(event.data);
