@@ -89,9 +89,9 @@ test("the 3D ASCII gift is lazy-loaded in a sandboxed iframe", () => {
 
 test("embedded ASCII gift JavaScript parses without executing", () => {
   const giftSource = readFileSync(resolve("effects/ascii-gift-box.html"), "utf8");
-  const scriptMatch = giftSource.match(/<script>([\\s\\S]*?)<\\/script>/);
+  const scriptMatch = giftSource.match(/<script>([\s\S]*?)<\/script>/);
   assert.ok(scriptMatch, "Expected one inline animation script");
   assert.doesNotThrow(() => new Script(scriptMatch[1]));
   assert.doesNotMatch(giftSource, /<script[^>]+src=/i);
-  assert.doesNotMatch(giftSource, /\\b(fetch|XMLHttpRequest|WebSocket)\\s*\\(/);
+  assert.doesNotMatch(giftSource, /\b(fetch|XMLHttpRequest|WebSocket)\s*\(/);
 });
