@@ -21,6 +21,7 @@ from .sandbox import run_python
 SESSION_TTL_SECONDS = 12 * 60 * 60
 MAX_CONNECTIONS = 2
 MAX_STREAM_SECONDS = 30 * 60
+HEARTBEAT_TIMEOUT_SECONDS = 90
 active_connections = 0
 login_attempts: dict[str, list[float]] = {}
 
@@ -79,8 +80,8 @@ def _b64encode(value: bytes) -> str:
     return base64.urlsafe_b64encode(value).decode("ascii").rstrip("=")
 
 
-def _b64decode(value: str) -> bytes:
-    return base64.urlsafe_b64decode(value + "=" * (-len(value) % 4))
+def _b64decode(value: str) -> str:
+    return base64.urlsafe_b64decode(value + "=" * (-len(value) % 4)).decode("utf-8")
 
 
 def _issue_token() -> str:
@@ -101,17 +102,10 @@ def _valid_token(token: str) -> bool:
         )
         if not hmac.compare_digest(supplied_signature, expected_signature):
             return False
-        data = json.loads(_b64decode(payload))
+        data = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
         return isinstance(data.get("exp"), int) and int(time.time()) < data["exp"]
     except (ValueError, TypeError, KeyError, json.JSONDecodeError, HTTPException):
         return False
-
-
-def _require_bearer(request: Request) -> None:
-    header = request.headers.get("authorization", "")
-    scheme, _, token = header.partition(" ")
-    if scheme.lower() != "bearer" or not token or not _valid_token(token):
-        raise HTTPException(status_code=401, detail="Private Lab session expired or invalid")
 
 
 def _token_from_protocols(websocket: WebSocket) -> str | None:
@@ -130,6 +124,23 @@ def _login_rate_limited(ip: str) -> bool:
     return len(recent) >= 5
 
 
+async def _receive_heartbeats(websocket: WebSocket) -> None:
+    """Keep an active browser stream alive and reject unexpected client messages."""
+    while True:
+        try:
+            message = await asyncio.wait_for(
+                websocket.receive_text(),
+                timeout=HEARTBEAT_TIMEOUT_SECONDS,
+            )
+        except asyncio.TimeoutError:
+            await websocket.close(code=1001, reason="Heartbeat timeout")
+            return
+
+        if message != "ping":
+            await websocket.close(code=1008, reason="Unexpected client message")
+            return
+
+
 @app.get("/health")
 async def health():
     return {"status": "ok", "service": "new-year-exe-python-lab"}
@@ -144,6 +155,7 @@ async def info():
         "code_runner": "restricted-python-subset",
         "max_connections": MAX_CONNECTIONS,
         "session_ttl_seconds": SESSION_TTL_SECONDS,
+        "heartbeat_timeout_seconds": HEARTBEAT_TIMEOUT_SECONDS,
     }
 
 
@@ -173,7 +185,11 @@ async def create_session(payload: SessionRequest, request: Request):
 @app.post("/api/run")
 async def execute_code(payload: CodeRequest, request: Request):
     _require_origin(request.headers.get("origin"))
-    _require_bearer(request)
+    header = request.headers.get("authorization", "")
+    scheme, _, token = header.partition(" ")
+    if scheme.lower() != "bearer" or not token or not _valid_token(token):
+        raise HTTPException(status_code=401, detail="Private Lab session expired or invalid")
+
     try:
         result = await asyncio.to_thread(run_python, payload.code)
         return result
@@ -196,8 +212,11 @@ async def heart_stream(websocket: WebSocket):
         return
 
     active_connections += 1
+    heartbeat_task: asyncio.Task | None = None
     try:
         await websocket.accept(subprotocol="python-lab.v1")
+        heartbeat_task = asyncio.create_task(_receive_heartbeats(websocket))
+
         try:
             speed = float(websocket.query_params.get("speed", "0.8"))
         except ValueError:
@@ -212,6 +231,9 @@ async def heart_stream(websocket: WebSocket):
         connected_at = time.perf_counter()
 
         while time.perf_counter() - connected_at < MAX_STREAM_SECONDS:
+            if heartbeat_task.done():
+                await heartbeat_task
+                break
             started = time.perf_counter()
             jpeg = render_heart_frame(angle, frame)
             await websocket.send_bytes(jpeg)
@@ -230,4 +252,7 @@ async def heart_stream(websocket: WebSocket):
         except Exception:
             pass
     finally:
+        if heartbeat_task is not None:
+            heartbeat_task.cancel()
+            await asyncio.gather(heartbeat_task, return_exceptions=True)
         active_connections = max(0, active_connections - 1)
