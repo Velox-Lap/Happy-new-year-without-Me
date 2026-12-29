@@ -36,7 +36,7 @@ ALLOWED_ORIGINS = {
 
 
 class SessionRequest(BaseModel):
-    access_key: str = Field(min_length=1, max_length=256)
+    access_key: str = Field(min_length=16, max_length=256)
 
 
 class CodeRequest(BaseModel):
