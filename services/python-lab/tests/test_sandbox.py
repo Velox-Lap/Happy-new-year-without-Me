@@ -32,6 +32,8 @@ def test_supports_bounded_for_loop():
         "for i in range(3000):\n    print(i)\n",
         "math.__dict__\n",
         "exec('print(1)')\n",
+        "x = 'a' * 1000000000\n",
+        "x = 1000000\nfor i in range(50):\n    x = x * x\n",
     ],
 )
 def test_rejects_unsafe_or_unbounded_source(source):
