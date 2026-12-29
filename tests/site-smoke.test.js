@@ -61,3 +61,26 @@ test("the primary page title remains unique to the hero experience", () => {
   assert.match(html, /<h1 class="hero-year(?:\s|")/);
   assert.doesNotMatch(html, /<h1 class="boot-title"/);
 });
+
+
+test("the 3D ASCII gift is lazy-loaded in a sandboxed iframe", () => {
+  const giftPath = resolve("effects/ascii-gift-box.html");
+  const giftSource = readFileSync(giftPath, "utf8");
+  const license = readFileSync(resolve("third-party/ASCII-3D-Python-LICENSE.txt"), "utf8");
+  const mainSource = readFileSync(resolve("js/main.js"), "utf8");
+
+  assert.match(html, /id="open-ascii-gift"/);
+  assert.match(html, /id="ascii-gift-stage"[^>]*hidden/);
+  assert.match(html, /id="ascii-gift-iframe"/);
+  assert.match(html, /data-src="\.\/effects\/ascii-gift-box\.html"/);
+  assert.match(html, /sandbox="allow-scripts allow-downloads"/);
+  assert.match(mainSource, /function initializeAsciiGift/);
+  assert.match(mainSource, /frame\.setAttribute\("src", source\)/);
+  assert.match(mainSource, /frame\.setAttribute\("src", "about:blank"\)/);
+  assert.match(giftSource, /const FPS = 24/);
+  assert.match(giftSource, /prefers-reduced-motion/);
+  assert.match(giftSource, /document\.addEventListener\("visibilitychange"/);
+  assert.match(giftSource, /requestAnimationFrame/);
+  assert.match(license, /MIT License/);
+  assert.match(license, /Copyright \(c\) 2026 Nzsqh/);
+});
