@@ -11,6 +11,7 @@ import ast
 import contextlib
 import io
 import math
+import re
 
 MAX_CODE_LENGTH = 5000
 MAX_AST_NODES = 1200
@@ -147,6 +148,24 @@ class _Validator(ast.NodeVisitor):
             if not isinstance(node.right, ast.Constant) or not isinstance(node.right.value, (int, float)) or abs(node.right.value) > 12:
                 raise ValueError("Exponent must be a numeric constant between -12 and 12")
         self.generic_visit(node)
+
+    def visit_FormattedValue(self, node):
+        if node.conversion not in (-1, ord("s"), ord("r")):
+            raise ValueError("Unsupported f-string conversion")
+        if node.format_spec is not None:
+            if not isinstance(node.format_spec, ast.JoinedStr):
+                raise ValueError("Unsupported f-string format")
+            pieces = []
+            for item in node.format_spec.values:
+                if not isinstance(item, ast.Constant) or not isinstance(item.value, str):
+                    raise ValueError("Dynamic f-string formats are not supported")
+                pieces.append(item.value)
+            spec = "".join(pieces)
+            if spec and not re.fullmatch(r"\.[0-3][fFeEgG]", spec):
+                raise ValueError("F-string format width or precision is not allowed")
+        self.visit(node.value)
+        if node.format_spec is not None:
+            self.visit(node.format_spec)
 
     def visit_Constant(self, node):
         if isinstance(node.value, str) and len(node.value) > 1000:
