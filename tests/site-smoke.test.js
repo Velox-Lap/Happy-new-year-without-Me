@@ -95,3 +95,24 @@ test("embedded ASCII gift JavaScript parses without executing", () => {
   assert.doesNotMatch(giftSource, /<script[^>]+src=/i);
   assert.doesNotMatch(giftSource, /\b(fetch|XMLHttpRequest|WebSocket)\s*\(/);
 });
+
+
+test("Python-generated heart artwork is wired to a lazy image stage", () => {
+  const mainSource = readFileSync(resolve("js/main.js"), "utf8");
+  const pythonSource = readFileSync(resolve("tools/heart_art/render_heart.py"), "utf8");
+  const requirements = readFileSync(resolve("tools/heart_art/requirements.txt"), "utf8");
+  const workflow = readFileSync(resolve(".github/workflows/render-python-heart.yml"), "utf8");
+
+  assert.match(html, /id="open-python-heart"/);
+  assert.match(html, /id="python-heart-stage" hidden/);
+  assert.match(html, /data-src="\.\/assets\/heart-3d-languages\.png"/);
+  assert.match(mainSource, /function initializePythonHeartArt/);
+  assert.match(mainSource, /initializePythonHeartArt\(\);/);
+  assert.match(mainSource, /image\.setAttribute\("src", source\)/);
+  assert.match(pythonSource, /import numpy as np/);
+  assert.match(pythonSource, /import pygame/);
+  assert.match(pythonSource, /--render-only/);
+  assert.match(requirements, /numpy==2\.2\.6/);
+  assert.match(requirements, /pygame==2\.6\.1/);
+  assert.match(workflow, /tools\/heart_art\/render_heart\.py/);
+});
