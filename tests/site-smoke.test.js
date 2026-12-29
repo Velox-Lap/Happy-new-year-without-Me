@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { Script } from "node:vm";
 import { SITE_CONFIG } from "../js/config.js";
 
 const html = readFileSync(resolve("index.html"), "utf8");
@@ -83,4 +84,14 @@ test("the 3D ASCII gift is lazy-loaded in a sandboxed iframe", () => {
   assert.match(giftSource, /requestAnimationFrame/);
   assert.match(license, /MIT License/);
   assert.match(license, /Copyright \(c\) 2026 Nzsqh/);
+});
+
+
+test("embedded ASCII gift JavaScript parses without executing", () => {
+  const giftSource = readFileSync(resolve("effects/ascii-gift-box.html"), "utf8");
+  const scriptMatch = giftSource.match(/<script>([\\s\\S]*?)<\\/script>/);
+  assert.ok(scriptMatch, "Expected one inline animation script");
+  assert.doesNotThrow(() => new Script(scriptMatch[1]));
+  assert.doesNotMatch(giftSource, /<script[^>]+src=/i);
+  assert.doesNotMatch(giftSource, /\\b(fetch|XMLHttpRequest|WebSocket)\\s*\\(/);
 });
