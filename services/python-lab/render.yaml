@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: new-year-exe-python-lab
+    runtime: docker
+    rootDir: services/python-lab
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    plan: starter
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: ALLOWED_ORIGINS
+        value: https://new-year-exe-2027.vercel.app,https://new-year-exe-2027-velox19.vercel.app,https://new-year-exe-2027-git-main-velox19.vercel.app
