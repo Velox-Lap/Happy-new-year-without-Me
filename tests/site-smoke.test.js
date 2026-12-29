@@ -1,0 +1,48 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { SITE_CONFIG } from "../js/config.js";
+
+const html = readFileSync(resolve("index.html"), "utf8");
+
+test("required experience sections and local assets exist", () => {
+  const requiredIds = [
+    "boot-screen", "home", "countdown", "archive", "wishes",
+    "letter", "mission", "surprise", "final", "particle-canvas"
+  ];
+
+  requiredIds.forEach((id) => {
+    assert.match(html, new RegExp('id="' + id + '"'), "Missing section or element: " + id);
+  });
+
+  const localReferences = [...html.matchAll(/(?:src|href)="(\\.\\/[^"]+)"/g)];
+  localReferences.forEach((match) => {
+    assert.equal(existsSync(resolve(match[1])), true, "Missing local asset: " + match[1]);
+  });
+});
+
+test("HTML IDs are unique", () => {
+  const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(new Set(ids).size, ids.length, "Duplicate HTML id found");
+});
+
+test("New Year target is midnight Bangkok on 1 January 2027", () => {
+  assert.equal(Date.parse(SITE_CONFIG.targetISO), Date.UTC(2026, 11, 31, 17, 0, 0));
+  assert.equal(SITE_CONFIG.timezone, "Asia/Bangkok");
+  assert.equal(SITE_CONFIG.targetYear, 2027);
+});
+
+test("personal content has unique IDs and no invented archive entries", () => {
+  assert.deepEqual(SITE_CONFIG.memories, []);
+  const wishIds = SITE_CONFIG.wishes.map((wish) => wish.id);
+  const missionIds = SITE_CONFIG.missions.map((mission) => mission.id);
+  assert.equal(new Set(wishIds).size, wishIds.length);
+  assert.equal(new Set(missionIds).size, missionIds.length);
+  SITE_CONFIG.wishes.forEach((wish) => {
+    assert.ok(wish.title && wish.text);
+  });
+  SITE_CONFIG.missions.forEach((mission) => {
+    assert.ok(mission.title && mission.description && mission.action);
+  });
+});
