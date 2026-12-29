@@ -9,11 +9,11 @@ A cinematic, technology-inspired digital gift built with HTML, CSS and Vanilla J
 
 ## Live experience
 
-After GitHub Pages is enabled, the site is expected at:
+**Live production site:** https://new-year-exe-2027.vercel.app/
 
-https://velox-lap.github.io/Happy-new-year-without-Me/
+The Vercel project is linked to this GitHub repository and deploys from the main branch. New commits are published automatically after Vercel finishes its build.
 
-The repository contains a GitHub Actions Pages workflow at .github/workflows/pages.yml. Set **Settings → Pages → Build and deployment → Source → GitHub Actions** once to enable deployment. Every push to main can then publish the static site.
+GitHub Pages is also supported as an optional second host. To enable it, set **Settings → Pages → Build and deployment → Source → GitHub Actions**. Then open **Actions → Validate and Deploy NEW YEAR.EXE → Run workflow** and enable the **deploy_pages** input. The default push workflow validates the source without attempting a Pages publish.
 
 ## Features
 
