@@ -35,6 +35,11 @@ The repository contains a GitHub Actions Pages workflow at .github/workflows/pag
     ├── index.html
     ├── README.md
     ├── CUSTOMIZATION.md
+    ├── package.json
+    ├── tests/
+    │   ├── countdown.test.js
+    │   ├── storage.test.js
+    │   └── site-smoke.test.js
     ├── css/
     │   └── main.css
     ├── js/
@@ -54,6 +59,10 @@ No build step or package installation is required. Open index.html in a modern b
     python -m http.server 8000
 
 Then open http://localhost:8000.
+
+Run the dependency-free automated checks with:
+
+    npm test
 
 ## Customize
 
