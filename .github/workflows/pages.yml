@@ -7,33 +7,47 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
+  validate:
+    name: Validate source
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/checkout@v6
 
       - name: Check JavaScript syntax
         run: |
+          set -e
           for file in js/*.js; do
+            echo "Checking $file"
             node --check "$file"
           done
 
+  deploy:
+    name: Deploy site
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      # Enable GitHub Pages once in Repository Settings → Pages → Source → GitHub Actions.
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
       - name: Upload site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: .
 
