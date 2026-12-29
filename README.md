@@ -162,3 +162,19 @@ The Surprise section also contains a separate 9:16 heart visual generated from t
 - Run locally with `python tools/heart_art/render_heart.py --output assets/heart-3d-languages.png`. Add `--render-only` to skip opening the desktop preview window.
 
 The Python image is a still frame at the supplied fixed rotation angle. The separate ASCII gift remains the interactive browser animation.
+
+
+## Realtime Python Lab
+
+The Surprise section now links to a separate **Python Lab** page. Its browser UI connects to a Python 3.11 backend over WebSocket and displays continuously rendered 3D heart frames. The existing static Python-generated artwork and ASCII gift remain unchanged.
+
+Backend source: `services/python-lab/`.
+
+- FastAPI WebSocket endpoint streams JPEG frames from a NumPy/Pillow 3D renderer.
+- The runtime is a fixed renderer with bounded parameters, not an arbitrary Python code runner.
+- The service limits concurrent streams and accepts WebSocket connections only from configured website origins.
+- Deploy the backend separately using `services/python-lab/render.yaml`; Vercel continues serving the static website.
+- After the backend is deployed, set the service HTTPS origin in the `data-api-base` attribute on `python-lab.html`. The page converts HTTPS to WSS for the live stream.
+- Local setup and deployment details are in `services/python-lab/README.md`.
+
+The Python Lab button is available in the Surprise reveal. The backend URL is intentionally left unconfigured until the separate service has actually been deployed; the website will report this state rather than pretending a live runtime is connected.
