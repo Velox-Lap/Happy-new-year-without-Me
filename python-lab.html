@@ -28,9 +28,9 @@
       <form id="lab-auth-form" class="lab-auth-card">
         <span class="lab-kicker">RESTRICTED ACCESS</span>
         <h2 id="lab-lock-title">Private Lab Access</h2>
-        <p>Enter the shared access key to unlock the Python runtime.</p>
+        <p>Enter the shared access key (at least 16 characters) to unlock the Python runtime.</p>
         <label for="lab-access-key">ACCESS KEY</label>
-        <input id="lab-access-key" name="access_key" type="password" autocomplete="current-password" maxlength="256" required>
+        <input id="lab-access-key" name="access_key" type="password" autocomplete="current-password" minlength="16" maxlength="256" required>
         <button class="lab-button primary" id="lab-unlock" type="submit">UNLOCK PYTHON LAB</button>
         <div class="lab-auth-message" id="lab-auth-message" role="status" aria-live="polite">Access is restricted to invited users.</div>
       </form>
