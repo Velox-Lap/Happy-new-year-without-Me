@@ -16,14 +16,16 @@ test("required experience sections and local assets exist", () => {
     assert.match(html, new RegExp('id="' + id + '"'), "Missing section or element: " + id);
   });
 
-  const localReferences = [...html.matchAll(/(?:src|href)="(\\.\\/[^"]+)"/g)];
-  localReferences.forEach((match) => {
-    assert.equal(existsSync(resolve(match[1])), true, "Missing local asset: " + match[1]);
+  const localReferences = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
+    .map((match) => match[1])
+    .filter((reference) => reference.startsWith("./"));
+  localReferences.forEach((reference) => {
+    assert.equal(existsSync(resolve(reference)), true, "Missing local asset: " + reference);
   });
 });
 
 test("HTML IDs are unique", () => {
-  const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map((match) => match[1]);
+  const ids = [...html.matchAll(/id="([^"]+)"/g)].map((match) => match[1]);
   assert.equal(new Set(ids).size, ids.length, "Duplicate HTML id found");
 });
 
