@@ -387,3 +387,13 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   .header-actions { gap: 6px; }
   .site-footer { flex-wrap: wrap; }
 }
+
+
+/* Subtle color atmosphere follows the selected personal wish. */
+.wishes-section { transition: background 0.55s ease; }
+.wishes-section[data-active-wish="dreams"] { background: radial-gradient(ellipse at 50% 58%, rgba(75, 141, 255, .16), transparent 62%); }
+.wishes-section[data-active-wish="journey"] { background: radial-gradient(ellipse at 50% 58%, rgba(89, 225, 255, .12), transparent 62%); }
+.wishes-section[data-active-wish="happiness"] { background: radial-gradient(ellipse at 50% 58%, rgba(216, 188, 130, .13), transparent 62%); }
+.wishes-section[data-active-wish="strength"] { background: radial-gradient(ellipse at 50% 58%, rgba(146, 123, 255, .15), transparent 62%); }
+.wishes-section[data-active-wish="future"] { background: radial-gradient(ellipse at 50% 58%, rgba(72, 185, 164, .13), transparent 62%); }
+.wishes-section[data-active-wish="us"] { background: radial-gradient(ellipse at 50% 58%, rgba(230, 151, 187, .12), transparent 62%); }
