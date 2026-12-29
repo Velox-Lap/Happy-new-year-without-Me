@@ -43,3 +43,16 @@ test("theme countdown reads the site's configured Bangkok New Year target", () =
   assert.match(moduleSource, /Date\.now\(\)/);
   assert.match(moduleSource, /remaining\s*<=\s*0/);
 });
+
+
+test("core reveal content has a visible no-script fallback", () => {
+  assert.match(css, /\.reveal\s*\{[^}]*opacity:\s*1/s);
+  assert.match(css, /\.has-reveal-motion \.reveal:not\(\.is-visible\)/);
+  const main = readFileSync(resolve("js/main.js"), "utf8");
+  assert.match(main, /classList\.add\("has-reveal-motion"\)/);
+});
+
+test("theme controls retain touch-friendly minimum dimensions", () => {
+  assert.match(css, /\.ny27-theme-toggle\s*\{[^}]*min-height:\s*44px/s);
+  assert.match(css, /\.ny27-banner__close\s*\{[^}]*width:\s*32px/s);
+});
