@@ -5,7 +5,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
     SDL_VIDEODRIVER=dummy \
     SDL_AUDIODRIVER=dummy \
-    PYGAME_HIDE_SUPPORT_PROMPT=1
+    PYGAME_HIDE_SUPPORT_PROMPT=1 \
+    PORT=10000
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     fonts-noto-core fonts-noto-cjk fonts-dejavu-core \
@@ -19,5 +20,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY services/python-lab/app ./app
 COPY tools/heart_art/render_heart.py ./app/heart_engine.py
 
-EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+EXPOSE 10000
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port \${PORT:-10000} --proxy-headers"]
