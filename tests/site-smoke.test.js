@@ -115,4 +115,5 @@ test("Python-generated heart artwork is wired to a lazy image stage", () => {
   assert.match(requirements, /numpy==2\.2\.6/);
   assert.match(requirements, /pygame==2\.6\.1/);
   assert.match(workflow, /tools\/heart_art\/render_heart\.py/);
+  assert.equal(existsSync(resolve("assets/heart-3d-languages.png")), true, "Python workflow must commit the generated PNG");
 });
