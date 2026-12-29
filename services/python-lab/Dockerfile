@@ -21,4 +21,4 @@ COPY services/python-lab/app ./app
 COPY tools/heart_art/render_heart.py ./app/heart_engine.py
 
 EXPOSE 10000
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port \${PORT:-10000} --proxy-headers"]
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000} --proxy-headers"]
