@@ -173,7 +173,7 @@ Backend source: `services/python-lab/`.
 - FastAPI WebSocket endpoint streams JPEG frames from a NumPy/Pillow 3D renderer.
 - The runtime is a fixed renderer with bounded parameters, not an arbitrary Python code runner.
 - The service limits concurrent streams and accepts WebSocket connections only from configured website origins.
-- Deploy the backend separately using `services/python-lab/render.yaml`; Vercel continues serving the static website.
+- Deploy the backend separately using the repository-root `render.yaml`; Vercel continues serving the static website.
 - After the backend is deployed, set the service HTTPS origin in the `data-api-base` attribute on `python-lab.html`. The page converts HTTPS to WSS for the live stream.
 - Local setup and deployment details are in `services/python-lab/README.md`.
 
