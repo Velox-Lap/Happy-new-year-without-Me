@@ -59,6 +59,16 @@ GitHub Pages is also supported as an optional second host. To enable it, set **S
         └── workflows/
             └── pages.yml
 
+## Design system
+
+The site retains its original Cinematic Midnight identity. Shared CSS custom properties define the supporting-text contrast color, spacing scale, control radius, motion timing, tap target size and z-index layers. The original blue/cyan palette remains primary; champagne gold is reserved for the seasonal layer.
+
+Reveal animations are progressive enhancements: content stays visible unless the Intersection Observer is available and the runtime explicitly enables reveal motion. Reduced-motion users receive the non-animated presentation.
+
+## Quality checks
+
+Run `npm test` for the dependency-free regression suite. GitHub Actions validates JavaScript syntax and tests on pushes to `main` and pull requests targeting `main`. This automated suite does not replace real-device visual checks, assistive-technology testing or Lighthouse measurements.
+
 ## Run locally
 
 No build step or package installation is required. Open index.html in a modern browser, or serve the folder with any static HTTP server. For example, from the repository root:
