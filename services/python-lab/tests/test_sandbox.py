@@ -33,6 +33,7 @@ def test_supports_bounded_for_loop():
         "math.__dict__\n",
         "exec('print(1)')\n",
         "x = 'a' * 1000000000\n",
+        "print(f'{1:1000000000}')\n",
         "x = 1000000\nfor i in range(50):\n    x = x * x\n",
     ],
 )
