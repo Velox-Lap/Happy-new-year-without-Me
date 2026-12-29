@@ -58,6 +58,6 @@ test("navigation and memory dialog expose their accessible relationships", () =>
 });
 
 test("the primary page title remains unique to the hero experience", () => {
-  assert.match(html, /<h1 class="hero-year(?:\\s|")/);
+  assert.match(html, /<h1 class="hero-year(?:\s|")/);
   assert.doesNotMatch(html, /<h1 class="boot-title"/);
 });
