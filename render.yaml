@@ -3,8 +3,13 @@ services:
     name: new-year-exe-python-lab
     runtime: docker
     dockerfilePath: ./services/python-lab/Dockerfile
+    dockerContext: .
     healthCheckPath: /health
     plan: free
     envVars:
       - key: ALLOWED_ORIGINS
-        value: https://new-year-exe-2027.vercel.app,https://new-year-exe-2027-velox19.vercel.app,https://new-year-exe-2027-git-main-velox19.vercel.app
+        value: https://new-year-exe-2027.vercel.app
+      - key: PYTHON_LAB_ACCESS_KEY
+        sync: false
+      - key: PYTHON_LAB_SIGNING_SECRET
+        generateValue: true
