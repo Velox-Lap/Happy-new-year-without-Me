@@ -73,7 +73,7 @@ async def heart_stream(websocket: WebSocket):
     global active_connections
 
     origin = websocket.headers.get("origin")
-    if origin and origin not in ALLOWED_ORIGINS:
+    if not origin or origin not in ALLOWED_ORIGINS:
         await websocket.close(code=1008, reason="Origin not allowed")
         return
 
