@@ -21,6 +21,7 @@ const TOKEN_KEY = "ny27-python-lab-session";
 const SAMPLE_CODE = codeEditor.value;
 let socket = null;
 let objectUrl = null;
+let heartbeatTimer = 0;
 let stoppedByUser = false;
 let sessionToken = sessionStorage.getItem(TOKEN_KEY) || "";
 
@@ -62,8 +63,13 @@ function clearSession(message = "Session expired. Enter the access key again.") 
   authMessage.textContent = message;
   authInput.focus();
 }
+function stopHeartbeat() {
+  if (heartbeatTimer) window.clearInterval(heartbeatTimer);
+  heartbeatTimer = 0;
+}
 function stopStream(updateMessage = true) {
   stoppedByUser = true;
+  stopHeartbeat();
   if (socket) {
     const active = socket;
     socket = null;
@@ -128,16 +134,22 @@ function startStream() {
   socket.binaryType = "blob";
   socket.onopen = () => {
     setStatus("running", "LIVE");
+    stopHeartbeat();
+    heartbeatTimer = window.setInterval(() => {
+      if (socket && socket.readyState === WebSocket.OPEN) socket.send("ping");
+    }, 20000);
     writeConsole("Authenticated Python renderer connected. Streaming up to 8 FPS.");
   };
   socket.onmessage = (event) => {
     if (event.data instanceof Blob) setFrame(event.data);
   };
   socket.onerror = () => {
+    stopHeartbeat();
     setStatus("error", "CONNECTION ERROR");
     writeConsole("Could not reach the Python backend. Check the Render service and allowed origins.");
   };
   socket.onclose = (event) => {
+    stopHeartbeat();
     socket = null;
     runButton.disabled = false;
     stopButton.disabled = true;
@@ -198,6 +210,7 @@ resetCodeButton.addEventListener("click", () => {
 });
 window.addEventListener("pagehide", () => {
   stoppedByUser = true;
+  stopHeartbeat();
   if (socket) socket.close(1000, "Page closed");
   if (objectUrl) URL.revokeObjectURL(objectUrl);
 });
