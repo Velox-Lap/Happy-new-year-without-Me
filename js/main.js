@@ -389,15 +389,36 @@ function initializeMemories() {
     const description = document.createElement("p");
     description.textContent = memory.description || "";
 
+    let image = null;
+    if (typeof memory.image === "string" && memory.image.trim()) {
+      image = document.createElement("img");
+      image.src = memory.image;
+      image.alt = memory.imageAlt || memory.title || "Memory photograph";
+      image.loading = "lazy";
+      image.decoding = "async";
+    }
+
     const category = document.createElement("small");
     category.textContent = String(memory.category || "PERSONAL MOMENT").toUpperCase();
 
-    button.append(date, title, description, category);
+    if (image) button.append(date, image, title, description, category);
+    else button.append(date, title, description, category);
     button.addEventListener("click", () => {
       setText("#dialog-category", String(memory.category || "MEMORY ENTRY").toUpperCase());
       setText("#dialog-date", memory.date || "");
       setText("#dialog-title", memory.title || "Untitled memory");
       setText("#dialog-description", memory.description || "");
+      const dialogImage = $("#dialog-image");
+      if (dialogImage) {
+        dialogImage.hidden = !(typeof memory.image === "string" && memory.image.trim());
+        if (!dialogImage.hidden) {
+          dialogImage.src = memory.image;
+          dialogImage.alt = memory.imageAlt || memory.title || "Memory photograph";
+        } else {
+          dialogImage.removeAttribute("src");
+          dialogImage.alt = "";
+        }
+      }
       const note = $("#dialog-note");
       note.textContent = memory.note || "";
       note.hidden = !memory.note;
