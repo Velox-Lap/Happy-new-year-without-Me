@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 
 const html = readFileSync(resolve("index.html"), "utf8");
 const css = readFileSync(resolve("css/new-year-2027.css"), "utf8");
+const mainCss = readFileSync(resolve("css/main.css"), "utf8");
 const moduleSource = readFileSync(resolve("js/new-year-theme.js"), "utf8");
 
 test("festival enhancement is wired as a detachable module", () => {
@@ -46,8 +47,8 @@ test("theme countdown reads the site's configured Bangkok New Year target", () =
 
 
 test("core reveal content has a visible no-script fallback", () => {
-  assert.match(css, /\.reveal\s*\{[^}]*opacity:\s*1/s);
-  assert.match(css, /\.has-reveal-motion \.reveal:not\(\.is-visible\)/);
+  assert.match(mainCss, /Motion is opt-in:[\s\S]*?\.reveal\s*\{\s*opacity:\s*1/s);
+  assert.match(mainCss, /\.has-reveal-motion \.reveal:not\(\.is-visible\)/);
   const main = readFileSync(resolve("js/main.js"), "utf8");
   assert.match(main, /classList\.add\("has-reveal-motion"\)/);
 });
