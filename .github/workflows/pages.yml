@@ -23,10 +23,11 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           set -e
-          for file in js/*.js; do
+          for file in js/*.js tests/*.js; do
             echo "Checking $file"
             node --check "$file"
           done
+          npm test
 
   deploy:
     name: Deploy site
