@@ -48,3 +48,16 @@ test("personal content has unique IDs and no invented archive entries", () => {
     assert.ok(mission.title && mission.description && mission.action);
   });
 });
+
+
+test("navigation and memory dialog expose their accessible relationships", () => {
+  assert.match(html, /id="menu-toggle"[^>]*aria-controls="main-nav"/);
+  assert.match(html, /<nav[^>]*id="main-nav"/);
+  assert.match(html, /<dialog[^>]*aria-labelledby="dialog-title"/);
+  assert.match(html, /<h2[^>]*id="dialog-title"/);
+});
+
+test("the primary page title remains unique to the hero experience", () => {
+  assert.match(html, /<h1 class="hero-year"/);
+  assert.doesNotMatch(html, /<h1 class="boot-title"/);
+});
