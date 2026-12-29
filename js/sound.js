@@ -2,6 +2,8 @@ export function createSound() {
   let context = null;
   let enabled = false;
   let volume = 0.22;
+  let ambientOscillators = [];
+  let ambientGain = null;
 
   function getContext() {
     if (context) return context;
@@ -46,12 +48,64 @@ export function createSound() {
     }
   }
 
+  function startAmbient() {
+    const audio = getContext();
+    if (!audio || ambientOscillators.length) return;
+
+    try {
+      if (audio.state === "suspended") audio.resume();
+      ambientGain = audio.createGain();
+      ambientGain.gain.setValueAtTime(0.0001, audio.currentTime);
+      ambientGain.gain.linearRampToValueAtTime(volume * 0.045, audio.currentTime + 1.8);
+      ambientGain.connect(audio.destination);
+
+      [110, 164.81].forEach((frequency, index) => {
+        const oscillator = audio.createOscillator();
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+        oscillator.detune.value = index === 0 ? -3 : 3;
+        oscillator.connect(ambientGain);
+        oscillator.start();
+        ambientOscillators.push(oscillator);
+      });
+    } catch {
+      stopAmbient();
+    }
+  }
+
+  function stopAmbient() {
+    if (!ambientGain || !context) {
+      ambientOscillators = [];
+      ambientGain = null;
+      return;
+    }
+
+    const gain = ambientGain;
+    try {
+      gain.gain.cancelScheduledValues(context.currentTime);
+      gain.gain.setTargetAtTime(0.0001, context.currentTime, 0.12);
+      const oscillators = ambientOscillators;
+      window.setTimeout(() => {
+        oscillators.forEach((oscillator) => {
+          try { oscillator.stop(); oscillator.disconnect(); } catch { /* Already stopped. */ }
+        });
+        try { gain.disconnect(); } catch { /* Already disconnected. */ }
+      }, 500);
+    } catch {
+      // Gracefully stop ambience if the browser partially supports Web Audio.
+    }
+    ambientOscillators = [];
+    ambientGain = null;
+  }
+
   return {
     setEnabled(value) {
       enabled = Boolean(value);
       if (enabled) {
-        getContext();
+        startAmbient();
         tone(660, 0.12, "sine", 0.65);
+      } else {
+        stopAmbient();
       }
       return enabled;
     },
@@ -60,7 +114,12 @@ export function createSound() {
     },
     setVolume(value) {
       const next = Number(value);
-      if (Number.isFinite(next)) volume = Math.min(1, Math.max(0, next));
+      if (Number.isFinite(next)) {
+        volume = Math.min(1, Math.max(0, next));
+        if (ambientGain && context) {
+          ambientGain.gain.setTargetAtTime(volume * 0.045, context.currentTime, 0.2);
+        }
+      }
     },
     click() {
       tone(520, 0.055, "sine", 0.35);
