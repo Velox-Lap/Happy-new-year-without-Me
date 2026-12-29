@@ -28,6 +28,10 @@ GitHub Pages is also supported as an optional second host. To enable it, set **S
 - Optional Web Audio interface tones; sound is off until the visitor enables it.
 - Responsive layouts, keyboard focus states and prefers-reduced-motion handling.
 - No account, backend, analytics, API key or third-party data storage.
+- Detachable New Year 2027 banner with a compact Bangkok countdown.
+- Optional, pointer-safe gold particle and mini-firework intro (maximum 3 seconds, once per browser).
+- Bottom-corner festival theme switch; its on/off preference and banner dismissal are remembered in localStorage.
+- Festival styles and behavior are isolated in css/new-year-2027.css and js/new-year-theme.js.
 
 ## Project structure
 
@@ -39,13 +43,16 @@ GitHub Pages is also supported as an optional second host. To enable it, set **S
     ├── tests/
     │   ├── countdown.test.js
     │   ├── storage.test.js
-    │   └── site-smoke.test.js
+    │   ├── site-smoke.test.js
+    │   └── new-year-theme.test.js
     ├── css/
-    │   └── main.css
+    │   ├── main.css
+    │   └── new-year-2027.css
     ├── js/
     │   ├── config.js
     │   ├── countdown.js
     │   ├── main.js
+    │   ├── new-year-theme.js
     │   ├── sound.js
     │   └── storage.js
     └── .github/
@@ -89,3 +96,27 @@ The target instant is configured as 2026-12-31T17:00:00.000Z, which is midnight 
 ## License
 
 This is a personal digital-gift project. No external images or copyrighted music are included.
+
+
+## Optional New Year 2027 festival layer
+
+The seasonal decoration is isolated from the core site:
+
+- HTML hooks: the commented blocks marked \`NEW YEAR 2027 FESTIVAL MODULE\` in \`index.html\`.
+- Styles: \`css/new-year-2027.css\`.
+- Behavior: \`js/new-year-theme.js\`.
+- Tests: \`tests/new-year-theme.test.js\`.
+
+The top banner can be dismissed with its close button. The bottom-right switch enables or disables the seasonal layer. The theme preference, banner dismissal and one-time intro status are stored separately in localStorage.
+
+The falling gold particles and small fireworks are rendered on a dedicated canvas with \`pointer-events: none\` and z-index 30. They run for at most three seconds on the first visit where the theme is enabled, then the canvas is cleared. The effect is skipped when \`prefers-reduced-motion: reduce\` is enabled.
+
+### Remove the seasonal layer after the holiday
+
+1. Remove the \`<link>\` to \`./css/new-year-2027.css\` from the document head.
+2. Remove the HTML blocks marked \`NEW YEAR 2027 FESTIVAL MODULE\` (banner, effects canvas, theme switch).
+3. Remove the \`<script type="module">\` reference to \`./js/new-year-theme.js\`.
+4. Delete \`css/new-year-2027.css\` and \`js/new-year-theme.js\` if you no longer need the module.
+5. Optionally clear the three \`ny27-*\` localStorage keys in browsers where the site was previously opened.
+
+The existing \`css/main.css\`, \`js/main.js\`, countdown, letter, memories, navigation and all original site controls are not replaced by this module.
