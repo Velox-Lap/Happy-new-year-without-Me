@@ -597,3 +597,89 @@ input:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .ascii-gift-stage__viewport { scroll-behavior: auto; }
 }
+
+
+/* ==========================================================================
+   PYTHON-GENERATED MULTILINGUAL 3D HEART
+   The PNG is rendered by Python/NumPy/Pygame in GitHub Actions.
+   ========================================================================== */
+.python-heart-launch {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.python-heart-launch .mono-label {
+  margin: 0;
+  color: var(--text-muted-strong);
+}
+
+.python-heart-stage {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 30px auto 0;
+}
+
+.python-heart-stage[hidden] { display: none !important; }
+
+.python-heart-stage__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(100%, 390px);
+}
+
+.python-heart-stage__header .mono-label { margin: 0; }
+
+.python-heart-stage__figure {
+  width: min(100%, 390px, 40.5svh);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 170, 225, .30);
+  border-radius: 3px;
+  background: #000;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, .42), 0 0 38px rgba(255, 120, 200, .10);
+}
+
+.python-heart-stage__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
+
+.python-heart-stage__credit {
+  width: min(100%, 390px);
+  margin: 0;
+  color: var(--muted);
+  font: 9px/1.8 var(--mono);
+  letter-spacing: .025em;
+}
+
+.python-heart-stage__credit strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.python-heart-stage__error {
+  padding: 24px;
+  color: var(--muted);
+  font: 12px/1.8 var(--mono);
+  text-align: center;
+}
+
+@media (max-width: 430px) {
+  .python-heart-launch { margin-top: 18px; }
+  .python-heart-stage__figure {
+    width: min(100%, 40.5vh);
+    width: min(100%, 40.5svh);
+  }
+  .python-heart-stage__header { align-items: flex-start; }
+  .python-heart-stage__header .mono-label { font-size: 8px; }
+  .python-heart-stage__credit { font-size: 8px; }
+}

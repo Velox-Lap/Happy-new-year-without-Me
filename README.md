@@ -148,3 +148,17 @@ The falling gold particles and small fireworks are rendered on a dedicated canva
 5. Optionally clear the three \`ny27-*\` localStorage keys in browsers where the site was previously opened.
 
 The existing \`css/main.css\`, \`js/main.js\`, countdown, letter, memories, navigation and all original site controls are not replaced by this module.
+
+
+## Python-generated 3D heart artwork
+
+The Surprise section also contains a separate 9:16 heart visual generated from the supplied Python program.
+
+- Source: `tools/heart_art/render_heart.py`.
+- Runtime dependencies: Python 3.11, NumPy and Pygame (pinned in `tools/heart_art/requirements.txt`).
+- GitHub Actions runs the script headlessly and commits `assets/heart-3d-languages.png`; Vercel then serves that static PNG.
+- The visitor's browser only downloads and displays the image. It does not run Python, Pygame or NumPy.
+- The original `diamondart.dev` visual signature is retained in the generated artwork and identified in the page credit.
+- Run locally with `python tools/heart_art/render_heart.py --output assets/heart-3d-languages.png`. Add `--render-only` to skip opening the desktop preview window.
+
+The Python image is a still frame at the supplied fixed rotation angle. The separate ASCII gift remains the interactive browser animation.

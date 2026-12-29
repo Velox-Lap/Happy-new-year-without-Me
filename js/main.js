@@ -657,6 +657,49 @@ function initializeAsciiGift() {
   });
 }
 
+function initializePythonHeartArt() {
+  const openButton = $("#open-python-heart");
+  const closeButton = $("#close-python-heart");
+  const stage = $("#python-heart-stage");
+  const image = $("#python-heart-image");
+  const source = image?.dataset.src;
+
+  if (!openButton || !closeButton || !stage || !image || !source) return;
+
+  openButton.addEventListener("click", () => {
+    stage.hidden = false;
+    openButton.hidden = true;
+
+    if (!image.getAttribute("src")) {
+      image.setAttribute("src", source);
+    }
+
+    window.requestAnimationFrame(() => {
+      stage.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: "nearest"
+      });
+    });
+  });
+
+  closeButton.addEventListener("click", () => {
+    stage.hidden = true;
+    openButton.hidden = false;
+    openButton.focus();
+  });
+
+  image.addEventListener("error", () => {
+    image.hidden = true;
+    const figure = image.closest(".python-heart-stage__figure");
+    if (figure && !figure.querySelector(".python-heart-stage__error")) {
+      const message = document.createElement("p");
+      message.className = "python-heart-stage__error";
+      message.textContent = "The generated artwork is not available yet. Please try again later.";
+      figure.append(message);
+    }
+  }, { once: true });
+}
+
 function replayBoot() {
   window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   document.body.classList.add("booting");
@@ -686,6 +729,7 @@ function initialize() {
   initializeMissions();
   initializeSurprise();
   initializeAsciiGift();
+  initializePythonHeartArt();
   initializeReplay();
 }
 
