@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080b12">
-  <meta name="description" content="NEW YEAR.EXE 2027 — Python Lab realtime 3D renderer.">
+  <meta name="description" content="NEW YEAR.EXE 2027 — Private Python Lab and realtime 3D renderer.">
   <title>Python Lab — NEW YEAR.EXE 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,59 +12,88 @@
   <link rel="stylesheet" href="./python-lab.css">
 </head>
 <body>
-  <main class="lab-shell" data-python-lab data-api-base="">
+  <main class="lab-shell" data-python-lab data-api-base="https://new-year-exe-python-lab.onrender.com">
     <header class="lab-top">
       <a class="lab-brand" href="./index.html">NEW YEAR.EXE / 2027</a>
       <a class="lab-back" href="./index.html#surprise">← BACK TO EXPERIENCE</a>
     </header>
 
     <section class="lab-heading">
-      <span class="lab-kicker">PYTHON RUNTIME / MODULE 001</span>
+      <span class="lab-kicker">PRIVATE PYTHON RUNTIME / MODULE 001</span>
       <h1>Python Lab<span style="color:#d8bc82">.</span></h1>
-      <p>A dedicated Python rendering window. The backend computes a rotating 3D heart and streams each frame to this preview in real time.</p>
+      <p>A private Python workspace with a live server-rendered 3D heart. The website and Python runtime operate independently.</p>
     </section>
 
-    <section class="lab-layout" aria-label="Python runtime and controls">
-      <article class="lab-panel">
+    <section class="lab-lock" id="lab-lock" aria-labelledby="lab-lock-title">
+      <form id="lab-auth-form" class="lab-auth-card">
+        <span class="lab-kicker">RESTRICTED ACCESS</span>
+        <h2 id="lab-lock-title">Private Lab Access</h2>
+        <p>Enter the shared access key (at least 16 characters) to unlock the Python runtime.</p>
+        <label for="lab-access-key">ACCESS KEY</label>
+        <input id="lab-access-key" name="access_key" type="password" autocomplete="current-password" minlength="16" maxlength="256" required>
+        <button class="lab-button primary" id="lab-unlock" type="submit">UNLOCK PYTHON LAB</button>
+        <div class="lab-auth-message" id="lab-auth-message" role="status" aria-live="polite">Access is restricted to invited users.</div>
+      </form>
+    </section>
+
+    <section class="lab-workspace" id="lab-workspace" hidden>
+      <section class="lab-layout" aria-label="Python runtime and controls">
+        <article class="lab-panel">
+          <header class="lab-panel-head">
+            <span>LIVE OUTPUT / HEART_3D.PY</span>
+            <span class="lab-status" id="lab-status" data-state="offline">READY</span>
+          </header>
+          <div class="lab-preview">
+            <img id="lab-frame" alt="Live Python-rendered rotating three-dimensional heart" hidden>
+            <div class="lab-placeholder" id="lab-placeholder">PYTHON OUTPUT WINDOW<br>Waiting for runtime connection...</div>
+          </div>
+          <div class="lab-toolbar">
+            <button class="lab-button primary" id="lab-run" type="button">RUN PYTHON + 3D ↗</button>
+            <button class="lab-button" id="lab-stop" type="button">STOP STREAM</button>
+          </div>
+          <div class="lab-console" id="lab-console" role="status" aria-live="polite">Private Python runtime is unlocked. Run the sample program to begin.</div>
+        </article>
+
+        <aside class="lab-panel">
+          <header class="lab-panel-head"><span>RENDER PARAMETERS</span><span>LIVE CONFIG</span></header>
+          <div class="lab-controls">
+            <div class="lab-control">
+              <label for="lab-speed"><span>Rotation speed</span><output id="lab-speed-value" for="lab-speed">0.8×</output></label>
+              <input id="lab-speed" type="range" min="0.1" max="2" step="0.1" value="0.8">
+            </div>
+            <div class="lab-note">
+              <strong>Python 3.11 · Pygame · NumPy · Pillow</strong><br>
+              The backend renders each frame and streams it over WebSocket. Two simultaneous sessions are allowed. Streams stop after 30 minutes.
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="lab-panel lab-editor">
         <header class="lab-panel-head">
-          <span>LIVE OUTPUT / HEART_3D.PY</span>
-          <span class="lab-status" id="lab-status" data-state="offline">BACKEND NOT CONFIGURED</span>
+          <span>PYTHON EDITOR / MAIN.PY</span>
+          <span>RESTRICTED PYTHON SANDBOX</span>
         </header>
-        <div class="lab-preview">
-          <img id="lab-frame" alt="Live Python-rendered rotating three-dimensional heart" hidden>
-          <div class="lab-placeholder" id="lab-placeholder">PYTHON OUTPUT WINDOW<br>Waiting for runtime connection...</div>
-        </div>
-        <div class="lab-toolbar">
-          <button class="lab-button primary" id="lab-run" type="button">RUN PYTHON ↗</button>
-          <button class="lab-button" id="lab-stop" type="button">STOP</button>
-        </div>
-        <div class="lab-console" id="lab-console" role="status" aria-live="polite">Backend endpoint is not configured.</div>
-      </article>
+        <label class="lab-editor-label" for="lab-code">Edit the program and run it on the Python backend.</label>
+        <textarea id="lab-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python source code">import math
 
-      <aside class="lab-panel">
-        <header class="lab-panel-head"><span>RENDER PARAMETERS</span><span>LIVE CONFIG</span></header>
-        <div class="lab-controls">
-          <div class="lab-control">
-            <label for="lab-speed"><span>Rotation speed</span><output id="lab-speed-value" for="lab-speed">0.8×</output></label>
-            <input id="lab-speed" type="range" min="0.1" max="2" step="0.1" value="0.8">
-          </div>
-          <div class="lab-note">
-            <strong>Python 3.11 · Pygame · NumPy · Pillow</strong><br>
-            Real-time server-side rendering over WebSocket. The renderer is isolated from the main website and has bounded frame rate and connection limits.
-          </div>
-          <div class="lab-source">
-            <header class="lab-panel-head" style="padding:12px 0;border-top:1px solid var(--lab-line);border-bottom:0">PYTHON SOURCE / RENDERER.PY</header>
-            <pre><code>def render_heart_frame(angle, frame):
-    # Run the original multilingual Pygame heart renderer
-    # Update the camera yaw every frame
-    # Draw text, lighting, rim and sparkle layers
-    # Draw particles and multilingual labels
-    return jpeg_frame</code></pre>
-          </div>
+# Set the 3D heart rotation speed from 0.1 to 2.0.
+rotation_speed = 0.8
+
+phase = math.pi / 2
+wave = math.sin(phase)
+
+print("Python 3.11 runtime connected")
+print(f"Rotation speed: {rotation_speed:.1f}x")
+print(f"Sample wave: {wave:.2f}")</textarea>
+        <div class="lab-editor-toolbar">
+          <span class="lab-editor-hint">Allowed: variables, math, print, conditions and bounded for-loops.</span>
+          <button class="lab-button" id="lab-reset-code" type="button">RESET SAMPLE</button>
         </div>
-      </aside>
+        <pre class="lab-code-output" id="lab-code-output" aria-live="polite">Python execution output will appear here.</pre>
+      </section>
     </section>
-    <footer class="lab-footer">SEPARATE PYTHON SERVICE / WEBSITE CORE REMAINS UNCHANGED</footer>
+    <footer class="lab-footer">PRIVATE PYTHON SERVICE / WEBSITE CORE REMAINS UNCHANGED</footer>
   </main>
   <script type="module" src="./python-lab.js"></script>
 </body>

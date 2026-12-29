@@ -1,35 +1,46 @@
-# NEW YEAR.EXE 2027 — Python Lab Backend
+# NEW YEAR.EXE 2027 — Private Python Lab Backend
 
-A separate Python 3.11 service that streams live frames from the original multilingual 3D heart program to the website over WebSocket.
+A private Python 3.11 service that executes a restricted Python subset and streams live frames from the original multilingual 3D heart renderer to the website over WebSocket.
 
-## Runtime
+## Runtime architecture
 
-- Original VELOX heart renderer from `tools/heart_art/render_heart.py`, ported into this service as `app/heart_engine.py`.
-- Pygame runs headlessly with SDL's dummy video driver; NumPy computes the 3D geometry, surface normals, projection, lighting and particle placement.
-- FastAPI + Uvicorn transports JPEG frames to the browser over WebSocket.
-- The original heart's yaw is updated continuously, so the text-covered 3D heart rotates in real time.
-- Output is rendered at 540 × 960, with a bounded frame rate and maximum two concurrent sessions.
+- Original VELOX heart renderer is loaded from \`tools/heart_art/render_heart.py\`.
+- Pygame runs headlessly with SDL's dummy video driver. NumPy computes the 3D geometry, surface normals, projection, lighting and particles.
+- FastAPI + Uvicorn transports JPEG frames to the browser over WebSocket at up to 8 FPS.
+- The heart camera yaw changes continuously. The browser receives each rendered frame as a binary WebSocket message.
+- Output is rendered at 540 × 960. Two concurrent sessions are permitted, with a 30-minute maximum stream duration.
+- A dedicated source editor sends code to a deliberately restricted Python runner. It supports variables, arithmetic, \`math\`, \`print\`, conditionals and bounded \`for range(...)\` loops. It does not expose arbitrary imports, filesystem access, network access, shell commands, dynamic execution or package installation.
+- Access is protected by a shared access key. The backend exchanges it for a signed 12-hour session token. WebSocket authentication uses a negotiated subprotocol so the token is not placed in the URL.
 
-The browser never runs Pygame. The backend executes the fixed renderer and streams its frames. It does **not** execute arbitrary user-submitted Python source, shell commands, file uploads or package installation.
+## Environment variables
+
+- \`PYTHON_LAB_ACCESS_KEY\`: shared private access key. Set this manually in Render and share it only with the two intended users.
+- \`PYTHON_LAB_SIGNING_SECRET\`: signing key generated automatically by the Render Blueprint.
+- \`ALLOWED_ORIGINS\`: comma-separated list of exact website origins allowed to connect.
+
+Never put either secret in GitHub source code or frontend JavaScript.
 
 ## Local development
 
-```bash
+\`\`\`bash
 cd services/python-lab
 python -m venv .venv
 # Activate the environment, then:
 pip install -r requirements.txt
+export PYTHON_LAB_ACCESS_KEY='replace-with-a-local-secret'
+export PYTHON_LAB_SIGNING_SECRET='replace-with-at-least-32-random-characters'
+export ALLOWED_ORIGINS='http://localhost:8000'
 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy uvicorn app.main:app --reload --port 8000
-```
+\`\`\`
 
-Health check: `http://localhost:8000/health`
+Health check: \`http://localhost:8000/health\`.
 
 ## Deploy
 
-The repository includes `render.yaml` for a Docker-based Render Web Service. Connect the GitHub repository in Render and create a Blueprint from the repository-root `render.yaml` (or create a Docker Web Service using `services/python-lab/Dockerfile`).
+The repository-root \`render.yaml\` defines the Docker-based Render Web Service. Create a Blueprint from the repository. Render will generate the signing secret and prompt for the shared access key because it is configured with \`sync: false\`.
 
-The Docker build context is the repository root because the original Python source is copied from `tools/heart_art/render_heart.py`.
+The Docker build context must remain the repository root because the Dockerfile copies the original Python source from \`tools/heart_art/render_heart.py\`.
 
-After deployment, copy the service's HTTPS origin and set it in `python-lab.html` as `data-api-base`. The frontend converts HTTPS to WSS automatically. Keep the service origin allowlist restricted to the website domains.
+The frontend uses the expected service origin \`https://new-year-exe-python-lab.onrender.com\`. Confirm the service URL shown by Render matches this origin after creation; if Render assigns a different hostname, update \`data-api-base\` in \`python-lab.html\`.
 
-The Vercel static website and all existing website features remain independent of this service.
+The Vercel website and its existing features remain independent of this Python service.
