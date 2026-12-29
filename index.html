@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080b12">
   <meta name="description" content="NEW YEAR.EXE 2027 — A personal New Year experience for หย่งหยี, created by VELOX.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NEW YEAR.EXE 2027 — For หย่งหยี">
+  <meta property="og:description" content="A personal New Year experience, created by VELOX.">
+  <meta name="twitter:card" content="summary">
   <title>NEW YEAR.EXE 2027 — For หย่งหยี</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +29,7 @@
     <div class="boot-panel">
       <div class="boot-mark"><span class="status-dot"></span> VELOX / PERSONAL SYSTEM</div>
       <p class="eyebrow">INITIALIZATION SEQUENCE // 2027</p>
-      <h1 class="boot-title">NEW YEAR<span>.EXE</span></h1>
+      <p class="boot-title">NEW YEAR<span>.EXE</span></p>
       <div class="terminal-window" aria-live="polite">
         <div class="terminal-top"><span></span><span></span><span></span><b>BOOT_CONSOLE</b></div>
         <div class="terminal-lines" id="boot-lines"></div>
@@ -71,7 +75,7 @@
           <span class="sr-only">Sound volume</span>
           <input id="sound-volume" class="volume-control" type="range" min="0" max="100" value="22" aria-label="Sound volume">
         </label>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
       </div>
     </header>
 
@@ -255,7 +259,7 @@
     </button>
   </div>
 
-  <dialog class="memory-dialog" id="memory-dialog">
+  <dialog class="memory-dialog" id="memory-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
     <form method="dialog"><button class="dialog-close" aria-label="Close memory detail">×</button></form>
     <p class="eyebrow" id="dialog-category">MEMORY ENTRY</p>
     <p class="dialog-date" id="dialog-date"></p>

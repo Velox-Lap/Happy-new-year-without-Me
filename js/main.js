@@ -35,7 +35,8 @@ function initializeClock() {
   };
 
   update();
-  window.setInterval(update, 1000);
+  const intervalId = window.setInterval(update, 1000);
+  window.addEventListener("pagehide", () => window.clearInterval(intervalId), { once: true });
 }
 
 function initializeCountdown() {
@@ -67,7 +68,7 @@ function initializeCountdown() {
     triggerCelebration();
   };
 
-  return startCountdown({
+  const controller = startCountdown({
     targetMs: target,
     onTick(state) {
       Object.entries(ids).forEach(([key, element]) => {
@@ -77,6 +78,8 @@ function initializeCountdown() {
     },
     onCelebrate: enterCelebration
   });
+  window.addEventListener("pagehide", () => controller.stop(), { once: true });
+  return controller;
 }
 
 const particleCanvas = $("#particle-canvas");
@@ -131,7 +134,7 @@ function resizeCanvas() {
   particleContext.setTransform(ratio, 0, 0, ratio, 0, 0);
 
   const mobile = canvasWidth < 700;
-  const count = reducedMotion ? 0 : mobile ? 24 : 55;
+  const count = reducedMotion ? 0 : mobile ? 18 : 42;
   particles = Array.from({ length: count }, () => createParticle());
 }
 
@@ -155,7 +158,7 @@ function drawParticles() {
 
     particleContext.beginPath();
     particleContext.fillStyle = "hsla(" + particle.hue + ", 90%, 78%, " + particle.alpha + ")";
-    particleContext.shadowBlur = particle.burst ? 12 : 7;
+    particleContext.shadowBlur = particle.burst ? 9 : 5;
     particleContext.shadowColor = "hsla(" + particle.hue + ", 90%, 70%, .8)";
     particleContext.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
     particleContext.fill();
@@ -194,6 +197,11 @@ function initializeParticles() {
     if (canvasVisible) startParticles();
     else stopParticles();
   });
+  window.addEventListener("pagehide", stopParticles);
+  window.addEventListener("pageshow", () => {
+    canvasVisible = !document.hidden;
+    if (canvasVisible) startParticles();
+  });
 }
 
 function initializeRevealAnimations() {
@@ -211,6 +219,7 @@ function initializeRevealAnimations() {
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
 
+  document.documentElement.classList.add("has-reveal-motion");
   elements.forEach((element) => observer.observe(element));
 }
 
@@ -308,7 +317,9 @@ function initializeNavigation() {
   const nav = $("#main-nav");
   const toggle = $("#menu-toggle");
 
-  toggle?.addEventListener("click", () => {
+  if (!nav || !toggle) return;
+
+  toggle.addEventListener("click", () => {
     const open = nav.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
