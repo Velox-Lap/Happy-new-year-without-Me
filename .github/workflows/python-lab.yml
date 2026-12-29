@@ -26,3 +26,6 @@ jobs:
           cache-dependency-path: services/python-lab/requirements.txt
       - run: pip install -r requirements.txt
       - run: pytest -q
+      - name: Build Render Docker image
+        run: docker build -f services/python-lab/Dockerfile -t python-lab:ci .
+        working-directory: ../..
