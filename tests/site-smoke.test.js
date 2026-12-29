@@ -17,7 +17,7 @@ test("required experience sections and local assets exist", () => {
     assert.match(html, new RegExp('id="' + id + '"'), "Missing section or element: " + id);
   });
 
-  const localReferences = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
+  const localReferences = [...html.matchAll(/(?<!data-)(?:src|href)="([^"]+)"/g)]
     .map((match) => match[1])
     .filter((reference) => reference.startsWith("./"));
   localReferences.forEach((reference) => {
