@@ -28,4 +28,4 @@ jobs:
       - run: pytest -q
       - name: Build Render Docker image
         run: docker build -f services/python-lab/Dockerfile -t python-lab:ci .
-        working-directory: ../..
+        working-directory: .
