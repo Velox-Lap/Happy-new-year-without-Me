@@ -1,6 +1,6 @@
 """Small, intentionally restricted Python runner for Private Python Lab.
 
-This runner is not a general-purpose shell. It accepts simple expressions,
+This is not a general-purpose shell. It accepts simple expressions,
 assignments, conditionals, bounded range loops, print(), and the math module.
 No filesystem, network, process, dynamic import, function definition or shell
 access is exposed.
@@ -16,6 +16,7 @@ MAX_CODE_LENGTH = 5000
 MAX_AST_NODES = 1200
 MAX_TOTAL_ITERATIONS = 2500
 MAX_OUTPUT_LENGTH = 7000
+MAX_VALUE_MAGNITUDE = 10**12
 MATH_NAMES = {
     "pi", "e", "tau", "sin", "cos", "tan", "asin", "acos", "atan",
     "sqrt", "floor", "ceil", "log", "log10", "exp", "fabs",
@@ -25,7 +26,7 @@ SAFE_CALLS = {"print", "range", "abs", "round", "min", "max", "sum", "len", "int
 SAFE_NODES = {
     ast.Module, ast.Expr, ast.Assign, ast.AugAssign, ast.Name, ast.Load, ast.Store,
     ast.Constant, ast.BinOp, ast.UnaryOp, ast.BoolOp, ast.Compare, ast.Call,
-    ast.If, ast.For, ast.Import, ast.alias, ast.List, ast.Tuple, ast.Set,
+    ast.If, ast.For, ast.Import, ast.alias,
     ast.Add, ast.Sub, ast.Mult, ast.Div, ast.FloorDiv, ast.Mod, ast.Pow,
     ast.UAdd, ast.USub, ast.Not, ast.And, ast.Or, ast.Eq, ast.NotEq,
     ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.In, ast.NotIn,
@@ -33,10 +34,28 @@ SAFE_NODES = {
 }
 
 
+def _is_string_expression(node: ast.AST, known_strings: set[str]) -> bool:
+    if isinstance(node, ast.Constant):
+        return isinstance(node.value, str)
+    if isinstance(node, ast.JoinedStr):
+        return True
+    if isinstance(node, ast.Name):
+        return node.id in known_strings
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+        return _is_string_expression(node.left, known_strings) or _is_string_expression(node.right, known_strings)
+    if isinstance(node, ast.IfExp):
+        return (
+            _is_string_expression(node.body, known_strings)
+            or _is_string_expression(node.orelse, known_strings)
+        )
+    return False
+
+
 class _Validator(ast.NodeVisitor):
     def __init__(self):
         self.total_iterations = 0
         self.loop_depth = 0
+        self.string_names: set[str] = set()
 
     def generic_visit(self, node):
         if type(node) not in SAFE_NODES:
@@ -73,16 +92,23 @@ class _Validator(ast.NodeVisitor):
     def visit_Assign(self, node):
         if not node.targets or any(not isinstance(target, ast.Name) for target in node.targets):
             raise ValueError("Assignments must target simple variable names")
+        is_string = _is_string_expression(node.value, self.string_names)
         self.visit(node.value)
         for target in node.targets:
+            if is_string:
+                self.string_names.add(target.id)
             self.visit(target)
 
     def visit_AugAssign(self, node):
         if not isinstance(node.target, ast.Name):
             raise ValueError("Augmented assignments must target a variable")
+        if isinstance(node.op, ast.Mult) and node.target.id in self.string_names:
+            raise ValueError("String multiplication is not allowed")
         self.visit(node.target)
         self.visit(node.op)
         self.visit(node.value)
+        if isinstance(node.op, ast.Add) and _is_string_expression(node.value, self.string_names):
+            self.string_names.add(node.target.id)
 
     def visit_For(self, node):
         if self.loop_depth:
@@ -112,6 +138,11 @@ class _Validator(ast.NodeVisitor):
         self.loop_depth -= 1
 
     def visit_BinOp(self, node):
+        if isinstance(node.op, ast.Mult) and (
+            _is_string_expression(node.left, self.string_names)
+            or _is_string_expression(node.right, self.string_names)
+        ):
+            raise ValueError("String multiplication is not allowed")
         if isinstance(node.op, ast.Pow):
             if not isinstance(node.right, ast.Constant) or not isinstance(node.right.value, (int, float)) or abs(node.right.value) > 12:
                 raise ValueError("Exponent must be a numeric constant between -12 and 12")
@@ -120,10 +151,33 @@ class _Validator(ast.NodeVisitor):
     def visit_Constant(self, node):
         if isinstance(node.value, str) and len(node.value) > 1000:
             raise ValueError("String literals are limited to 1000 characters")
-        if isinstance(node.value, int) and abs(node.value) > 10**12:
+        if isinstance(node.value, int) and abs(node.value) > MAX_VALUE_MAGNITUDE:
             raise ValueError("Integer literals are too large")
-        if isinstance(node.value, float) and (not math.isfinite(node.value) or abs(node.value) > 10**12):
+        if isinstance(node.value, float) and (not math.isfinite(node.value) or abs(node.value) > MAX_VALUE_MAGNITUDE):
             raise ValueError("Numeric literals must be finite and bounded")
+
+
+class _GuardAssignments(ast.NodeTransformer):
+    """Check every assigned value before it can grow without bound."""
+    def visit_Assign(self, node):
+        self.generic_visit(node)
+        checks = []
+        for target in node.targets:
+            checks.append(ast.Expr(ast.Call(
+                func=ast.Name(id="__guard_value__", ctx=ast.Load()),
+                args=[ast.Name(id=target.id, ctx=ast.Load())],
+                keywords=[],
+            )))
+        return [node, *checks]
+
+    def visit_AugAssign(self, node):
+        self.generic_visit(node)
+        check = ast.Expr(ast.Call(
+            func=ast.Name(id="__guard_value__", ctx=ast.Load()),
+            args=[ast.Name(id=node.target.id, ctx=ast.Load())],
+            keywords=[],
+        ))
+        return [node, check]
 
 
 def _bounded_range(*args):
@@ -133,11 +187,26 @@ def _bounded_range(*args):
     return result
 
 
+def _guard_value(value):
+    if isinstance(value, str) and len(value) > 1000:
+        raise ValueError("String variables are limited to 1000 characters")
+    if isinstance(value, bool) or value is None:
+        return
+    if isinstance(value, int) and abs(value) > MAX_VALUE_MAGNITUDE:
+        raise ValueError("Numeric variables are limited to 1e12")
+    if isinstance(value, float) and (not math.isfinite(value) or abs(value) > MAX_VALUE_MAGNITUDE):
+        raise ValueError("Numeric variables must be finite and within 1e12")
+    if not isinstance(value, (str, int, float, bool, type(None))):
+        raise ValueError("Only scalar variables are supported")
+
+
 def _run(code: str) -> dict:
     tree = ast.parse(code, mode="exec")
     if sum(1 for _ in ast.walk(tree)) > MAX_AST_NODES:
         raise ValueError("Program is too complex")
     _Validator().visit(tree)
+    tree = _GuardAssignments().visit(tree)
+    ast.fix_missing_locations(tree)
 
     output = io.StringIO()
 
@@ -166,6 +235,7 @@ def _run(code: str) -> dict:
         "int": int,
         "float": float,
         "__import__": safe_import,
+        "__guard_value__": _guard_value,
     }
     namespace = {"math": math}
     with contextlib.redirect_stdout(output):
@@ -190,7 +260,11 @@ def run_python(code: str) -> dict:
     try:
         return _run(code)
     except (SyntaxError, TypeError, ZeroDivisionError, OverflowError, ValueError, ImportError) as exc:
-        if isinstance(exc, ValueError) and str(exc).startswith(("Unsupported", "Only ", "Private", "Function", "Assignments", "Augmented", "Loop", "Nested", "The program", "Exponent", "String", "Integer", "Numeric", "range", "Program", "rotation_speed")):
+        if isinstance(exc, ValueError) and str(exc).startswith((
+            "Unsupported", "Only ", "Private", "Function", "Assignments",
+            "Augmented", "Loop", "Nested", "The program", "Exponent",
+            "String", "Integer", "Numeric", "range", "rotation_speed",
+        )):
             raise
         if isinstance(exc, SyntaxError):
             raise ValueError(f"SyntaxError on line {exc.lineno}: {exc.msg}") from exc
