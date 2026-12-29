@@ -73,7 +73,7 @@ def render_heart_frame(angle: float, frame: int = 0) -> bytes:
 
     camera = 58.0
     depth = camera + zr
-    scale = 12_500.0 / np.maximum(depth, 8.0)
+    scale = 650.0 / np.maximum(depth, 8.0)
     px = WIDTH / 2 + xr * scale
     py = HEIGHT / 2 - (yr - 1.2) * scale
 
