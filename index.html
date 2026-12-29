@@ -10,12 +10,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/main.css">
+  <!-- NEW YEAR 2027 FESTIVAL MODULE: remove this link to uninstall its styling. -->
+  <link rel="stylesheet" href="./css/new-year-2027.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b12'/%3E%3Cpath d='M32 8 38 26 56 32 38 38 32 56 26 38 8 32 26 26Z' fill='%2359e1ff'/%3E%3C/svg%3E">
 </head>
 <body>
   <div class="ambient ambient--one" aria-hidden="true"></div>
   <div class="ambient ambient--two" aria-hidden="true"></div>
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <!-- NEW YEAR 2027 FESTIVAL MODULE: pointer-events are disabled in its stylesheet. -->
+  <canvas id="ny27-effects" aria-hidden="true" hidden></canvas>
 
   <section class="boot-screen" id="boot-screen" aria-label="System initialization">
     <div class="boot-panel">
@@ -36,6 +40,17 @@
   </section>
 
   <div class="site-shell" id="site-shell">
+    <!-- NEW YEAR 2027 FESTIVAL MODULE: removable banner block. -->
+    <aside class="ny27-banner" id="ny27-banner" role="region" aria-label="New Year 2027 greeting">
+      <p class="ny27-banner__message" id="ny27-banner-message">
+        HAPPY NEW YEAR 2027
+        <span lang="th">ขอให้ปีใหม่นี้เต็มไปด้วยเรื่องดี ๆ</span>
+      </p>
+      <span class="ny27-banner__countdown-label" id="ny27-banner-countdown-label">UNTIL 2027</span>
+      <span class="ny27-banner__countdown" id="ny27-banner-countdown">--D --H --M --S</span>
+      <button class="ny27-banner__close" id="ny27-banner-close" type="button" aria-label="ปิดแบนเนอร์ปีใหม่">×</button>
+    </aside>
+
     <header class="site-header">
       <a class="brand" href="#home" aria-label="NEW YEAR.EXE home">
         <span class="brand-symbol">N<span>·</span></span>
@@ -225,6 +240,19 @@
     </main>
 
     <footer class="site-footer"><a class="footer-brand" href="#home">NEW YEAR<span>.EXE</span></a><span>A PERSONAL DIGITAL GIFT / 2027</span><a href="#home">BACK TO TOP ↑</a></footer>
+
+    <!-- NEW YEAR 2027 FESTIVAL MODULE: standalone switch; does not modify core controls. -->
+    <button
+      class="ny27-theme-toggle"
+      id="ny27-theme-toggle"
+      type="button"
+      aria-label="ปิดธีมปีใหม่ 2027"
+      aria-pressed="true"
+    >
+      <span class="ny27-theme-toggle__track" aria-hidden="true"><span class="ny27-theme-toggle__knob"></span></span>
+      <span>NEW YEAR THEME</span>
+      <span class="ny27-theme-toggle__state" id="ny27-theme-state">ON</span>
+    </button>
   </div>
 
   <dialog class="memory-dialog" id="memory-dialog">
@@ -238,5 +266,7 @@
   </dialog>
 
   <script type="module" src="./js/main.js"></script>
+  <!-- NEW YEAR 2027 FESTIVAL MODULE: remove this script to uninstall its behavior. -->
+  <script type="module" src="./js/new-year-theme.js"></script>
 </body>
 </html>
