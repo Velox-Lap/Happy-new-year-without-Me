@@ -553,7 +553,7 @@ input:focus-visible {
 .ascii-gift-stage__header .mono-label { margin: 0; }
 
 .ascii-gift-stage__viewport {
-  width: min(100%, 390px, calc(72svh * 9 / 16));
+  width: min(100%, 390px, 40.5svh);
   aspect-ratio: 9 / 16;
   overflow: hidden;
   border: 1px solid rgba(89, 225, 255, .28);
@@ -586,8 +586,8 @@ input:focus-visible {
 @media (max-width: 430px) {
   .ascii-gift-launch { margin-top: 24px; }
   .ascii-gift-stage__viewport {
-    width: min(100%, calc(72vh * 9 / 16));
-    width: min(100%, calc(72svh * 9 / 16));
+    width: min(100%, 40.5vh);
+    width: min(100%, 40.5svh);
   }
   .ascii-gift-stage__header { align-items: flex-start; }
   .ascii-gift-stage__header .mono-label { font-size: 8px; }
