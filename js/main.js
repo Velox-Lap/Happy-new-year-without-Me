@@ -459,6 +459,11 @@ function initializeWishes() {
     button.addEventListener("click", () => {
       const isExpanded = button.getAttribute("aria-expanded") === "true";
       button.setAttribute("aria-expanded", String(!isExpanded));
+      const wishesSection = $("#wishes");
+      if (wishesSection) {
+        if (!isExpanded) wishesSection.dataset.activeWish = wish.id;
+        else wishesSection.removeAttribute("data-active-wish");
+      }
     });
     grid.append(button);
   });
