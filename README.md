@@ -45,6 +45,10 @@ GitHub Pages is also supported as an optional second host. To enable it, set **S
     │   ├── storage.test.js
     │   ├── site-smoke.test.js
     │   └── new-year-theme.test.js
+    ├── effects/
+    │   └── ascii-gift-box.html
+    ├── third-party/
+    │   └── ASCII-3D-Python-LICENSE.txt
     ├── css/
     │   ├── main.css
     │   └── new-year-2027.css
@@ -86,6 +90,20 @@ Run the dependency-free automated checks with:
 Edit js/config.js to change the recipient, letter, wishes, memories and mission cards. See CUSTOMIZATION.md for examples and the exact fields.
 
 Edit the CSS variables at the top of css/main.css to adjust the visual palette.
+
+## Integrated 3D ASCII gift
+
+The Surprise section includes an optional 3D ASCII gift-box animation adapted from [Nzsqh/Ascii-3D-Python](https://github.com/Nzsqh/Ascii-3D-Python), specifically the browser-native `gift-box/Nzsqh.html` example.
+
+- The animation loads only after the visitor selects **OPEN THE 3D GIFT**.
+- It runs in a sandboxed iframe with no same-origin access and no external runtime dependencies.
+- The gift-box palette is tuned to the site's midnight, cyan and champagne-gold identity.
+- Rendering is capped at 24 FPS, stops while the iframe document is hidden, and starts paused when `prefers-reduced-motion` is enabled.
+- The frame includes Pause, Replay and browser-supported video export controls.
+- Closing the gift unloads the iframe to stop its animation loop.
+- No Python runtime, NumPy, Pillow, backend or external API is needed on the deployed website.
+
+The upstream MIT license is retained in `third-party/ASCII-3D-Python-LICENSE.txt`. The effect's source header and on-page credit identify the original repository and author. The browser integration is an adapted version, not an unmodified copy.
 
 ## Privacy and browser storage
 

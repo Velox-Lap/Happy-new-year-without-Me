@@ -225,6 +225,31 @@
             <h3>Whatever this year brings,</h3>
             <p>เค้าหวังว่าปีนี้จะมีเหตุผลดี ๆ มากมายให้เธอยิ้มได้ และในวันที่อะไรไม่เป็นอย่างใจ ขอให้เธอยังใจดีกับตัวเองเสมอ</p>
             <span class="surprise-signature">A THOUGHT FROM VELOX</span>
+            <div class="ascii-gift-launch">
+              <p class="mono-label">BONUS OBJECT / 3D ASCII GIFT</p>
+              <button class="button button--outline" id="open-ascii-gift" type="button">
+                OPEN THE 3D GIFT <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <div class="ascii-gift-stage" id="ascii-gift-stage" hidden>
+              <div class="ascii-gift-stage__header">
+                <span class="mono-label">ASCII OBJECT / GIFT BOX + ROSES</span>
+                <button class="text-button" id="close-ascii-gift" type="button">CLOSE GIFT ×</button>
+              </div>
+              <div class="ascii-gift-stage__viewport">
+                <iframe
+                  id="ascii-gift-iframe"
+                  data-src="./effects/ascii-gift-box.html"
+                  title="Interactive three-dimensional ASCII gift box animation"
+                  loading="lazy"
+                  sandbox="allow-scripts allow-downloads"
+                  referrerpolicy="no-referrer"
+                ></iframe>
+              </div>
+              <p class="ascii-gift-stage__credit">
+                Adapted from <a href="https://github.com/Nzsqh/Ascii-3D-Python" target="_blank" rel="noopener noreferrer">Ascii-3D-Python</a> by Nzsqh · MIT License
+              </p>
+            </div>
           </div>
         </div>
       </section>

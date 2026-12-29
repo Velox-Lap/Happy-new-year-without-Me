@@ -624,6 +624,39 @@ function initializeSurprise() {
   });
 }
 
+function initializeAsciiGift() {
+  const openButton = $("#open-ascii-gift");
+  const closeButton = $("#close-ascii-gift");
+  const stage = $("#ascii-gift-stage");
+  const frame = $("#ascii-gift-iframe");
+  const source = frame?.dataset.src;
+
+  if (!openButton || !closeButton || !stage || !frame || !source) return;
+
+  openButton.addEventListener("click", () => {
+    stage.hidden = false;
+    openButton.hidden = true;
+
+    if (frame.getAttribute("src") !== source) {
+      frame.setAttribute("src", source);
+    }
+
+    window.requestAnimationFrame(() => {
+      stage.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: "nearest"
+      });
+    });
+  });
+
+  closeButton.addEventListener("click", () => {
+    frame.setAttribute("src", "about:blank");
+    stage.hidden = true;
+    openButton.hidden = false;
+    openButton.focus();
+  });
+}
+
 function replayBoot() {
   window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   document.body.classList.add("booting");
@@ -652,6 +685,7 @@ function initialize() {
   initializeLetter();
   initializeMissions();
   initializeSurprise();
+  initializeAsciiGift();
   initializeReplay();
 }
 
