@@ -26,7 +26,7 @@ Health check: `http://localhost:8000/health`
 
 ## Deploy
 
-The repository includes `render.yaml` for a Docker-based Render Web Service. Connect the GitHub repository in Render and create a Blueprint using the root-level `render.yaml` configuration at `services/python-lab/render.yaml` (or create a Docker Web Service using `services/python-lab/Dockerfile`).
+The repository includes `render.yaml` for a Docker-based Render Web Service. Connect the GitHub repository in Render and create a Blueprint from the repository-root `render.yaml` (or create a Docker Web Service using `services/python-lab/Dockerfile`).
 
 The Docker build context is the repository root because the original Python source is copied from `tools/heart_art/render_heart.py`.
 
