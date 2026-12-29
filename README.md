@@ -178,3 +178,8 @@ Backend source: `services/python-lab/`.
 - Local setup and deployment details are in `services/python-lab/README.md`.
 
 The Python Lab button is available in the Surprise reveal. The backend URL is intentionally left unconfigured until the separate service has actually been deployed; the website will report this state rather than pretending a live runtime is connected.
+
+
+### Original Python heart in the live runtime
+
+The realtime Python Lab now reuses the original `tools/heart_art/render_heart.py` engine. Its Pygame `Painter` is initialized once in headless SDL mode; the backend updates `Painter.yaw` for each frame and streams the resulting 540 × 960 image over WebSocket. This keeps the original multilingual text surface, lighting, sparkle and glow treatment instead of substituting a separate heart design.

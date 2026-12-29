@@ -90,7 +90,7 @@ async def heart_stream(websocket: WebSocket):
         except ValueError:
             speed = 0.8
         speed = max(0.1, min(speed, 2.0))
-        fps = 10
+        fps = 8
         frame = 0
         angle = 0.0
         interval = 1.0 / fps
