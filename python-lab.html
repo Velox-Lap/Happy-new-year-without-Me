@@ -88,7 +88,7 @@
       <section class="instrument-grid" aria-label="Python runtime and live output">
         <article class="render-instrument">
           <header class="instrument-head">
-            <div><span class="live-mark"></span><span>LIVE CANVAS</span><span class="head-slash">/</span><span class="head-muted">HEART_3D.PY</span></div>
+            <div><span class="live-mark"></span><span>LIVE CANVAS</span><span class="head-slash">/</span><span class="head-muted" id="lab-render-source">HEART_3D.PY</span></div>
             <span class="lab-status" id="lab-status" data-state="online">READY</span>
           </header>
           <div class="render-stage">
@@ -118,7 +118,15 @@
               <label class="range-heading" for="lab-speed"><span>ROTATION VELOCITY</span><output id="lab-speed-value" for="lab-speed">0.8×</output></label>
               <input id="lab-speed" class="velocity-range" type="range" min="0.1" max="2" step="0.1" value="0.8">
               <div class="range-scale"><span>0.1× / SLOW</span><span>2.0× / FAST</span></div>
-              <p class="parameter-note">Adjust the angular velocity of the rendered object. The source program can set this value through <code>rotation_speed</code>.</p>
+              <p class="parameter-note">Controls the rotation or procedural motion speed. The source program can set this value through <code>rotation_speed</code>.</p>
+              <div class="scene-control">
+                <label class="range-heading" for="lab-scene">RENDER SCENE</label>
+                <select id="lab-scene" class="scene-picker" aria-label="Choose the live render scene">
+                  <option value="heart">01 — 3D Multilingual Heart</option>
+                  <option value="kor-guller">02 — Kor Güller / ASCII Bouquet</option>
+                </select>
+                <p class="parameter-note">Kor Güller uses the adapted procedural rose, firelight, ember, bloom and ASCII glyph renderer.</p>
+              </div>
             </div>
           </div>
           <div class="aside-block telemetry-block">
