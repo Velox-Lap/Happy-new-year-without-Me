@@ -14,6 +14,11 @@
 .us-fish { width:clamp(90px,16vw,150px); }
 .us-star { width:clamp(110px,20vw,200px); }
 @media (max-width:640px) { .us-grid { grid-template-columns:minmax(0,1fr); gap:24px; max-width:340px; } }
-.us-section > .us-frame--guitar { width:min(100%,360px); margin:32px auto 0; }
-.us-frame--guitar .us-photo--cat { object-fit:contain; background:#f9f8f5; }
 .us-credit { width:fit-content; margin:14px auto 0; padding:4px 12px; background:#fffaf0; color:#1c3566; font-size:14px; }
+.us-slurp { display:grid; justify-items:center; gap:6px; padding:0; border:0; background:none; cursor:pointer; }
+.us-slurp img { width:clamp(100px,18vw,160px); border-radius:50%; background:#f9f8f5; }
+.us-slurp span { padding:2px 8px; background:#fffaf0; color:#1c3566; font-size:13px; }
+.us-slurp.is-slurping img { animation:slurp .18s ease-in-out 4 alternate; }
+@keyframes slurp { to { transform:translateY(8px) scale(1.06,.94); } }
+@media (prefers-reduced-motion:reduce) { .us-slurp.is-slurping img { animation:none; } }
+@media (max-width:640px) { .us-bits { flex-wrap:wrap; justify-content:center; gap:16px; } }

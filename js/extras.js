@@ -277,3 +277,20 @@ $("#fan").addEventListener("click", () => {
     ).onfinish = () => petal.remove();
   }
 });
+
+/* Noodle cat: tap to slurp, a heart floats up. */
+const slurp = $("#us-slurp");
+slurp.addEventListener("click", () => {
+  slurp.classList.remove("is-slurping");
+  void slurp.offsetWidth;
+  slurp.classList.add("is-slurping");
+  if (calm) return;
+  const box = slurp.getBoundingClientRect();
+  const heart = document.createElement("span");
+  heart.className = "confetto";
+  heart.setAttribute("aria-hidden", "true");
+  heart.textContent = "♥";
+  heart.style.cssText = `left:${box.left + box.width * (0.3 + Math.random() * 0.4)}px;top:${box.top}px;color:#e8604c;font-size:26px`;
+  document.body.append(heart);
+  heart.animate([{ opacity: 1 }, { transform: "translateY(-90px)", opacity: 0 }], { duration: 1100 }).onfinish = () => heart.remove();
+});
