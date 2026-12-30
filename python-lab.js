@@ -8,6 +8,8 @@ const codeEditor = document.querySelector("#lab-code");
 const runButton = document.querySelector("#lab-run");
 const stopButton = document.querySelector("#lab-stop");
 const speedInput = document.querySelector("#lab-speed");
+const sceneInput = document.querySelector("#lab-scene");
+const renderSourceLabel = document.querySelector("#lab-render-source");
 const speedOutput = document.querySelector("#lab-speed-value");
 const authForm = document.querySelector("#lab-auth-form");
 const authInput = document.querySelector("#lab-access-key");
@@ -228,8 +230,9 @@ function startStream() {
   const base = new URL(apiBase());
   const protocol = base.protocol === "https:" ? "wss:" : "ws:";
   const speed = Math.max(0.1, Math.min(2, Number(speedInput.value) || 0.8));
+  const scene = sceneInput?.value === "kor-guller" ? "kor-guller" : "heart";
   const path = base.pathname.replace(/\/$/, "");
-  const wsUrl = protocol + "//" + base.host + path + "/ws/heart?speed=" + encodeURIComponent(speed);
+  const wsUrl = protocol + "//" + base.host + path + "/ws/heart?speed=" + encodeURIComponent(speed) + "&scene=" + encodeURIComponent(scene);
 
   stoppedByUser = false;
   frameCount = 0;
@@ -418,6 +421,15 @@ runButton.addEventListener("click", runLab);
 stopButton.addEventListener("click", () => stopStream());
 speedInput.addEventListener("input", () => {
   speedOutput.value = Number(speedInput.value).toFixed(1) + "×";
+});
+sceneInput?.addEventListener("change", () => {
+  const isRose = sceneInput.value === "kor-guller";
+  if (socket) stopStream();
+  if (renderSourceLabel) renderSourceLabel.textContent = isRose ? "KOR_GULLER.PY" : "HEART_3D.PY";
+  setOutputState("SCENE SELECTED");
+  writeConsole(isRose
+    ? "Kor Güller selected. Run Python to start the procedural ASCII bouquet renderer."
+    : "3D heart selected. Run Python to start the multilingual heart renderer.");
 });
 codeEditor.addEventListener("input", () => {
   updateEditorMetrics();
