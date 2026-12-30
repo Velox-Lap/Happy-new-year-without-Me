@@ -141,7 +141,7 @@
         </div>
       </section>
 
-      <div class="cloud-strip" id="clouds" aria-hidden="true"><span class="cloud cloud--boil"><img src="./assets/stickers/cloud-dots.webp" alt="" loading="lazy"></span><span class="cloud"><img src="./assets/stickers/cloud-dots.webp" alt="" loading="lazy"></span><span class="cloud"><img src="./assets/stickers/cloud-dots.webp" alt="" loading="lazy"></span><svg width="0" height="0"><filter id="ink-boil"><feTurbulence id="ink-noise" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="0"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg></div>
+      <div class="cloud-strip" id="clouds" aria-hidden="true"><span class="cloud cloud--boil"><img src="./assets/stickers/cloud-dots.webp" alt="" loading="lazy"></span><span class="cloud"><img src="./assets/stickers/cloud-dots.webp" alt="" loading="lazy"></span><svg width="0" height="0"><filter id="ink-boil"><feTurbulence id="ink-noise" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="0"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg></div>
 
       <section class="countdown-section section-pad" id="countdown">
         <div class="section-kicker reveal"><span>อีกนิดเดียว</span><span>นับถอยหลังด้วยกัน</span></div>
@@ -184,6 +184,10 @@
           <button class="button button--primary" id="midnight-again" type="button">จุดพลุอีกรอบ</button>
         </div>
       </section>
+
+      <div class="scatter section-pad scatter--left">
+<div class="fun-card"><h3>ต่อจิ๊กซอว์รูปเรา</h3><p>แตะ 2 ชิ้นเพื่อสลับที่</p><div class="jigsaw" id="jigsaw"></div><p id="jigsaw-message" aria-live="polite" hidden>ต่อครบแล้ว! ปีหน้าขอถ่ายรูปด้วยกันอีกเยอะ ๆ นะ ♡</p><div class="fun-row"><button type="button" id="jigsaw-shuffle">สลับใหม่</button></div></div>
+      </div>
 
       <section class="us-section section-pad" id="us">
         <div class="section-kicker reveal"><span>เราสองคน</span><span>ลากสติกเกอร์เล่นได้</span></div>
@@ -230,6 +234,10 @@
         </div>
       </section>
 
+      <div class="scatter section-pad scatter--right">
+<figure class="dove" id="dove"><canvas id="dove-canvas" width="600" height="600" role="img" aria-label="นกพิราบวาดด้วยตัวอักษร"></canvas></figure>
+      </div>
+
       <section class="wishes-section section-pad" id="wishes">
         <div class="section-kicker reveal"><span>คำอวยพร</span><span>แตะอ่านทีละใบ</span></div>
         <img class="deco deco-branch" src="./assets/stickers/branch.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
@@ -251,6 +259,12 @@
         </div>
         <p class="wish-footnote reveal"><span class="tiny-star">✳</span> เปิดอ่านทีละข้อความ — ไม่มีข้อกำหนดว่าปีนี้เธอต้องเป็นแบบไหน</p>
       </section>
+
+      <div class="scatter section-pad scatter--left">
+<div class="fun-card"><img class="signals" src="./assets/stickers/signals.webp" alt="" loading="lazy"><h3>เกมงูเก็บหัวใจ</h3><p id="snake-score" aria-live="polite"></p><canvas id="snake-canvas" width="320" height="320" aria-label="กระดานเกมงู"></canvas><div class="snake-pad"><button type="button" data-way="up" aria-label="ขึ้น">▲</button><button type="button" data-way="left" aria-label="ซ้าย">◀</button><button type="button" data-way="down" aria-label="ลง">▼</button><button type="button" data-way="right" aria-label="ขวา">▶</button></div><div class="fun-row"><button type="button" id="snake-start">เริ่มเกม</button></div></div>
+      </div>
+
+      <div class="cloud-strip cloud-strip--stray" aria-hidden="true"><span class="cloud"><img src="./assets/stickers/cloud-dots.webp" alt="" loading="lazy"></span></div>
 
       <section class="letter-section section-pad" id="letter">
         <div class="section-kicker reveal"><span>จดหมาย</span><span>เขียนจากใจ</span></div>
@@ -276,6 +290,10 @@
         </div>
       </section>
 
+      <div class="scatter section-pad scatter--right flat">
+<div class="fun-card"><h3>วาดเล่นบนรูป</h3><canvas id="paint-canvas" width="600" height="800" aria-label="กระดานวาดรูป"></canvas><div class="fun-row"><button type="button" data-ink="#e8604c" style="background:#e8604c" aria-label="แดง" aria-pressed="true"></button><button type="button" data-ink="#ffd76a" style="background:#ffd76a" aria-label="เหลือง" aria-pressed="false"></button><button type="button" data-ink="#2f6fed" style="background:#2f6fed" aria-label="น้ำเงิน" aria-pressed="false"></button><button type="button" data-ink="#ffffff" style="background:#ffffff" aria-label="ขาว" aria-pressed="false"></button><button type="button" data-ink="#111111" style="background:#111111" aria-label="ดำ" aria-pressed="false"></button></div><div class="fun-row"><button type="button" id="paint-switch">เปลี่ยนรูป</button><button type="button" id="paint-clear">ลบเส้น</button><button type="button" id="paint-save">บันทึกรูป</button></div></div>
+      </div>
+
       <section class="mission-section section-pad" id="mission">
         <div class="section-kicker reveal"><span>ปีหน้า</span><span>อยากลองอะไรก็ได้</span></div>
         <div class="sticker-host"><img class="sticker sticker--cat-grad" src="./assets/stickers/cat-grad.webp" alt="" width="537" height="626" loading="lazy" decoding="async"></div>
@@ -293,6 +311,10 @@
         <p class="storage-note" id="mission-storage-note" aria-live="polite"></p>
         <div class="mission-bottom"><span class="mono-label">PROGRESS IS PERSONAL — NO DEADLINES ATTACHED</span><button class="text-button" id="reset-missions" type="button">RESET CHECKLIST ↺</button></div>
       </section>
+
+      <div class="scatter section-pad scatter--left">
+<div class="geo" id="geo" aria-hidden="true"><img src="./assets/stickers/geometry.webp" alt="" loading="lazy"><img src="./assets/stickers/geometry.webp" alt="" loading="lazy"><img src="./assets/stickers/geometry.webp" alt="" loading="lazy"></div>
+      </div>
 
       <section class="play-section section-pad" id="play">
         <div class="section-kicker reveal"><span>มาเล่นกัน</span><span>ขูดก่อน แล้วค่อยแต่งรูป</span></div>
@@ -321,14 +343,6 @@
             </div>
           </div>
         </div>
-      </section>
-
-      <section class="section-pad" id="arcade">
-        <div class="section-kicker reveal"><span>แก้เบื่อ</span><span>เล่นได้ตามใจ</span></div>
-<div class="fun-card"><h3>ต่อจิ๊กซอว์รูปเรา</h3><p>แตะ 2 ชิ้นเพื่อสลับที่</p><div class="jigsaw" id="jigsaw"></div><p id="jigsaw-message" aria-live="polite" hidden>ต่อครบแล้ว! ปีหน้าขอถ่ายรูปด้วยกันอีกเยอะ ๆ นะ ♡</p><div class="fun-row"><button type="button" id="jigsaw-shuffle">สลับใหม่</button></div></div>
-<div class="fun-card"><img class="signals" src="./assets/stickers/signals.webp" alt="" loading="lazy"><h3>เกมงูเก็บหัวใจ</h3><p id="snake-score" aria-live="polite"></p><canvas id="snake-canvas" width="320" height="320" aria-label="กระดานเกมงู"></canvas><div class="snake-pad"><button type="button" data-way="up" aria-label="ขึ้น">▲</button><button type="button" data-way="left" aria-label="ซ้าย">◀</button><button type="button" data-way="down" aria-label="ลง">▼</button><button type="button" data-way="right" aria-label="ขวา">▶</button></div><div class="fun-row"><button type="button" id="snake-start">เริ่มเกม</button></div></div>
-<div class="fun-card"><h3>วาดเล่นบนรูป</h3><canvas id="paint-canvas" width="600" height="800" aria-label="กระดานวาดรูป"></canvas><div class="fun-row"><button type="button" data-ink="#e8604c" style="background:#e8604c" aria-label="แดง" aria-pressed="true"></button><button type="button" data-ink="#ffd76a" style="background:#ffd76a" aria-label="เหลือง" aria-pressed="false"></button><button type="button" data-ink="#2f6fed" style="background:#2f6fed" aria-label="น้ำเงิน" aria-pressed="false"></button><button type="button" data-ink="#ffffff" style="background:#ffffff" aria-label="ขาว" aria-pressed="false"></button><button type="button" data-ink="#111111" style="background:#111111" aria-label="ดำ" aria-pressed="false"></button></div><div class="fun-row"><button type="button" id="paint-switch">เปลี่ยนรูป</button><button type="button" id="paint-clear">ลบเส้น</button><button type="button" id="paint-save">บันทึกรูป</button></div></div>
-<div class="fun-card"><h3>ปล่อยโคมคำอธิษฐาน</h3><div class="lantern-sky" id="lantern-sky"></div><form class="lantern-form" id="lantern-form"><input id="lantern-wish" maxlength="40" placeholder="พิมพ์คำอธิษฐาน" aria-label="คำอธิษฐาน"><button type="submit">ปล่อยโคม</button></form><p id="lantern-status" aria-live="polite">คำอธิษฐานไม่ถูกส่งหรือบันทึกไว้</p></div>
       </section>
 
       <section class="surprise-section section-pad" id="surprise">
@@ -440,9 +454,9 @@
         </div>
       </section>
 
-      <section class="section-pad" id="signal">
-        <div class="signal-pair"><div class="geo" id="geo" aria-hidden="true"><img src="./assets/stickers/geometry.webp" alt="" loading="lazy"><img src="./assets/stickers/geometry.webp" alt="" loading="lazy"><img src="./assets/stickers/geometry.webp" alt="" loading="lazy"></div><figure class="dove" id="dove"><canvas id="dove-canvas" width="600" height="600" role="img" aria-label="นกพิราบวาดด้วยตัวอักษร"></canvas></figure></div>
-      </section>
+      <div class="scatter section-pad scatter--right">
+<div class="fun-card"><h3>ปล่อยโคมคำอธิษฐาน</h3><div class="lantern-sky" id="lantern-sky"></div><form class="lantern-form" id="lantern-form"><input id="lantern-wish" maxlength="40" placeholder="พิมพ์คำอธิษฐาน" aria-label="คำอธิษฐาน"><button type="submit">ปล่อยโคม</button></form><p id="lantern-status" aria-live="polite">คำอธิษฐานไม่ถูกส่งหรือบันทึกไว้</p></div>
+      </div>
 
       <button type="button" class="hands" id="hands"><img src="./assets/stickers/hands.webp" alt="ภาพพิกเซลมือสองข้างยื่นเข้าหากัน" loading="lazy"><span>แตะให้มือถึงกัน</span></button>
 

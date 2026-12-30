@@ -31,3 +31,17 @@
   .cloud--boil img { filter:none; }
   .crowd img { transition:none; }
 }
+/* scattered bits: off-centre and a little crooked */
+.scatter { padding-top:24px; padding-bottom:24px; }
+.scatter > * { width:min(100%,460px); margin:0; }
+.scatter--left > * { margin-left:6%; rotate:-2.5deg; }
+.scatter--right > * { margin-left:auto; margin-right:6%; rotate:2deg; }
+.scatter.flat > * { rotate:none; }
+.scatter > .geo { width:min(78%,320px); }
+.scatter > .dove { width:min(88%,400px); min-height:0; }
+.cloud-strip--stray .cloud { left:58%; top:4%; }
+@media (max-width:640px) {
+  .scatter > * { width:94%; }
+  .scatter > .geo { width:70%; }
+  .scatter > .dove { width:82%; }
+}
