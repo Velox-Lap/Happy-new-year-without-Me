@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="./css/us.css">
   <link rel="stylesheet" href="./css/fun.css">
   <link rel="stylesheet" href="./css/motion.css">
+  <link rel="stylesheet" href="./css/space.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b12'/%3E%3Cpath d='M32 8 38 26 56 32 38 38 32 56 26 38 8 32 26 26Z' fill='%2359e1ff'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -142,6 +143,10 @@
       </section>
 
       <div class="cloud-strip" id="clouds" aria-hidden="true"><span class="cloud cloud--boil"><img src="./assets/stickers/cloud-dots.webp" alt="" loading="lazy"></span><span class="cloud"><img src="./assets/stickers/cloud-dots.webp" alt="" loading="lazy"></span><svg width="0" height="0"><filter id="ink-boil"><feTurbulence id="ink-noise" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="0"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg></div>
+
+      <div class="scatter section-pad scatter--right flat">
+        <svg class="clock" id="clock" viewBox="0 0 400 400" role="img" aria-label="นาฬิกาเลขโรมันซ้อนวง"></svg>
+      </div>
 
       <section class="countdown-section section-pad" id="countdown">
         <div class="section-kicker reveal"><span>อีกนิดเดียว</span><span>นับถอยหลังด้วยกัน</span></div>
@@ -294,6 +299,10 @@
 <div class="fun-card"><h3>วาดเล่นบนรูป</h3><canvas id="paint-canvas" width="600" height="800" aria-label="กระดานวาดรูป"></canvas><div class="fun-row"><button type="button" data-ink="#e8604c" style="background:#e8604c" aria-label="แดง" aria-pressed="true"></button><button type="button" data-ink="#ffd76a" style="background:#ffd76a" aria-label="เหลือง" aria-pressed="false"></button><button type="button" data-ink="#2f6fed" style="background:#2f6fed" aria-label="น้ำเงิน" aria-pressed="false"></button><button type="button" data-ink="#ffffff" style="background:#ffffff" aria-label="ขาว" aria-pressed="false"></button><button type="button" data-ink="#111111" style="background:#111111" aria-label="ดำ" aria-pressed="false"></button></div><div class="fun-row"><button type="button" id="paint-switch">เปลี่ยนรูป</button><button type="button" id="paint-clear">ลบเส้น</button><button type="button" id="paint-save">บันทึกรูป</button></div></div>
       </div>
 
+      <div class="scatter section-pad scatter--left flat">
+        <button type="button" class="bloom bloom--rose" id="rose" aria-label="แตะหรือลากให้กุหลาบแตกเป็นช่อง"><canvas width="560" height="560"></canvas></button>
+      </div>
+
       <section class="mission-section section-pad" id="mission">
         <div class="section-kicker reveal"><span>ปีหน้า</span><span>อยากลองอะไรก็ได้</span></div>
         <div class="sticker-host"><img class="sticker sticker--cat-grad" src="./assets/stickers/cat-grad.webp" alt="" width="537" height="626" loading="lazy" decoding="async"></div>
@@ -314,6 +323,10 @@
 
       <div class="scatter section-pad scatter--left">
 <div class="geo" id="geo" aria-hidden="true"><img src="./assets/stickers/geometry.webp" alt="" loading="lazy"><img src="./assets/stickers/geometry.webp" alt="" loading="lazy"><img src="./assets/stickers/geometry.webp" alt="" loading="lazy"></div>
+      </div>
+
+      <div class="scatter section-pad scatter--right">
+        <button type="button" class="bloom bloom--mum" id="mum" aria-label="แตะให้ดอกไม้กระตุก"><canvas width="560" height="560"></canvas></button>
       </div>
 
       <section class="play-section section-pad" id="play">
@@ -460,6 +473,8 @@
 
       <button type="button" class="hands" id="hands"><img src="./assets/stickers/hands.webp" alt="ภาพพิกเซลมือสองข้างยื่นเข้าหากัน" loading="lazy"><span>แตะให้มือถึงกัน</span></button>
 
+      <div class="hole" id="hole" aria-hidden="true"><img src="./assets/stickers/blackhole.webp" alt="" loading="lazy"><i></i></div>
+
       <section class="final-section section-pad" id="final"><img class="deco deco-moon" src="./assets/stickers/moon.webp" alt="" width="360" height="364" loading="lazy" decoding="async"><img class="deco deco-city" src="./assets/stickers/skyline.webp" alt="" loading="lazy">
         <div class="final-starfield" aria-hidden="true"></div>
         <img class="sticker sticker--blossom" src="./assets/stickers/blossom.webp" alt="" width="420" height="414" loading="lazy" decoding="async">
@@ -509,6 +524,7 @@
   <script type="module" src="./js/extras.js"></script>
   <script type="module" src="./js/fun.js"></script>
   <script type="module" src="./js/motion.js"></script>
+  <script type="module" src="./js/space.js"></script>
   <!-- NEW YEAR 2027 FESTIVAL MODULE: remove this script to uninstall its behavior. -->
   <script type="module" src="./js/new-year-theme.js"></script>
 </body>

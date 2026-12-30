@@ -1,0 +1,19 @@
+/* time tunnel: rings turn in opposite directions */
+.clock { display:block; width:min(86vw,420px); height:auto; margin:0 auto; border-radius:50%; background:radial-gradient(circle,#111 0 4%,#f5f4f0 30%,#d8d6d0); box-shadow:0 0 40px rgba(159,193,255,.35); animation:tunnel 9s ease-in-out infinite alternate; }
+.clock g[data-ring] { transform-origin:200px 200px; animation:turn var(--t) linear infinite var(--d,normal); }
+@keyframes turn { to { rotate:360deg; } }
+@keyframes tunnel { to { scale:1.06; } }
+/* breathing rose and tile glitch */
+.bloom { display:block; width:min(86vw,400px); margin:0 auto; padding:0; border:0; background:#000; cursor:pointer; touch-action:pan-y; }
+.bloom canvas { display:block; width:100%; height:auto; }
+.bloom--rose { animation:breathe 5s ease-in-out infinite alternate; }
+@keyframes breathe { from { filter:brightness(.8); scale:.98; } to { filter:brightness(1.12); scale:1.02; } }
+.bloom--mum.is-split canvas { filter:drop-shadow(3px 0 rgba(255,60,80,.7)) drop-shadow(-3px 0 rgba(60,230,255,.7)); }
+/* black hole, hugging the left edge */
+.hole { position:relative; width:105%; margin-left:-5%; aspect-ratio:16/9; max-height:520px; overflow:hidden; background:#000; }
+.hole img { display:block; width:100%; height:100%; object-fit:cover; object-position:left; translate:calc(var(--mx,0) * -10px) 0; animation:warp 11s ease-in-out infinite alternate; transform-origin:28% 52%; }
+.hole i { position:absolute; left:30%; top:45%; width:10px; height:10px; border-radius:50%; background:#000; box-shadow:0 0 6px 1px #fff; offset-path:ellipse(24% 30% at 30% 48%); offset-distance:0%; left:0; top:0; animation:orbit 14s linear infinite; }
+@keyframes warp { to { scale:1.09; } }
+@keyframes orbit { to { offset-distance:100%; } }
+.rest, .rest * { animation-play-state:paused !important; }
+@media (prefers-reduced-motion:reduce) { .clock,.clock g,.bloom--rose,.hole img,.hole i { animation:none !important; } }
