@@ -3,81 +3,183 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b12">
-  <meta name="description" content="NEW YEAR.EXE 2027 — Private Python Lab and realtime 3D renderer.">
+  <meta name="theme-color" content="#070b13">
+  <meta name="description" content="NEW YEAR.EXE 2027 — a private Python instrument with a live 3D renderer.">
   <title>Python Lab — NEW YEAR.EXE 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./python-lab.css">
 </head>
 <body>
+  <canvas class="atmosphere" id="lab-atmosphere" aria-hidden="true"></canvas>
   <main class="lab-shell" data-python-lab data-api-base="https://new-year-exe-python-lab-o0fh.onrender.com">
-    <header class="lab-top">
-      <a class="lab-brand" href="./index.html">NEW YEAR.EXE / 2027</a>
-      <a class="lab-back" href="./index.html#surprise">← BACK TO EXPERIENCE</a>
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="NEW YEAR.EXE 2027 home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>NEW YEAR.EXE <b>/ 2027</b></span>
+      </a>
+      <nav class="top-nav" aria-label="Page navigation">
+        <a href="#access">ACCESS</a>
+        <a href="#studio">STUDIO</a>
+        <a href="#source">SOURCE</a>
+      </nav>
+      <a class="back-link" href="./index.html#surprise"><span>↖</span> MAIN EXPERIENCE</a>
     </header>
 
-    <section class="lab-heading">
-      <span class="lab-kicker">PRIVATE PYTHON RUNTIME / MODULE 001</span>
-      <h1>Python Lab<span style="color:#d8bc82">.</span></h1>
-      <p>A private Python workspace with a live server-rendered 3D heart. The website and Python runtime operate independently.</p>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> PERSONAL COMPUTING / PRIVATE MODULE 001</div>
+        <h1 id="hero-title">MAKE CODE<br>FEEL <em>ALIVE.</em></h1>
+        <p class="hero-description">A private Python instrument where logic becomes motion. Write a program, execute it on the server, and watch the result move in real time.</p>
+        <div class="hero-meta">
+          <span><b>01</b> WRITE</span>
+          <span class="meta-line"></span>
+          <span><b>02</b> EXECUTE</span>
+          <span class="meta-line"></span>
+          <span><b>03</b> OBSERVE</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-a"></div>
+        <div class="art-orbit orbit-b"></div>
+        <div class="art-orbit orbit-c"></div>
+        <div class="art-cross cross-a"></div>
+        <div class="art-cross cross-b"></div>
+        <div class="art-core"><span>PY</span></div>
+        <div class="art-coordinate coordinate-a">13° 45' N</div>
+        <div class="art-coordinate coordinate-b">100° 31' E</div>
+        <div class="art-index">FIG. 001 — AN INSTRUMENT FOR IDEAS</div>
+      </div>
+      <div class="hero-side-index" aria-hidden="true">BUILD / TEST / REPEAT</div>
     </section>
 
-    <section class="lab-lock" id="lab-lock" aria-labelledby="lab-lock-title">
-      <form id="lab-auth-form" class="lab-auth-card">
-        <span class="lab-kicker">RESTRICTED ACCESS</span>
-        <h2 id="lab-lock-title">Private Lab Access</h2>
-        <p>Enter the shared access key (at least 16 characters) to unlock the Python runtime.</p>
-        <label for="lab-access-key">ACCESS KEY</label>
-        <input id="lab-access-key" name="access_key" type="password" autocomplete="current-password" minlength="16" maxlength="256" required>
-        <button class="lab-button primary" id="lab-unlock" type="submit">UNLOCK PYTHON LAB</button>
-        <div class="lab-auth-message" id="lab-auth-message" role="status" aria-live="polite">Access is restricted to invited users.</div>
-      </form>
+    <section class="access-section" id="access" aria-labelledby="access-title">
+      <div class="section-index"><span>01</span><i></i> ENTRY PROTOCOL</div>
+      <div class="access-copy">
+        <p class="micro-label">THIS ENVIRONMENT IS PRIVATE</p>
+        <h2 id="access-title">The lab is<br><em>yours to enter.</em></h2>
+        <p>Authenticate with the shared access key. Your session is signed, time-limited, and separate from the public website experience.</p>
+      </div>
+      <div class="access-gate" id="lab-lock">
+        <form id="lab-auth-form" class="auth-form">
+          <div class="gate-top"><span class="gate-indicator"></span><span>SECURE GATEWAY</span><span class="gate-code">AUTH / 01</span></div>
+          <label for="lab-access-key">ACCESS KEY <span>••••••••••••••••</span></label>
+          <div class="key-input-wrap">
+            <input id="lab-access-key" name="access_key" type="password" autocomplete="current-password" minlength="16" maxlength="256" placeholder="Enter your private key" required>
+            <span class="key-lock" aria-hidden="true">⌑</span>
+          </div>
+          <button class="action-button unlock-button" id="lab-unlock" type="submit"><span>UNLOCK ENVIRONMENT</span><b>↗</b></button>
+          <p class="auth-message" id="lab-auth-message" role="status" aria-live="polite">Access is restricted to invited users.</p>
+          <div class="gate-foot"><span>SESSION ENCRYPTION / ACTIVE</span><span>PYTHON 3.11</span></div>
+        </form>
+      </div>
     </section>
 
     <section class="lab-workspace" id="lab-workspace" hidden>
-      <section class="lab-layout" aria-label="Python runtime and controls">
-        <article class="lab-panel">
-          <header class="lab-panel-head">
-            <span>LIVE OUTPUT / HEART_3D.PY</span>
-            <span class="lab-status" id="lab-status" data-state="offline">READY</span>
+      <div class="workspace-heading" id="studio">
+        <div>
+          <div class="section-index"><span>02</span><i></i> THE INSTRUMENT</div>
+          <h2>Runtime <em>studio.</em></h2>
+        </div>
+        <div class="workspace-session"><span class="session-led"></span><span id="lab-session-label">PRIVATE SESSION / AUTHENTICATED</span></div>
+      </div>
+
+      <section class="instrument-grid" aria-label="Python runtime and live output">
+        <article class="render-instrument">
+          <header class="instrument-head">
+            <div><span class="live-mark"></span><span>LIVE CANVAS</span><span class="head-slash">/</span><span class="head-muted">HEART_3D.PY</span></div>
+            <span class="lab-status" id="lab-status" data-state="online">READY</span>
           </header>
-          <div class="lab-preview">
+          <div class="render-stage">
+            <div class="stage-grid" aria-hidden="true"></div>
+            <div class="stage-corner corner-tl"></div><div class="stage-corner corner-tr"></div>
+            <div class="stage-corner corner-bl"></div><div class="stage-corner corner-br"></div>
+            <div class="stage-placeholder" id="lab-placeholder">
+              <div class="placeholder-ring"><span>PY</span></div>
+              <p>AWAITING EXECUTION</p>
+              <small>Run the source to initialize the renderer.</small>
+            </div>
             <img id="lab-frame" alt="Live Python-rendered rotating three-dimensional heart" hidden>
-            <div class="lab-placeholder" id="lab-placeholder">PYTHON OUTPUT WINDOW<br>Waiting for runtime connection...</div>
+            <div class="stage-overlay stage-top"><span>OUTPUT / 540 × 960</span><span>SERVER SIDE RENDER</span></div>
+            <div class="stage-overlay stage-bottom"><span>STREAM / WEBSOCKET</span><span id="lab-frame-count">0000 FRAMES</span></div>
           </div>
-          <div class="lab-toolbar">
-            <button class="lab-button primary" id="lab-run" type="button">RUN PYTHON + 3D ↗</button>
-            <button class="lab-button" id="lab-stop" type="button">STOP STREAM</button>
+          <div class="render-command">
+            <button class="action-button run-button" id="lab-run" type="button"><span class="button-play">▶</span><span>RUN PYTHON</span><kbd>CTRL ↵</kbd></button>
+            <button class="quiet-button" id="lab-stop" type="button" disabled>STOP STREAM <span>■</span></button>
           </div>
-          <div class="lab-console" id="lab-console" role="status" aria-live="polite">Private Python runtime is unlocked. Run the sample program to begin.</div>
+          <div class="runtime-console" id="lab-console" role="status" aria-live="polite">Private Python runtime is unlocked. Execute the sample program to begin.</div>
         </article>
 
-        <aside class="lab-panel">
-          <header class="lab-panel-head"><span>RENDER PARAMETERS</span><span>LIVE CONFIG</span></header>
-          <div class="lab-controls">
-            <div class="lab-control">
-              <label for="lab-speed"><span>Rotation speed</span><output id="lab-speed-value" for="lab-speed">0.8×</output></label>
-              <input id="lab-speed" type="range" min="0.1" max="2" step="0.1" value="0.8">
+        <aside class="instrument-aside">
+          <div class="aside-block parameter-block">
+            <div class="aside-heading"><span>01 / PARAMETERS</span><span>LIVE CONFIG</span></div>
+            <div class="parameter-content">
+              <label class="range-heading" for="lab-speed"><span>ROTATION VELOCITY</span><output id="lab-speed-value" for="lab-speed">0.8×</output></label>
+              <input id="lab-speed" class="velocity-range" type="range" min="0.1" max="2" step="0.1" value="0.8">
+              <div class="range-scale"><span>0.1× / SLOW</span><span>2.0× / FAST</span></div>
+              <p class="parameter-note">Adjust the angular velocity of the rendered object. The source program can set this value through <code>rotation_speed</code>.</p>
             </div>
-            <div class="lab-note">
-              <strong>Python 3.11 · Pygame · NumPy · Pillow</strong><br>
-              The backend renders each frame and streams it over WebSocket. Two simultaneous sessions are allowed. Streams stop after 30 minutes.
+          </div>
+          <div class="aside-block telemetry-block">
+            <div class="aside-heading"><span>02 / TELEMETRY</span><span>LIVE SIGNAL</span></div>
+            <div class="telemetry-grid">
+              <div class="telemetry-cell"><span>FRAME RATE</span><strong id="lab-fps">—<small> FPS</small></strong></div>
+              <div class="telemetry-cell"><span>FRAMES RECEIVED</span><strong id="lab-frames">0000</strong></div>
+              <div class="telemetry-cell"><span>SESSION AGE</span><strong id="lab-runtime">00:00</strong></div>
+              <div class="telemetry-cell"><span>RENDER MODE</span><strong class="telemetry-text">JPEG / WS</strong></div>
             </div>
+          </div>
+          <div class="aside-block environment-block">
+            <div class="aside-heading"><span>03 / ENVIRONMENT</span><span>SERVER</span></div>
+            <div class="environment-list">
+              <div><span>INTERPRETER</span><b>PYTHON 3.11</b></div>
+              <div><span>RENDERER</span><b>PYGAME / PILLOW</b></div>
+              <div><span>EXECUTION</span><b>RESTRICTED SUBSET</b></div>
+              <div><span>STREAM LIMIT</span><b>30 MINUTES</b></div>
+            </div>
+            <p class="environment-warning">This is a restricted learning runner, not a general-purpose Python shell or an OS-level security sandbox.</p>
           </div>
         </aside>
       </section>
 
-      <section class="lab-panel lab-editor">
-        <header class="lab-panel-head">
-          <span>PYTHON EDITOR / MAIN.PY</span>
-          <span>RESTRICTED PYTHON SANDBOX</span>
+      <section class="source-station" id="source" aria-labelledby="source-title">
+        <header class="source-head">
+          <div class="source-title-group">
+            <div class="section-index"><span>03</span><i></i> THE SOURCE</div>
+            <h2 id="source-title">Think in <em>syntax.</em></h2>
+          </div>
+          <div class="source-tools">
+            <label class="sample-picker-label" for="lab-sample">LOAD A STUDY</label>
+            <select id="lab-sample" class="sample-picker" aria-label="Choose a Python sample">
+              <option value="starter">01 — First signal</option>
+              <option value="orbit">02 — Orbital math</option>
+              <option value="loop">03 — Iteration study</option>
+            </select>
+            <button class="icon-tool" id="lab-copy-code" type="button" title="Copy source code" aria-label="Copy source code">⧉</button>
+            <button class="icon-tool" id="lab-reset-code" type="button" title="Reset source code" aria-label="Reset source code">↺</button>
+          </div>
         </header>
-        <label class="lab-editor-label" for="lab-code">Edit the program and run it on the Python backend.</label>
-        <textarea id="lab-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python source code">import math
 
-# Set the 3D heart rotation speed from 0.1 to 2.0.
+        <div class="editor-frame">
+          <div class="editor-chrome">
+            <div class="file-tab"><span class="file-python">Py</span><span>main.py</span><i></i></div>
+            <div class="editor-mode">UTF-8 <span>·</span> PYTHON <span>·</span> SPACES: 4</div>
+          </div>
+          <div class="editor-body">
+            <pre class="line-gutter" id="lab-line-numbers" aria-hidden="true">1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre>
+            <textarea id="lab-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python source code" wrap="off">import math
+
+# Set the 3D heart rotation speed between 0.1 and 2.0.
 rotation_speed = 0.8
 
 phase = math.pi / 2
@@ -86,14 +188,30 @@ wave = math.sin(phase)
 print("Python 3.11 runtime connected")
 print(f"Rotation speed: {rotation_speed:.1f}x")
 print(f"Sample wave: {wave:.2f}")</textarea>
-        <div class="lab-editor-toolbar">
-          <span class="lab-editor-hint">Allowed: variables, math, print, conditions and bounded for-loops.</span>
-          <button class="lab-button" id="lab-reset-code" type="button">RESET SAMPLE</button>
+          </div>
+          <footer class="editor-foot">
+            <span class="editor-hint">VARS / EXPRESSIONS / MATH / IF / BOUNDED LOOPS / PRINT</span>
+            <span id="lab-editor-count">0 LINES · 0 CHARS</span>
+          </footer>
         </div>
-        <pre class="lab-code-output" id="lab-code-output" aria-live="polite">Python execution output will appear here.</pre>
+
+        <div class="output-station">
+          <div class="output-heading"><span><i></i> STANDARD OUTPUT</span><div><span id="lab-output-state">IDLE</span><button class="copy-output" id="lab-copy-output" type="button">COPY OUTPUT ↗</button></div></div>
+          <pre class="lab-code-output" id="lab-code-output" aria-live="polite">Execution output will appear here when your program runs.</pre>
+        </div>
       </section>
+
+      <div class="shortcut-strip">
+        <span>KEYBOARD SHORTCUT</span><kbd>CTRL</kbd><b>+</b><kbd>ENTER</kbd><span>RUN CURRENT SOURCE</span>
+        <i></i><span>BOUNDED EXECUTION / PRIVATE SESSION / NO THIRD-PARTY EDITOR</span>
+      </div>
     </section>
-    <footer class="lab-footer">PRIVATE PYTHON SERVICE / WEBSITE CORE REMAINS UNCHANGED</footer>
+
+    <footer class="lab-footer">
+      <div class="footer-left"><span class="footer-symbol">N.</span><span>NEW YEAR.EXE 2027</span></div>
+      <span>AN EXPERIMENT IN MAKING IDEAS VISIBLE.</span>
+      <a href="./index.html">RETURN TO MAIN EXPERIENCE ↗</a>
+    </footer>
   </main>
   <script type="module" src="./python-lab.js"></script>
 </body>
