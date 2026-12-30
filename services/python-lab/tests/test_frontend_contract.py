@@ -45,10 +45,11 @@ def test_python_lab_html_has_unique_ids_and_resolvable_js_selectors():
 
     javascript = (ROOT / "python-lab.js").read_text(encoding="utf-8")
     selectors = set(re.findall(
-        r"""document\\.querySelector\\(\\s*["']#([A-Za-z][\\w-]*)["']\\s*\\)""",
+        r"""document\.querySelector\(\s*["']#([A-Za-z][\w-]*)["']\s*\)""",
         javascript,
     ))
     missing = sorted(selectors - set(parser.ids))
+    assert selectors, "Expected ID-based DOM selectors in python-lab.js"
     assert not missing, f"JavaScript selectors missing from HTML: {missing}"
 
 
