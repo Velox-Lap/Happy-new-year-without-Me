@@ -11,7 +11,7 @@ test("the editorial hero uses the dedicated greeting visual asset", () => {
   assert.match(html, /href="\.\/css\/greeting-visual\.css"/);
   assert.match(html, /class="hero-composition"/);
   assert.match(html, /<figure class="hero-visual reveal"/);
-  assert.match(html, /src="\.\/assets\/new-year-2027-greeting\.webp"/);
+  assert.match(html, /src="\.\/assets\/new-year-2027-greeting\.svg"/);
   assert.match(html, /fetchpriority="high"/);
   assert.match(html, /width="1200"[\s\S]*height="675"/);
   assert.equal(existsSync(imagePath), true, "Greeting poster asset must exist");
