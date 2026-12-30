@@ -97,3 +97,24 @@ window.setInterval(() => {
     mum.draw();
   }
 }, 100);
+
+/* Sunset: rows below the waterline sway, the sun stays still. */
+const sea = document.getElementById("sunset");
+const water = sea.getContext("2d");
+const sun = new Image();
+const HORIZON = 238;
+function drawSea(time) {
+  water.drawImage(sun, 0, 0);
+  water.fillStyle = "#000";
+  water.fillRect(0, HORIZON, 480, 372 - HORIZON);
+  for (let y = HORIZON; y < 372; y += 2) {
+    const sway = calm ? 0 : Math.sin(y / 7 + time / 380) * (1 + (y - HORIZON) / 22);
+    water.drawImage(sun, 0, y, 480, 2, sway, y, 480, 2);
+  }
+}
+sun.onload = () => drawSea(0);
+sun.src = "./assets/stickers/sunset.webp";
+watch.observe(sea);
+if (!calm) window.setInterval(() => {
+  if (!document.hidden && visible.has("sunset") && sun.naturalWidth) drawSea(Date.now());
+}, 80);
