@@ -32,3 +32,30 @@ body.party .sticker { animation: dance .7s ease-in-out infinite alternate !impor
 
 @media (max-width: 900px) { .play-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { body.party .sticker { animation: none !important; } .calendar__top.is-torn { transition: none; } }
+
+.deco { pointer-events: none; height: auto; }
+.deco-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 26px; margin-top: 40px; }
+.deco-note { font: 16px var(--hand); color: #9fc1ff; rotate: -4deg; }
+.s-sm { width: 90px; } .s-md { width: clamp(100px, 13vw, 160px); } .s-arrow { width: 130px; rotate: 12deg; }
+.s-paper { width: clamp(130px, 17vw, 210px); rotate: -4deg; box-shadow: 4px 8px 0 rgba(0, 0, 0, .28); }
+.deco-sparkle { position: absolute; right: 3%; top: 5%; width: clamp(70px, 10vw, 140px); opacity: .75; }
+.wishes-section, .final-section { position: relative; overflow: hidden; }
+.deco-branch { display: block; width: min(70%, 460px); margin: 0 0 24px -22px; padding: 14px; background: var(--paper); rotate: -2deg; mix-blend-mode: normal; box-shadow: 4px 8px 0 rgba(0, 0, 0, .28); }
+.deco-clouds { display: block; width: 100%; margin-top: 36px; border: 8px solid var(--paper); box-shadow: 4px 8px 0 rgba(0, 0, 0, .28); rotate: 1deg; }
+.posters { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px; margin-bottom: 36px; }
+.poster { width: min(100%, 420px); border: 10px solid var(--paper); box-shadow: 4px 8px 0 rgba(0, 0, 0, .28); rotate: -2deg; }
+.poster--year { width: min(60%, 220px); rotate: 3deg; }
+.toybox { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 40px; }
+.toy { display: grid; justify-items: center; gap: 8px; border: 0; background: none; cursor: pointer; font: 15px var(--hand); color: var(--paper); }
+.toy__main { width: 170px; }
+.toy__cat { width: 90px; }
+.toy[aria-pressed="true"] img { animation: dance .35s ease-in-out infinite alternate; }
+.booth__camera { width: 90px; margin: 0 auto 10px; }
+.yay { width: 130px; height: auto; margin: 8px auto; display: block; }
+.final-section .deco-moon { position: absolute; right: 4%; top: 6%; width: clamp(80px, 13vw, 180px); }
+.final-section .deco-city { position: absolute; left: 0; bottom: 0; width: 100%; opacity: .28; }
+.walker { overflow: hidden; height: 62px; }
+.walker__cat { width: 76px; animation: walk 22s linear infinite; }
+@keyframes walk { from { transform: translateX(-90px); } to { transform: translateX(100vw); } }
+@media (prefers-reduced-motion: reduce) { .walker__cat, .toy[aria-pressed="true"] img { animation: none; } }
+.booth__tray button[data-sticker="sparkle"] { background: #1c3566; }

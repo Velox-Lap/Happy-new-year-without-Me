@@ -103,6 +103,7 @@ document.fonts?.ready.then(paintFoil);
 function revealPrize() {
   scratched = true;
   foil.classList.add("is-done");
+  $("#scratch-yay").hidden = false;
 }
 function scratchAt(event) {
   const box = foil.getBoundingClientRect();
@@ -237,3 +238,55 @@ $("#booth-save").addEventListener("click", () => {
 });
 draw();
 document.fonts?.ready.then(() => draw());
+
+/* Mixtape: a short original tune made with Web Audio, only after a tap. */
+const tape = $("#mixtape");
+const tune = [523, 659, 784, 659, 880, 784, 659, 587, 523, 587, 659, 784, 1047];
+let audio = null;
+let tuneTimer = 0;
+function stopTape() {
+  window.clearTimeout(tuneTimer);
+  audio?.close();
+  audio = null;
+  tape.setAttribute("aria-pressed", "false");
+  tape.querySelector("span").textContent = "กดฟังเทปปีใหม่";
+}
+tape.addEventListener("click", () => {
+  if (audio) return stopTape();
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!Context) return;
+  audio = new Context();
+  tune.forEach((frequency, index) => {
+    const start = audio.currentTime + index * 0.32;
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    oscillator.type = "triangle";
+    oscillator.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.12, start);
+    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+    oscillator.connect(gain).connect(audio.destination);
+    oscillator.start(start);
+    oscillator.stop(start + 0.5);
+  });
+  tape.setAttribute("aria-pressed", "true");
+  tape.querySelector("span").textContent = "กำลังเล่น… กดเพื่อหยุด";
+  tuneTimer = window.setTimeout(stopTape, tune.length * 320 + 400);
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden && audio) stopTape(); });
+
+/* Fan cat: petals blow across the screen. */
+$("#fan").addEventListener("click", () => {
+  if (calm) return;
+  for (let i = 0; i < 26; i += 1) {
+    const petal = document.createElement("span");
+    petal.className = "confetto";
+    petal.setAttribute("aria-hidden", "true");
+    petal.textContent = i % 3 ? "✿" : "❀";
+    petal.style.cssText = `left:-30px;top:${Math.random() * window.innerHeight}px;color:${i % 2 ? "#f4eee1" : "#9fc1ff"}`;
+    document.body.append(petal);
+    petal.animate(
+      [{ transform: "none" }, { transform: `translate(${window.innerWidth + 60}px, ${Math.random() * 160 - 80}px) rotate(540deg)` }],
+      { duration: 1400 + Math.random() * 1400, delay: Math.random() * 500, fill: "both" }
+    ).onfinish = () => petal.remove();
+  }
+});
