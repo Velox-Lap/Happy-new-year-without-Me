@@ -1,0 +1,19 @@
+.us-section { background: linear-gradient(rgba(16,27,51,.35), rgba(16,27,51,.35)), url('../assets/stickers/sky-dots.webp') center / cover; }
+.us-section .section-kicker { background:#fffaf0; padding:10px 14px; color:#1c3566; }
+.us-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px; align-items:center; max-width:880px; margin:28px auto 0; }
+.us-frame { position:relative; margin:0; }
+.us-border { display:block; width:100%; height:auto; position:relative; z-index:1; pointer-events:none; }
+.us-photo { position:absolute; object-fit:cover; background:#101b33; }
+.us-frame--paint .us-photo { left:19.6%; top:7.7%; width:75.9%; height:78%; object-position:50% 30%; }
+.us-frame--guitar .us-photo { left:21.6%; top:27.2%; width:70.9%; height:54.9%; object-position:50% 50%; transform:rotate(6deg) scale(.96); }
+.us-melon { position:absolute; z-index:2; width:28%; }
+.us-melon { right:-4%; bottom:-2%; }
+.us-player { display:block; position:relative; width:min(100%,440px); margin:40px auto 0; padding:0; border:0; background:none; cursor:pointer; }
+.us-player__face { position:absolute; left:3.4%; top:8.3%; width:47.6%; height:82.2%; object-fit:cover; border-radius:12px; }
+.us-bits { display:flex; justify-content:space-between; align-items:center; max-width:880px; margin:24px auto 0; }
+.us-fish { width:clamp(90px,16vw,150px); }
+.us-star { width:clamp(110px,20vw,200px); }
+@media (max-width:640px) { .us-grid { grid-template-columns:minmax(0,1fr); gap:24px; max-width:340px; } }
+.us-section > .us-frame--guitar { width:min(100%,360px); margin:32px auto 0; }
+.us-frame--guitar .us-photo--cat { object-fit:contain; background:#f9f8f5; }
+.us-credit { width:fit-content; margin:14px auto 0; padding:4px 12px; background:#fffaf0; color:#1c3566; font-size:14px; }

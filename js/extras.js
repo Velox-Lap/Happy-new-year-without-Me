@@ -239,40 +239,27 @@ $("#booth-save").addEventListener("click", () => {
 draw();
 document.fonts?.ready.then(() => draw());
 
-/* Mixtape: a short original tune made with Web Audio, only after a tap. */
+/* Mixtape: "The Language of Love" by Elen Lackner, loaded only after a tap. */
 const tape = $("#mixtape");
-const tune = [523, 659, 784, 659, 880, 784, 659, 587, 523, 587, 659, 784, 1047];
-let audio = null;
-let tuneTimer = 0;
-function stopTape() {
-  window.clearTimeout(tuneTimer);
-  audio?.close();
-  audio = null;
-  tape.setAttribute("aria-pressed", "false");
-  tape.querySelector("span").textContent = "กดฟังเทปปีใหม่";
+const player = $("#us-player");
+const song = new Audio();
+song.preload = "none";
+song.src = "./assets/audio/language-of-love.mp3";
+song.volume = 0.6;
+function showPlaying(playing) {
+  tape.setAttribute("aria-pressed", String(playing));
+  player.setAttribute("aria-pressed", String(playing));
+  tape.querySelector("span").textContent = playing ? "กำลังเล่น… กดเพื่อหยุด" : "กดฟังเทปปีใหม่";
 }
-tape.addEventListener("click", () => {
-  if (audio) return stopTape();
-  const Context = window.AudioContext || window.webkitAudioContext;
-  if (!Context) return;
-  audio = new Context();
-  tune.forEach((frequency, index) => {
-    const start = audio.currentTime + index * 0.32;
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
-    oscillator.type = "triangle";
-    oscillator.frequency.value = frequency;
-    gain.gain.setValueAtTime(0.12, start);
-    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
-    oscillator.connect(gain).connect(audio.destination);
-    oscillator.start(start);
-    oscillator.stop(start + 0.5);
-  });
-  tape.setAttribute("aria-pressed", "true");
-  tape.querySelector("span").textContent = "กำลังเล่น… กดเพื่อหยุด";
-  tuneTimer = window.setTimeout(stopTape, tune.length * 320 + 400);
-});
-document.addEventListener("visibilitychange", () => { if (document.hidden && audio) stopTape(); });
+function toggleSong() {
+  if (!song.paused) return song.pause();
+  song.play().catch(() => showPlaying(false));
+}
+song.addEventListener("play", () => showPlaying(true));
+song.addEventListener("pause", () => showPlaying(false));
+tape.addEventListener("click", toggleSong);
+player.addEventListener("click", toggleSong);
+document.addEventListener("visibilitychange", () => { if (document.hidden) song.pause(); });
 
 /* Fan cat: petals blow across the screen. */
 $("#fan").addEventListener("click", () => {
