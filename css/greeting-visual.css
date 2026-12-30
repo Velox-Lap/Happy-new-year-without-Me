@@ -1,0 +1,410 @@
+/* ==========================================================================
+   NEW YEAR.EXE 2027 — PRIVATE GREETING VISUAL
+   Editorial transmission layout; isolated from the Python Lab modules.
+   ========================================================================== */
+
+.hero {
+  display: block;
+  min-height: max(760px, calc(100svh - 76px));
+  padding-top: clamp(44px, 5.5vw, 82px);
+  padding-bottom: 118px;
+}
+
+.hero-composition {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(28px, 4.4vw, 68px);
+  width: min(100%, 1480px);
+  margin-inline: auto;
+}
+
+.hero-content {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+.hero .eyebrow {
+  flex-wrap: wrap;
+  gap: 9px;
+  font-size: clamp(8px, .72vw, 10px);
+}
+
+.hero-pretitle {
+  margin: clamp(34px, 4vw, 52px) 0 -12px;
+  font-size: clamp(9px, .85vw, 12px);
+}
+
+.hero-year {
+  margin: 0 0 13px -7px;
+  font-size: clamp(118px, 15.4vw, 238px);
+  line-height: .84;
+  letter-spacing: -.12em;
+}
+
+.hero-message {
+  max-width: 520px;
+  margin-left: 0;
+}
+
+.hero-message h2 {
+  font-size: clamp(36px, 4.4vw, 58px);
+}
+
+.hero-lead {
+  max-width: 490px;
+  font-size: clamp(13px, 1.12vw, 15px);
+}
+
+.hero-thai {
+  max-width: 500px;
+  font-size: clamp(12px, 1vw, 13px);
+  line-height: 1.95;
+}
+
+.hero-visual {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  isolation: isolate;
+}
+
+.hero-visual::before {
+  position: absolute;
+  z-index: -1;
+  inset: 9% -8% -12%;
+  content: "";
+  background: radial-gradient(ellipse, rgba(55, 151, 255, .19), transparent 68%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.hero-visual__topline,
+.hero-visual__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  color: #7f92ad;
+  font: 8px/1.6 var(--mono);
+  letter-spacing: .13em;
+}
+
+.hero-visual__topline {
+  margin-bottom: 13px;
+}
+
+.hero-visual__signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a4dff0;
+}
+
+.hero-visual__signal i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 13px rgba(89, 225, 255, .8);
+  animation: greeting-signal 2.8s ease-in-out infinite;
+}
+
+.hero-visual__frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(114, 204, 255, .38);
+  background: #050d1c;
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, .44),
+    0 0 48px rgba(45, 142, 255, .12);
+}
+
+.hero-visual__frame::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(115deg, rgba(89, 225, 255, .06), transparent 28%, transparent 75%, rgba(89, 225, 255, .04)),
+    linear-gradient(0deg, rgba(4, 9, 20, .28), transparent 24%);
+  pointer-events: none;
+}
+
+.hero-visual__frame::after {
+  position: absolute;
+  z-index: 2;
+  top: -20%;
+  bottom: -20%;
+  left: -40%;
+  width: 22%;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(178, 235, 255, .17), transparent);
+  transform: skewX(-18deg);
+  animation: greeting-sweep 8.5s ease-in-out 1.4s infinite;
+  pointer-events: none;
+}
+
+.hero-visual__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(.96) contrast(1.03);
+  transition: transform 900ms cubic-bezier(.2, .75, .25, 1);
+}
+
+.hero-visual:hover .hero-visual__frame img {
+  transform: scale(1.018);
+}
+
+.hero-visual__serial {
+  position: absolute;
+  z-index: 3;
+  left: 13px;
+  bottom: 12px;
+  padding: 7px 9px;
+  border: 1px solid rgba(150, 224, 255, .25);
+  background: rgba(3, 10, 24, .56);
+  color: #d2eaff;
+  font: 7px var(--mono);
+  letter-spacing: .14em;
+  backdrop-filter: blur(8px);
+}
+
+.hero-visual__footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(137, 174, 211, .18);
+}
+
+.hero-visual__footer strong {
+  color: #c9e8ff;
+  font-weight: 500;
+}
+
+.hero-side-note {
+  display: none;
+}
+
+/* The discovered image becomes a second, intentional reward after the star puzzle. */
+.surprise-reveal {
+  width: min(100%, 760px);
+}
+
+.greeting-reveal {
+  width: min(100%, 700px);
+  margin: 30px auto 0;
+  border: 1px solid rgba(89, 225, 255, .28);
+  background: rgba(4, 12, 26, .54);
+  text-align: left;
+}
+
+.greeting-reveal summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  min-height: 54px;
+  padding: 0 18px;
+  color: #b9d3e8;
+  font: 9px/1.5 var(--mono);
+  letter-spacing: .13em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.greeting-reveal summary::-webkit-details-marker {
+  display: none;
+}
+
+
+.greeting-reveal summary span:last-child {
+  color: var(--cyan);
+  transition: transform .25s ease;
+}
+
+.greeting-reveal[open] summary {
+  border-bottom: 1px solid rgba(89, 225, 255, .18);
+}
+
+.greeting-reveal[open] summary span:last-child {
+  transform: rotate(45deg);
+}
+
+.greeting-reveal__figure {
+  margin: 0;
+  padding: clamp(10px, 2vw, 18px);
+  animation: greeting-unseal .55s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.greeting-reveal__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border: 1px solid rgba(89, 225, 255, .22);
+  background: #050d1c;
+}
+
+.greeting-reveal__figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 11px;
+  color: #7186a2;
+  font: 8px/1.6 var(--mono);
+  letter-spacing: .12em;
+}
+
+.greeting-reveal__figure figcaption span:last-child {
+  color: var(--cyan);
+}
+
+@keyframes greeting-signal {
+  0%, 100% { opacity: .55; box-shadow: 0 0 8px rgba(89, 225, 255, .45); }
+  50% { opacity: 1; box-shadow: 0 0 17px rgba(89, 225, 255, .95); }
+}
+
+@keyframes greeting-sweep {
+  0%, 16% { left: -40%; opacity: 0; }
+  23% { opacity: .8; }
+  44%, 100% { left: 130%; opacity: 0; }
+}
+
+@keyframes greeting-unseal {
+  from { opacity: 0; transform: translateY(12px); clip-path: inset(0 0 14%); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0); }
+}
+
+@media (max-width: 1100px) {
+  .hero-composition {
+    grid-template-columns: minmax(0, .95fr) minmax(350px, 1.05fr);
+    gap: 28px;
+  }
+
+  .hero-year {
+    font-size: clamp(112px, 16vw, 180px);
+  }
+
+  .hero-message h2 {
+    font-size: clamp(34px, 4vw, 48px);
+  }
+
+  .hero-actions {
+    gap: 9px;
+  }
+
+  .hero-actions .button {
+    padding-inline: 15px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 0;
+    padding-top: 45px;
+    padding-bottom: 136px;
+  }
+
+  .hero-composition {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    width: min(100%, 760px);
+  }
+
+  .hero-content {
+    max-width: 690px;
+  }
+
+  .hero-pretitle {
+    margin-top: 42px;
+    margin-bottom: -8px;
+  }
+
+  .hero-year {
+    font-size: clamp(145px, 31vw, 250px);
+  }
+
+  .hero-message {
+    max-width: 600px;
+  }
+
+  .hero-visual {
+    width: 100%;
+  }
+
+  .hero-bottom {
+    left: 22px;
+    right: 22px;
+    bottom: 25px;
+  }
+
+  .hero-coordinates {
+    display: none;
+  }
+
+  .hero-visual__topline,
+  .hero-visual__footer {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 540px) {
+  .hero-composition {
+    gap: 26px;
+  }
+
+  .hero-year {
+    font-size: clamp(116px, 34vw, 170px);
+  }
+
+  .hero-visual__topline,
+  .hero-visual__footer {
+    gap: 7px 12px;
+    font-size: 7px;
+    letter-spacing: .09em;
+  }
+
+  .hero-visual__serial {
+    left: 8px;
+    bottom: 8px;
+    padding: 6px 7px;
+    font-size: 6px;
+  }
+
+  .greeting-reveal summary {
+    min-height: 52px;
+    padding-inline: 12px;
+    font-size: 8px;
+    letter-spacing: .08em;
+  }
+
+  .greeting-reveal__figure figcaption {
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual__signal i,
+  .hero-visual__frame::after,
+  .greeting-reveal__figure {
+    animation: none !important;
+  }
+
+  .hero-visual__frame img,
+  .greeting-reveal summary span:last-child {
+    transition: none !important;
+  }
+}
