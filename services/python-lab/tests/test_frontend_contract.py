@@ -15,6 +15,8 @@ class PythonLabMarkup(HTMLParser):
         self.stylesheets = []
         self.module_scripts = []
         self.api_bases = []
+        self.preview_api_bases = []
+        self.production_hosts = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
@@ -26,6 +28,13 @@ class PythonLabMarkup(HTMLParser):
             self.module_scripts.append(attributes.get("src", ""))
         if "data-api-base" in attributes:
             self.api_bases.append(attributes["data-api-base"])
+        if "data-api-base-preview" in attributes:
+            self.preview_api_bases.append(attributes["data-api-base-preview"])
+        if "data-production-hosts" in attributes:
+            self.production_hosts.extend(
+                host.strip() for host in attributes["data-production-hosts"].split(",")
+                if host.strip()
+            )
 
 
 def _page_contract():
@@ -64,3 +73,20 @@ def test_python_lab_page_loads_its_assets_and_uses_https_backend():
     backend = urlparse(parser.api_bases[0])
     assert backend.scheme == "https"
     assert backend.netloc
+
+
+
+def test_vercel_preview_uses_staging_backend_and_production_keeps_stable_backend():
+    parser = _page_contract()
+    assert parser.api_bases == ["https://new-year-exe-python-lab-o0fh.onrender.com"]
+    assert parser.preview_api_bases == ["https://new-year-exe-python-lab-staging.onrender.com"]
+    assert "new-year-exe-2027.vercel.app" in parser.production_hosts
+
+    javascript = (ROOT / "python-lab.js").read_text(encoding="utf-8")
+    assert "hostname.endsWith(\".vercel.app\")" in javascript
+    assert "productionHosts.includes(hostname)" in javascript
+    assert "root.dataset.apiBasePreview" in javascript
+
+    preview_backend = urlparse(parser.preview_api_bases[0])
+    assert preview_backend.scheme == "https"
+    assert preview_backend.netloc
