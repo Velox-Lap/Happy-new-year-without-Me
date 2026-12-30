@@ -31,6 +31,12 @@ def request(method: str, path: str, *, origin: str | None = None,
         return error.code, dict(error.headers.items()), error.read()
 
 
+def response_header(headers: dict[str, str], name: str) -> str | None:
+    """HTTP field names are case-insensitive; proxies may normalize their case."""
+    wanted = name.lower()
+    return next((value for key, value in headers.items() if key.lower() == wanted), None)
+
+
 def report(name: str, ok: bool, evidence: str):
     print(f"{'PASS' if ok else 'FAIL'} | {name} | {evidence}", flush=True)
     return ok
@@ -81,8 +87,8 @@ def main() -> int:
     try:
         status, headers, _ = request("OPTIONS", "/api/session", origin=ALLOWED_ORIGIN,
                                      extra_headers=preflight_headers)
-        allow_origin = headers.get("Access-Control-Allow-Origin")
-        methods = headers.get("Access-Control-Allow-Methods", "")
+        allow_origin = response_header(headers, "Access-Control-Allow-Origin")
+        methods = response_header(headers, "Access-Control-Allow-Methods") or ""
         ok = status in (200, 204) and allow_origin == ALLOWED_ORIGIN and "POST" in methods
         failures += not report(
             "CORS production origin", ok,
@@ -94,7 +100,7 @@ def main() -> int:
     try:
         status, headers, _ = request("OPTIONS", "/api/session", origin=BLOCKED_ORIGIN,
                                      extra_headers=preflight_headers)
-        allow_origin = headers.get("Access-Control-Allow-Origin")
+        allow_origin = response_header(headers, "Access-Control-Allow-Origin")
         ok = allow_origin != BLOCKED_ORIGIN and status >= 400
         failures += not report(
             "CORS rejects unlisted origin", ok,
