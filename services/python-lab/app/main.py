@@ -9,6 +9,7 @@ import json
 import math
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
@@ -24,6 +25,7 @@ MAX_STREAM_SECONDS = 30 * 60
 HEARTBEAT_TIMEOUT_SECONDS = 90
 active_connections = 0
 login_attempts: dict[str, list[float]] = {}
+RENDER_EXECUTOR = ThreadPoolExecutor(max_workers=1, thread_name_prefix="python-lab-render")
 
 DEFAULT_LOCAL_ORIGINS = {
     "http://localhost:8000",
@@ -235,7 +237,8 @@ async def heart_stream(websocket: WebSocket):
                 await heartbeat_task
                 break
             started = time.perf_counter()
-            jpeg = render_heart_frame(angle, frame)
+            loop = asyncio.get_running_loop()
+            jpeg = await loop.run_in_executor(RENDER_EXECUTOR, render_heart_frame, angle, frame)
             await websocket.send_bytes(jpeg)
             frame += 1
             angle = (angle + 0.035 * speed) % math.tau
