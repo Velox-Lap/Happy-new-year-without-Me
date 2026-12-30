@@ -4,11 +4,17 @@ on:
   pull_request:
     paths:
       - "services/python-lab/**"
+      - "python-lab.html"
+      - "python-lab.css"
+      - "python-lab.js"
       - ".github/workflows/python-lab.yml"
   push:
     branches: [main]
     paths:
       - "services/python-lab/**"
+      - "python-lab.html"
+      - "python-lab.css"
+      - "python-lab.js"
       - ".github/workflows/python-lab.yml"
 
 jobs:
@@ -25,7 +31,23 @@ jobs:
           cache: pip
           cache-dependency-path: services/python-lab/requirements.txt
       - run: pip install -r requirements.txt
+      - name: Check Python Lab frontend JavaScript syntax
+        run: node --check ../../python-lab.js
       - run: pytest -q
       - name: Build Render Docker image
         run: docker build -f services/python-lab/Dockerfile -t python-lab:ci .
         working-directory: .
+
+  runtime-smoke:
+    name: Render runtime smoke checks (no credentials)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Probe deployed Render API and origin policy
+        env:
+          PYTHON_LAB_API_BASE: https://new-year-exe-python-lab-staging.onrender.com
+          PYTHON_LAB_ALLOWED_ORIGIN: https://new-year-exe-2027-git-agent-python-labradical-st-212bde-velox19.vercel.app
+        run: python services/python-lab/scripts/runtime_smoke.py
