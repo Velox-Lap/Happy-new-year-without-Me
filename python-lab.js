@@ -55,7 +55,7 @@ total = 0
 for index in range(1, 11):
     value = index * index
     total += value
-    print(f"step {index:02d}: square = {value}")
+    print(f"step {index}: square = {value}")
 
 print(f"Sum of squares: {total}")
 print(f"sqrt(total): {math.sqrt(total):.2f}")`
