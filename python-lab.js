@@ -87,8 +87,17 @@ function setOutputState(message) {
   outputState.textContent = message;
 }
 function apiBase() {
-  const raw = root.dataset.apiBase?.trim();
-  if (!raw) throw new Error("Python backend URL is not configured.");
+  const hostname = window.location.hostname.toLowerCase();
+  const productionHosts = (root.dataset.productionHosts || "new-year-exe-2027.vercel.app")
+    .split(",")
+    .map((host) => host.trim().toLowerCase())
+    .filter(Boolean);
+  const isVercelPreview = hostname.endsWith(".vercel.app") && !productionHosts.includes(hostname);
+  const configuredBase = isVercelPreview
+    ? root.dataset.apiBasePreview
+    : root.dataset.apiBase;
+  const raw = configuredBase?.trim();
+  if (!raw) throw new Error("Python backend URL is not configured for this deployment.");
   const url = new URL(raw);
   if (url.protocol !== "https:" && url.hostname !== "localhost" && url.hostname !== "127.0.0.1") {
     throw new Error("Python backend must use HTTPS.");
