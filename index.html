@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="./css/scrapbook.css">
   <link rel="stylesheet" href="./css/extras.css">
   <link rel="stylesheet" href="./css/us.css">
+  <link rel="stylesheet" href="./css/fun.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b12'/%3E%3Cpath d='M32 8 38 26 56 32 38 38 32 56 26 38 8 32 26 26Z' fill='%2359e1ff'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -86,6 +87,7 @@
 
     <main>
       <section class="hero section-pad" id="home">
+        <div class="hero-towers" aria-hidden="true"></div>
         <div class="hero-grid" aria-hidden="true"></div>
         <div class="hero-orbit hero-orbit--one" aria-hidden="true"></div>
         <div class="hero-orbit hero-orbit--two" aria-hidden="true"></div>
@@ -191,6 +193,10 @@
         <div class="us-bits"><button type="button" class="us-slurp" id="us-slurp" aria-label="ป้อนบะหมี่ให้แมว"><img src="./assets/stickers/cat-noodle.webp" alt="" loading="lazy"><span>แตะให้แมวซู้ดบะหมี่</span></button><img class="sticker us-fish" src="./assets/stickers/fish.webp" alt="" loading="lazy" decoding="async"><img class="sticker us-star" src="./assets/stickers/star-collage.webp" alt="" loading="lazy" decoding="async"></div>
       </section>
 
+      <section class="section-pad" id="voice">
+<div class="fun-card"><h3>เทปเสียงถึงเธอ</h3><button type="button" class="voice-disc" id="voice-disc" aria-pressed="false" aria-label="เล่นหรือหยุดเสียง"><img src="./assets/stickers/vinyl.webp" alt="" loading="lazy"></button><p id="voice-label" aria-live="polite">แตะแผ่นเสียงเพื่อฟัง</p></div>
+      </section>
+
       <div class="calendar-wrap section-pad">
         <p class="play-label">ฉีกปฏิทินดูสิ ↓</p>
         <div class="calendar">
@@ -233,10 +239,12 @@
         <div class="deco-row"><img class="sticker s-md" src="./assets/stickers/lotus.webp" alt="" width="360" height="313" loading="lazy" decoding="async"><img class="deco s-paper" src="./assets/stickers/jellyfish.webp" alt="" width="420" height="438" loading="lazy" decoding="async"><img class="sticker s-sm" src="./assets/stickers/clover.webp" alt="" width="360" height="418" loading="lazy" decoding="async"></div>
         <div class="fortune">
           <img class="fortune-arrow" src="./assets/stickers/arrow.webp" alt="" loading="lazy">
+          <img class="pendant" src="./assets/us/pendant.webp" alt="จี้นำโชค" loading="lazy">
           <button class="fortune-cat" id="fortune-draw" type="button" aria-label="จับเซียมซีปีใหม่ 2027">
             <img src="./assets/stickers/cat-point.webp" alt="" width="445" height="446" loading="lazy">
           </button>
           <p class="fortune-slip" id="fortune-slip" aria-live="polite">แตะแมว แล้วรับคำทำนายปี 2027 ของเธอ</p>
+          <button type="button" class="shake-btn" id="shake-enable">เปิดโหมดเขย่าเสี่ยงคำทำนาย</button>
         </div>
         <p class="wish-footnote reveal"><span class="tiny-star">✳</span> เปิดอ่านทีละข้อความ — ไม่มีข้อกำหนดว่าปีนี้เธอต้องเป็นแบบไหน</p>
       </section>
@@ -310,6 +318,14 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <section class="section-pad" id="arcade">
+        <div class="section-kicker reveal"><span>แก้เบื่อ</span><span>เล่นได้ตามใจ</span></div>
+<div class="fun-card"><h3>ต่อจิ๊กซอว์รูปเรา</h3><p>แตะ 2 ชิ้นเพื่อสลับที่</p><div class="jigsaw" id="jigsaw"></div><p id="jigsaw-message" aria-live="polite" hidden>ต่อครบแล้ว! ปีหน้าขอถ่ายรูปด้วยกันอีกเยอะ ๆ นะ ♡</p><div class="fun-row"><button type="button" id="jigsaw-shuffle">สลับใหม่</button></div></div>
+<div class="fun-card"><img class="signals" src="./assets/stickers/signals.webp" alt="" loading="lazy"><h3>เกมงูเก็บหัวใจ</h3><p id="snake-score" aria-live="polite"></p><canvas id="snake-canvas" width="320" height="320" aria-label="กระดานเกมงู"></canvas><div class="snake-pad"><button type="button" data-way="up" aria-label="ขึ้น">▲</button><button type="button" data-way="left" aria-label="ซ้าย">◀</button><button type="button" data-way="down" aria-label="ลง">▼</button><button type="button" data-way="right" aria-label="ขวา">▶</button></div><div class="fun-row"><button type="button" id="snake-start">เริ่มเกม</button></div></div>
+<div class="fun-card"><h3>วาดเล่นบนรูป</h3><canvas id="paint-canvas" width="600" height="800" aria-label="กระดานวาดรูป"></canvas><div class="fun-row"><button type="button" data-ink="#e8604c" style="background:#e8604c" aria-label="แดง" aria-pressed="true"></button><button type="button" data-ink="#ffd76a" style="background:#ffd76a" aria-label="เหลือง" aria-pressed="false"></button><button type="button" data-ink="#2f6fed" style="background:#2f6fed" aria-label="น้ำเงิน" aria-pressed="false"></button><button type="button" data-ink="#ffffff" style="background:#ffffff" aria-label="ขาว" aria-pressed="false"></button><button type="button" data-ink="#111111" style="background:#111111" aria-label="ดำ" aria-pressed="false"></button></div><div class="fun-row"><button type="button" id="paint-switch">เปลี่ยนรูป</button><button type="button" id="paint-clear">ลบเส้น</button><button type="button" id="paint-save">บันทึกรูป</button></div></div>
+<div class="fun-card"><h3>ปล่อยโคมคำอธิษฐาน</h3><div class="lantern-sky" id="lantern-sky"></div><form class="lantern-form" id="lantern-form"><input id="lantern-wish" maxlength="40" placeholder="พิมพ์คำอธิษฐาน" aria-label="คำอธิษฐาน"><button type="submit">ปล่อยโคม</button></form><p id="lantern-status" aria-live="polite">คำอธิษฐานไม่ถูกส่งหรือบันทึกไว้</p></div>
       </section>
 
       <section class="surprise-section section-pad" id="surprise">
@@ -421,6 +437,8 @@
         </div>
       </section>
 
+      <button type="button" class="hands" id="hands"><img src="./assets/stickers/hands.webp" alt="ภาพพิกเซลมือสองข้างยื่นเข้าหากัน" loading="lazy"><span>แตะให้มือถึงกัน</span></button>
+
       <section class="final-section section-pad" id="final"><img class="deco deco-moon" src="./assets/stickers/moon.webp" alt="" width="360" height="364" loading="lazy" decoding="async"><img class="deco deco-city" src="./assets/stickers/skyline.webp" alt="" loading="lazy">
         <div class="final-starfield" aria-hidden="true"></div>
         <img class="sticker sticker--blossom" src="./assets/stickers/blossom.webp" alt="" width="420" height="414" loading="lazy" decoding="async">
@@ -467,6 +485,7 @@
   <script type="module" src="./js/main.js"></script>
   <script type="module" src="./js/scrapbook.js"></script>
   <script type="module" src="./js/extras.js"></script>
+  <script type="module" src="./js/fun.js"></script>
   <!-- NEW YEAR 2027 FESTIVAL MODULE: remove this script to uninstall its behavior. -->
   <script type="module" src="./js/new-year-theme.js"></script>
 </body>

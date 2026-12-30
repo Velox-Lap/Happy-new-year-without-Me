@@ -255,7 +255,8 @@ function toggleSong() {
   if (!song.paused) return song.pause();
   song.play().catch(() => showPlaying(false));
 }
-song.addEventListener("play", () => showPlaying(true));
+song.addEventListener("play", () => { showPlaying(true); document.dispatchEvent(new Event("song-play")); });
+document.addEventListener("voice-play", () => song.pause());
 song.addEventListener("pause", () => showPlaying(false));
 tape.addEventListener("click", toggleSong);
 player.addEventListener("click", toggleSong);

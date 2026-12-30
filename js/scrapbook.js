@@ -110,7 +110,7 @@ restartNapTimer();
 // Tap an empty spot and a flower pops up.
 let flowerCount = 0;
 document.querySelector("main")?.addEventListener("click", (event) => {
-  if (calm || event.target.closest("a, button, input, summary, iframe, img, article, figure, canvas, p, h1, h2, h3, .calendar, .midnight-note, .countdown-card, .archive-console, .letter-module, .surprise-card")) return;
+  if (calm || event.target.closest("a, button, input, summary, iframe, img, article, figure, canvas, p, h1, h2, h3, .calendar, .midnight-note, .countdown-card, .archive-console, .letter-module, .surprise-card, .fun-card")) return;
   const flower = document.createElement("img");
   flowerCount += 1;
   flower.src = `./assets/stickers/${flowerCount % 2 ? "blossom" : "lily-ink"}.webp`;
