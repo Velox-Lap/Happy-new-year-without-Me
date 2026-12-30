@@ -210,7 +210,8 @@ async def heart_stream(websocket: WebSocket):
         await websocket.close(code=1008, reason="Private Lab authentication required")
         return
 
-    scene = websocket.query_params.get("scene", "heart")
+    query_params = getattr(websocket, "query_params", {})
+    scene = query_params.get("scene", "heart")
     if scene not in {"heart", "kor-guller"}:
         await websocket.close(code=1008, reason="Unknown render scene")
         return
