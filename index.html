@@ -170,7 +170,7 @@
 
       <section class="archive-section section-pad" id="archive">
         <div class="section-kicker reveal"><span>สมุดความทรงจำ</span><span>ปี 2026</span></div>
-        <div class="sticker-host"><img class="sticker sticker--camera" src="./assets/stickers/camera.webp" alt="" width="473" height="520" loading="lazy" decoding="async"></div>
+        <div class="sticker-host"><img class="sticker sticker--cat-camera" src="./assets/stickers/cat-camera.webp" alt="" width="457" height="418" loading="lazy" decoding="async"><img class="sticker sticker--camera" src="./assets/stickers/camera.webp" alt="" width="473" height="520" loading="lazy" decoding="async"></div>
         <div class="section-heading-row reveal">
           <div><p class="eyebrow">A YEAR WORTH KEEPING</p><h2>Memory Archive<span class="accent-dot">.</span></h2></div>
           <p class="section-side-copy">Every year leaves something behind.<br>Some moments deserve to stay.</p>
@@ -194,14 +194,22 @@
           <div><p class="eyebrow">A LITTLE UNIVERSE OF WISHES</p><h2>For your becoming<span class="accent-dot">.</span></h2></div>
           <p class="section-side-copy">Things I hope the universe<br>gives you this year.</p>
         </div>
+        <div class="sticker-host"><img class="sticker sticker--lily-ink" src="./assets/stickers/lily-ink.webp" alt="" width="380" height="362" loading="lazy" decoding="async"></div>
         <div class="wish-grid" id="wish-grid"></div>
+        <div class="fortune">
+          <img class="fortune-arrow" src="./assets/stickers/arrow.webp" alt="" loading="lazy">
+          <button class="fortune-cat" id="fortune-draw" type="button" aria-label="จับเซียมซีปีใหม่ 2027">
+            <img src="./assets/stickers/cat-point.webp" alt="" width="445" height="446" loading="lazy">
+          </button>
+          <p class="fortune-slip" id="fortune-slip" aria-live="polite">แตะแมว แล้วรับคำทำนายปี 2027 ของเธอ</p>
+        </div>
         <p class="wish-footnote reveal"><span class="tiny-star">✳</span> เปิดอ่านทีละข้อความ — ไม่มีข้อกำหนดว่าปีนี้เธอต้องเป็นแบบไหน</p>
       </section>
 
       <section class="letter-section section-pad" id="letter">
         <div class="section-kicker reveal"><span>จดหมาย</span><span>เขียนจากใจ</span></div>
         <div class="letter-layout">
-          <div class="letter-aside reveal"><p class="eyebrow">A MESSAGE, JUST FOR YOU</p><h2>Some words<br>are better<br><em>kept close.</em></h2><div class="letter-meta"><span>FILE NAME</span><strong>LETTER_2027.txt</strong><span>FROM</span><strong>VELOX</strong><span>TO</span><strong>YONGYEE</strong></div></div>
+          <div class="letter-aside reveal"><p class="eyebrow">A MESSAGE, JUST FOR YOU</p><h2>Some words<br>are better<br><em>kept close.</em></h2><div class="letter-meta"><span>FILE NAME</span><strong>LETTER_2027.txt</strong><span>FROM</span><strong>VELOX</strong><span>TO</span><strong>YONGYEE</strong></div><img class="sticker sticker--lily-panel" src="./assets/stickers/lily-panel.webp" alt="" width="420" height="830" loading="lazy" decoding="async"></div>
           <div class="letter-module reveal">
             <div class="letter-module-head"><span><span class="status-dot"></span> จดหมายของเธอ</span><span>READ WHENEVER YOU'RE READY</span></div>
             <div class="letter-locked" id="letter-locked">
@@ -230,13 +238,17 @@
         </div>
         <div class="mission-intro reveal"><span class="mission-orbit" aria-hidden="true"></span><p>ไม่จำเป็นต้องมีแผนที่สมบูรณ์ตั้งแต่วันแรก ค่อย ๆ เลือกสิ่งที่อยากลอง แล้วเติบโตไปในจังหวะของตัวเอง</p><span class="mono-label">YOUR YEAR / YOUR PACE</span></div>
         <div class="mission-grid" id="mission-grid"></div>
+        <div class="victory" id="victory" hidden>
+          <img class="victory__stamp" src="./assets/stickers/success.webp" alt="SUCCESS" loading="lazy">
+          <img class="victory__cat" src="./assets/stickers/cat-win.webp" alt="แมวพูดว่า Nope, I'd win" loading="lazy">
+        </div>
         <p class="storage-note" id="mission-storage-note" aria-live="polite"></p>
         <div class="mission-bottom"><span class="mono-label">PROGRESS IS PERSONAL — NO DEADLINES ATTACHED</span><button class="text-button" id="reset-missions" type="button">RESET CHECKLIST ↺</button></div>
       </section>
 
       <section class="surprise-section section-pad" id="surprise">
         <div class="section-kicker reveal"><span>เดี๋ยวก่อน</span><span>ยังมีอีกอย่าง</span></div>
-        <div class="sticker-host"><img class="sticker sticker--bleh" src="./assets/stickers/cat-bleh.webp" alt="" width="480" height="327" loading="lazy" decoding="async"></div>
+        <div class="sticker-host"><img class="sticker sticker--bang" src="./assets/stickers/bang.webp" alt="" width="300" height="370" loading="lazy" decoding="async"><img class="sticker sticker--bleh" src="./assets/stickers/cat-bleh.webp" alt="" width="480" height="327" loading="lazy" decoding="async"></div>
         <div class="surprise-card reveal">
           <div class="surprise-decoration" aria-hidden="true"><span></span><i></i><b></b></div>
           <div class="surprise-copy" id="surprise-intro">
@@ -345,6 +357,7 @@
 
       <section class="final-section section-pad" id="final">
         <div class="final-starfield" aria-hidden="true"></div>
+        <img class="sticker sticker--blossom" src="./assets/stickers/blossom.webp" alt="" width="420" height="414" loading="lazy" decoding="async">
         <div class="final-content reveal">
           <p class="eyebrow"><span class="status-dot"></span> ส่งถึงแล้ว ♡</p>
           <h2>BEGINNING OF<br><em>ANOTHER CHAPTER.</em></h2>
@@ -357,6 +370,7 @@
       </section>
     </main>
 
+    <button class="nap-cat" id="nap-cat" type="button" aria-label="ปลุกแมว" hidden><img src="./assets/stickers/cat-sleep.webp" alt=""><span>ZZZ… แตะเพื่อปลุก</span></button>
     <footer class="site-footer"><a class="footer-brand" href="#home">NEW YEAR<span>.EXE</span></a><span>A PERSONAL DIGITAL GIFT / 2027</span><a href="#home">BACK TO TOP ↑</a></footer>
 
     <!-- NEW YEAR 2027 FESTIVAL MODULE: standalone switch; does not modify core controls. -->

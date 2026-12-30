@@ -54,3 +54,73 @@ document.querySelectorAll(".sticker").forEach((sticker) => {
   });
   sticker.addEventListener("pointercancel", () => { start = null; });
 });
+
+// New Year fortune: new wishes written for this page, safe to edit.
+const fortunes = [
+  "ปีนี้จะมีของอร่อยที่ถูกใจโผล่มาแบบไม่ทันตั้งตัว",
+  "เรื่องที่พยายามอยู่ จะค่อย ๆ เห็นผล อย่าเพิ่งรีบท้อนะ",
+  "จะมีวันที่หัวเราะจนปวดแก้มอีกหลายวันเลย",
+  "ได้นอนเต็มอิ่มมากขึ้น (ถ้าเลิกไถมือถือก่อนนอน)",
+  "มีโอกาสใหม่เข้ามา ลองเปิดประตูดูสักครั้ง",
+  "วันไหนเหนื่อย ก็พักได้ ไม่ต้องเก่งทุกวัน"
+];
+let last = -1;
+const drawButton = document.querySelector("#fortune-draw");
+drawButton?.addEventListener("click", () => {
+  let next = Math.floor(Math.random() * fortunes.length);
+  if (next === last) next = (next + 1) % fortunes.length;
+  last = next;
+  document.querySelector("#fortune-slip").textContent = fortunes[next];
+  drawButton.classList.remove("is-shaking");
+  void drawButton.offsetWidth;
+  drawButton.classList.add("is-shaking");
+  const box = drawButton.getBoundingClientRect();
+  burst(box.left + box.width / 2, box.top + 30);
+});
+
+// SUCCESS stamp appears once every mission is ticked.
+const missions = document.querySelector("#mission-grid");
+const victory = document.querySelector("#victory");
+function checkVictory() {
+  const cards = missions.querySelectorAll(".mission-card");
+  victory.hidden = !(cards.length && [...cards].every((card) => card.classList.contains("is-complete")));
+}
+if (missions && victory) {
+  new MutationObserver(checkVictory).observe(missions, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+  checkVictory();
+}
+
+// A sleepy cat shows up after 25 idle seconds.
+const nap = document.querySelector("#nap-cat");
+let napTimer = 0;
+function restartNapTimer() {
+  window.clearTimeout(napTimer);
+  napTimer = window.setTimeout(() => {
+    if (nap && !document.body.classList.contains("booting")) nap.hidden = false;
+  }, 25000);
+}
+["pointerdown", "keydown", "scroll"].forEach((type) => window.addEventListener(type, restartNapTimer, { passive: true }));
+nap?.addEventListener("click", () => {
+  const box = nap.getBoundingClientRect();
+  burst(box.left + box.width / 2, box.top);
+  nap.hidden = true;
+});
+restartNapTimer();
+
+// Tap an empty spot and a flower pops up.
+let flowerCount = 0;
+document.querySelector("main")?.addEventListener("click", (event) => {
+  if (calm || event.target.closest("a, button, input, summary, iframe, img, article, figure, p, h1, h2, h3, .countdown-card, .archive-console, .letter-module, .surprise-card")) return;
+  const flower = document.createElement("img");
+  flowerCount += 1;
+  flower.src = `./assets/stickers/${flowerCount % 2 ? "blossom" : "lily-ink"}.webp`;
+  flower.alt = "";
+  flower.className = "sprout";
+  flower.style.left = `${event.pageX}px`;
+  flower.style.top = `${event.pageY}px`;
+  document.body.append(flower);
+  flower.animate(
+    [{ scale: 0, rotate: "-90deg" }, { scale: 1.15, rotate: "10deg", offset: 0.25 }, { scale: 1, offset: 0.7 }, { scale: 1, opacity: 0 }],
+    { duration: 2600, easing: "ease-out" }
+  ).onfinish = () => flower.remove();
+});
