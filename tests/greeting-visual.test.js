@@ -19,6 +19,7 @@ test("the editorial hero uses the dedicated greeting visual asset", () => {
 
 test("the surprise sequence can unseal the same greeting without extra JavaScript", () => {
   assert.match(html, /<details class="greeting-reveal">/);
+  assert.match(html, /GREETING_2027\.SVG/);
   assert.match(html, /UNSEAL THE PERSONAL GREETING/);
   assert.match(html, /loading="lazy"/);
   assert.match(css, /\.greeting-reveal\[open\]/);
