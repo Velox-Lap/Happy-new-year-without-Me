@@ -5,9 +5,11 @@ A private Python 3.11 service that executes a restricted Python subset and strea
 ## Runtime architecture
 
 - Original VELOX heart renderer is loaded from \`tools/heart_art/render_heart.py\`.
+- Kor Güller procedural ASCII bouquet is integrated from `app/kor_guller_engine.py`; its original `diamondart.dev` HUD credit is retained, and a Pygame-to-JPEG adapter feeds the existing WebSocket output contract.
 - Pygame runs headlessly with SDL's dummy video driver. NumPy computes the 3D geometry, surface normals, projection, lighting and particles.
 - FastAPI + Uvicorn transports JPEG frames to the browser over WebSocket at up to 8 FPS.
 - The heart camera yaw changes continuously. The browser receives each rendered frame as a binary WebSocket message.
+- The authenticated WebSocket accepts `scene=heart` (default, 8 FPS) or `scene=kor-guller` (procedural ASCII bouquet, 3 FPS target). Kor Güller animates firelight, embers, glints and drifting petals from a time input.
 - Output is rendered at 540 × 960. Two concurrent sessions are permitted, with a 30-minute maximum stream duration.
 - A dedicated source editor sends code to a deliberately restricted Python runner. It supports variables, arithmetic, \`math\`, \`print\`, conditionals and bounded \`for range(...)\` loops. It does not expose arbitrary imports, filesystem access, network access, shell commands, dynamic execution or package installation.
 - Access is protected by a shared access key. The backend exchanges it for a signed 12-hour session token. WebSocket authentication uses a negotiated subprotocol so the token is not placed in the URL.
