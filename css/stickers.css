@@ -1,0 +1,16 @@
+/* Sticker collage. Remove this file's <link> and the .sticker images to undo. */
+.sticker { display: block; height: auto; pointer-events: none; user-select: none; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .45)); }
+.hero-year .sticker--year { width: min(100%, 620px); margin: 14px 0; }
+/* Section stickers take their own row, so they never cover text or buttons. */
+.sticker-host { display: flex; justify-content: flex-end; margin: 28px 0 -36px; }
+.sticker--camera { width: clamp(90px, 14vw, 180px); rotate: -8deg; }
+.sticker--cat-grad { width: clamp(90px, 12vw, 160px); rotate: -6deg; }
+.sticker--bleh { width: clamp(130px, 17vw, 220px); rotate: 5deg; }
+/* Hero stickers sit under the greeting card, in flow. */
+.hero-visual .sticker { display: inline-block; vertical-align: middle; }
+.sticker--burst { width: clamp(60px, 8vw, 100px); margin: 14px 0 0; rotate: -18deg; }
+.sticker--cat-cap { width: clamp(100px, 13vw, 170px); margin: 14px 0 0 calc(100% - clamp(170px, 22vw, 280px)); rotate: 7deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .sticker-host .sticker { animation: sticker-float 6s ease-in-out infinite alternate; }
+  @keyframes sticker-float { to { translate: 0 -8px; } }
+}

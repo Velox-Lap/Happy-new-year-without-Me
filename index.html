@@ -12,11 +12,13 @@
   <title>NEW YEAR.EXE 2027 — For หย่งหยี</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/main.css">
   <!-- NEW YEAR 2027 FESTIVAL MODULE: remove this link to uninstall its styling. -->
   <link rel="stylesheet" href="./css/new-year-2027.css">
   <link rel="stylesheet" href="./css/greeting-visual.css">
+  <link rel="stylesheet" href="./css/stickers.css">
+  <link rel="stylesheet" href="./css/scrapbook.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b12'/%3E%3Cpath d='M32 8 38 26 56 32 38 38 32 56 26 38 8 32 26 26Z' fill='%2359e1ff'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -89,12 +91,13 @@
           <div class="hero-content">
             <div class="eyebrow reveal"><span class="eyebrow-line"></span> A PERSONAL NEW YEAR EXPERIENCE <span class="eyebrow-year">NO. 001 / 2027</span></div>
             <p class="hero-pretitle reveal">A NEW CHAPTER BEGINS.</p>
-            <h1 class="hero-year reveal" aria-label="2027">20<span>2</span>7</h1>
+            <h1 class="hero-year reveal" aria-label="2027"><img class="sticker sticker--year" src="./assets/stickers/year-2027.webp" alt="" width="741" height="398" decoding="async"></h1>
             <div class="hero-message reveal">
               <span class="recipient-tag">TO: <strong id="recipient-name">หย่งหยี</strong></span>
               <h2>Happy New Year<span class="accent-dot">.</span></h2>
               <p class="hero-lead">Another year begins. Even from afar, I wanted to make a little place where this moment could reach you.</p>
               <p class="hero-thai">ถึงปีนี้เราจะไม่ได้อยู่ตรงนั้นด้วยกัน เค้าก็อยากมีอะไรสักอย่างที่ส่งคำอวยพรไปถึงเธอได้ ขอให้ปีใหม่นี้เต็มไปด้วยโอกาส ความสำเร็จ และเรื่องราวดี ๆ</p>
+              <span class="drag-hint">ลองลากหรือแตะสติกเกอร์ดูสิ ↝</span>
               <div class="hero-actions">
                 <a class="button button--primary" href="#countdown">EXPLORE YOUR 2027 <span aria-hidden="true">↘</span></a>
                 <a class="button button--outline" href="./python-lab.html">OPEN PYTHON LAB <span aria-hidden="true">↗</span></a>
@@ -104,8 +107,7 @@
 
           <figure class="hero-visual reveal" aria-label="NEW YEAR.EXE 2027 personal greeting visual">
             <div class="hero-visual__topline">
-              <span>PRIVATE TRANSMISSION / 001</span>
-              <span class="hero-visual__signal"><i aria-hidden="true"></i> SIGNAL DELIVERED</span>
+              <span>♡ การ์ดใบนี้ของเธอ ♡</span>
             </div>
             <div class="hero-visual__frame">
               <img
@@ -123,6 +125,7 @@
               <span>TO <strong>YONGYEE</strong></span>
               <span>01 JAN 2027 / 00:00 ICT</span>
             </figcaption>
+            <img class="sticker sticker--burst" src="./assets/stickers/burst.webp" alt="" width="420" height="257" decoding="async"><img class="sticker sticker--cat-cap" src="./assets/stickers/cat-cap.webp" alt="" width="619" height="783" decoding="async">
           </figure>
         </div>
         <div class="hero-side-note"><span>01</span><i></i><span>THE NEXT CHAPTER</span></div>
@@ -134,7 +137,7 @@
       </section>
 
       <section class="countdown-section section-pad" id="countdown">
-        <div class="section-kicker reveal"><span>01 / THE MOMENT</span><span>TIME IS MOVING FORWARD</span></div>
+        <div class="section-kicker reveal"><span>อีกนิดเดียว</span><span>นับถอยหลังด้วยกัน</span></div>
         <div class="countdown-layout">
           <div class="section-intro reveal">
             <p class="eyebrow">THE NEW CHAPTER</p>
@@ -166,16 +169,17 @@
       </section>
 
       <section class="archive-section section-pad" id="archive">
-        <div class="section-kicker reveal"><span>02 / THE ARCHIVE</span><span>PERSONAL DATA / 2026</span></div>
+        <div class="section-kicker reveal"><span>สมุดความทรงจำ</span><span>ปี 2026</span></div>
+        <div class="sticker-host"><img class="sticker sticker--camera" src="./assets/stickers/camera.webp" alt="" width="473" height="520" loading="lazy" decoding="async"></div>
         <div class="section-heading-row reveal">
           <div><p class="eyebrow">A YEAR WORTH KEEPING</p><h2>Memory Archive<span class="accent-dot">.</span></h2></div>
           <p class="section-side-copy">Every year leaves something behind.<br>Some moments deserve to stay.</p>
         </div>
         <div class="archive-console reveal">
-          <div class="console-header"><div><span class="status-dot"></span> MEMORY_DATABASE / 2026</div><span id="memory-count">0 ENTRIES</span></div>
+          <div class="console-header"><div><span class="status-dot"></span> ความทรงจำ / 2026</div><span id="memory-count">0 ENTRIES</span></div>
           <div class="archive-empty" id="archive-empty">
             <div class="empty-orbit" aria-hidden="true"><span></span><i></i></div>
-            <p class="mono-label">ARCHIVE READY / WAITING FOR PERSONAL MEMORIES</p>
+            <p class="mono-label">ยังมีหน้าว่างรออยู่</p>
             <h3>บางเรื่องราวไม่จำเป็นต้องยิ่งใหญ่<br>ก็มีความหมายให้จดจำ</h3>
             <p>พื้นที่นี้เว้นไว้สำหรับความทรงจำจริงที่ VELOX อยากเก็บไว้ ไม่มีการสร้างเรื่องราวแทนคุณ</p>
           </div>
@@ -185,7 +189,7 @@
       </section>
 
       <section class="wishes-section section-pad" id="wishes">
-        <div class="section-kicker reveal"><span>03 / GOOD INTENTIONS</span><span>TRANSMITTED WITH CARE</span></div>
+        <div class="section-kicker reveal"><span>คำอวยพร</span><span>แตะอ่านทีละใบ</span></div>
         <div class="section-heading-row reveal">
           <div><p class="eyebrow">A LITTLE UNIVERSE OF WISHES</p><h2>For your becoming<span class="accent-dot">.</span></h2></div>
           <p class="section-side-copy">Things I hope the universe<br>gives you this year.</p>
@@ -195,11 +199,11 @@
       </section>
 
       <section class="letter-section section-pad" id="letter">
-        <div class="section-kicker reveal"><span>04 / PRIVATE TRANSMISSION</span><span>ENCRYPTION: NONE / SINCERITY: FULL</span></div>
+        <div class="section-kicker reveal"><span>จดหมาย</span><span>เขียนจากใจ</span></div>
         <div class="letter-layout">
           <div class="letter-aside reveal"><p class="eyebrow">A MESSAGE, JUST FOR YOU</p><h2>Some words<br>are better<br><em>kept close.</em></h2><div class="letter-meta"><span>FILE NAME</span><strong>LETTER_2027.txt</strong><span>FROM</span><strong>VELOX</strong><span>TO</span><strong>YONGYEE</strong></div></div>
           <div class="letter-module reveal">
-            <div class="letter-module-head"><span><span class="status-dot"></span> PERSONAL_MESSAGE.DAT</span><span>READ WHENEVER YOU'RE READY</span></div>
+            <div class="letter-module-head"><span><span class="status-dot"></span> จดหมายของเธอ</span><span>READ WHENEVER YOU'RE READY</span></div>
             <div class="letter-locked" id="letter-locked">
               <div class="letter-seal" aria-hidden="true">V.</div>
               <p class="eyebrow">PERSONAL MESSAGE DETECTED</p>
@@ -218,7 +222,8 @@
       </section>
 
       <section class="mission-section section-pad" id="mission">
-        <div class="section-kicker reveal"><span>05 / THE ROAD AHEAD</span><span>YEAR 2027 / OPEN POSSIBILITIES</span></div>
+        <div class="section-kicker reveal"><span>ปีหน้า</span><span>อยากลองอะไรก็ได้</span></div>
+        <div class="sticker-host"><img class="sticker sticker--cat-grad" src="./assets/stickers/cat-grad.webp" alt="" width="537" height="626" loading="lazy" decoding="async"></div>
         <div class="section-heading-row reveal">
           <div><p class="eyebrow">FUTURE MISSION CONTROL</p><h2>Make room for wonder<span class="accent-dot">.</span></h2></div>
           <p class="section-side-copy">A new year is another opportunity<br>to build something meaningful.</p>
@@ -230,7 +235,8 @@
       </section>
 
       <section class="surprise-section section-pad" id="surprise">
-        <div class="section-kicker reveal"><span>06 / UNEXPECTED SIGNAL</span><span>THERE IS ONE MORE THING</span></div>
+        <div class="section-kicker reveal"><span>เดี๋ยวก่อน</span><span>ยังมีอีกอย่าง</span></div>
+        <div class="sticker-host"><img class="sticker sticker--bleh" src="./assets/stickers/cat-bleh.webp" alt="" width="480" height="327" loading="lazy" decoding="async"></div>
         <div class="surprise-card reveal">
           <div class="surprise-decoration" aria-hidden="true"><span></span><i></i><b></b></div>
           <div class="surprise-copy" id="surprise-intro">
@@ -340,7 +346,7 @@
       <section class="final-section section-pad" id="final">
         <div class="final-starfield" aria-hidden="true"></div>
         <div class="final-content reveal">
-          <p class="eyebrow"><span class="status-dot"></span> END OF TRANSMISSION</p>
+          <p class="eyebrow"><span class="status-dot"></span> ส่งถึงแล้ว ♡</p>
           <h2>BEGINNING OF<br><em>ANOTHER CHAPTER.</em></h2>
           <div class="final-rule"></div>
           <p class="final-greeting">Happy New Year 2027, <strong>หย่งหยี.</strong></p>
@@ -378,6 +384,7 @@
   </dialog>
 
   <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/scrapbook.js"></script>
   <!-- NEW YEAR 2027 FESTIVAL MODULE: remove this script to uninstall its behavior. -->
   <script type="module" src="./js/new-year-theme.js"></script>
 </body>
