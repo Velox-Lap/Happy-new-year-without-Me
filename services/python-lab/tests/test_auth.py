@@ -106,3 +106,62 @@ def test_websocket_heartbeat_times_out(monkeypatch):
     websocket = FakeWebSocket()
     asyncio.run(_receive_heartbeats(websocket))
     assert websocket.closed == (1001, "Heartbeat timeout")
+
+
+def test_websocket_rejects_session_when_connection_limit_is_reached(monkeypatch):
+    origin = "https://python-lab.example"
+    monkeypatch.setenv("PYTHON_LAB_SIGNING_SECRET", "test-signing-secret-" * 3)
+    monkeypatch.setattr(main_module, "ALLOWED_ORIGINS", {origin})
+    monkeypatch.setattr(main_module, "active_connections", main_module.MAX_CONNECTIONS)
+    token = _issue_token()
+
+    class FakeWebSocket:
+        headers = {
+            "origin": origin,
+            "sec-websocket-protocol": f"python-lab.v1, py-lab.{token}",
+        }
+
+        def __init__(self):
+            self.closed = None
+
+        async def close(self, code, reason):
+            self.closed = (code, reason)
+
+    websocket = FakeWebSocket()
+    asyncio.run(main_module.heart_stream(websocket))
+
+    assert websocket.closed == (
+        1013,
+        "Private Lab is busy. Try again shortly.",
+    )
+    assert main_module.active_connections == main_module.MAX_CONNECTIONS
+
+
+def test_websocket_rejects_unlisted_origin_before_allocating_connection(monkeypatch):
+    allowed_origin = "https://python-lab.example"
+    blocked_origin = "https://blocked.example"
+    monkeypatch.setenv("PYTHON_LAB_SIGNING_SECRET", "test-signing-secret-" * 3)
+    monkeypatch.setattr(main_module, "ALLOWED_ORIGINS", {allowed_origin})
+    monkeypatch.setattr(main_module, "active_connections", 0)
+    token = _issue_token()
+
+    class FakeWebSocket:
+        headers = {
+            "origin": blocked_origin,
+            "sec-websocket-protocol": f"python-lab.v1, py-lab.{token}",
+        }
+
+        def __init__(self):
+            self.closed = None
+
+        async def close(self, code, reason):
+            self.closed = (code, reason)
+
+    websocket = FakeWebSocket()
+    asyncio.run(main_module.heart_stream(websocket))
+
+    assert websocket.closed == (
+        1008,
+        "Private Lab authentication required",
+    )
+    assert main_module.active_connections == 0
