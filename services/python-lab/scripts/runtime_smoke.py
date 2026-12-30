@@ -91,11 +91,11 @@ def main() -> int:
         methods = response_header(headers, "Access-Control-Allow-Methods") or ""
         ok = status in (200, 204) and allow_origin == ALLOWED_ORIGIN and "POST" in methods
         failures += not report(
-            "CORS production origin", ok,
+            "CORS configured preview origin", ok,
             f"HTTP {status}; allow-origin={allow_origin!r}; POST_allowed={'POST' in methods}"
         )
     except Exception as error:
-        failures += not report("CORS production origin", False, str(error))
+        failures += not report("CORS configured preview origin", False, str(error))
 
     try:
         status, headers, _ = request("OPTIONS", "/api/session", origin=BLOCKED_ORIGIN,
