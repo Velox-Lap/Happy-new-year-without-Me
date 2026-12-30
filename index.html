@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="./css/greeting-visual.css">
   <link rel="stylesheet" href="./css/stickers.css">
   <link rel="stylesheet" href="./css/scrapbook.css">
+  <link rel="stylesheet" href="./css/extras.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b12'/%3E%3Cpath d='M32 8 38 26 56 32 38 38 32 56 26 38 8 32 26 26Z' fill='%2359e1ff'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -168,6 +169,23 @@
         </div>
       </section>
 
+      <section class="midnight-section section-pad" id="midnight" hidden aria-live="polite">
+        <div class="midnight-note">
+          <p class="midnight-note__title">00:00 แล้ว! สวัสดีปี 2027 🎉</p>
+          <p>ข้อความลับปลดล็อกแล้ว: ปีใหม่นี้ขอให้เธอยิ้มบ่อย ๆ นอนหลับสบาย และมีเรื่องดี ๆ เข้ามาแบบไม่ต้องรอ</p>
+          <button class="button button--primary" id="midnight-again" type="button">จุดพลุอีกรอบ</button>
+        </div>
+      </section>
+
+      <div class="calendar-wrap section-pad">
+        <p class="play-label">ฉีกปฏิทินดูสิ ↓</p>
+        <div class="calendar">
+          <div class="calendar__page calendar__next"><span>มกราคม 2027</span><strong>1</strong><em>วันแรกของปีใหม่</em></div>
+          <button class="calendar__page calendar__top" id="calendar-tear" type="button" aria-label="ฉีกปฏิทินวันที่ 31 ธันวาคม 2026"><span>ธันวาคม 2026</span><strong>31</strong><em>ลากลง หรือแตะเพื่อฉีก</em></button>
+        </div>
+        <button class="text-button" id="calendar-reset" type="button" hidden>ติดหน้าเดิมกลับ ↺</button>
+      </div>
+
       <section class="archive-section section-pad" id="archive">
         <div class="section-kicker reveal"><span>สมุดความทรงจำ</span><span>ปี 2026</span></div>
         <div class="sticker-host"><img class="sticker sticker--cat-camera" src="./assets/stickers/cat-camera.webp" alt="" width="457" height="418" loading="lazy" decoding="async"><img class="sticker sticker--camera" src="./assets/stickers/camera.webp" alt="" width="473" height="520" loading="lazy" decoding="async"></div>
@@ -244,6 +262,29 @@
         </div>
         <p class="storage-note" id="mission-storage-note" aria-live="polite"></p>
         <div class="mission-bottom"><span class="mono-label">PROGRESS IS PERSONAL — NO DEADLINES ATTACHED</span><button class="text-button" id="reset-missions" type="button">RESET CHECKLIST ↺</button></div>
+      </section>
+
+      <section class="play-section section-pad" id="play">
+        <div class="section-kicker reveal"><span>มาเล่นกัน</span><span>ขูดก่อน แล้วค่อยแต่งรูป</span></div>
+        <div class="play-grid">
+          <div class="scratch">
+            <p class="play-label">ใช้นิ้วขูดแผ่นสีเงิน</p>
+            <div class="scratch__card">
+              <p class="scratch__prize">คูปองปีใหม่ 1 ใบ<br><strong>ขออะไรก็ได้ 1 อย่าง</strong><br>ใช้ได้ตลอดปี 2027</p>
+              <canvas id="scratch-canvas" aria-hidden="true"></canvas>
+            </div>
+            <button class="text-button" id="scratch-reveal" type="button">เปิดเลยไม่ขูด</button>
+          </div>
+          <div class="booth">
+            <p class="play-label">ตู้โพลารอยด์: แตะสติกเกอร์ แล้วลากจัดวาง</p>
+            <canvas id="booth-canvas" width="600" height="720" role="img" aria-label="โพลารอยด์ที่กำลังแต่ง"></canvas>
+            <div class="booth__tray"><button type="button" data-sticker="cat-cap" aria-label="เพิ่มสติกเกอร์แมวหมวกน้ำเงิน"><img src="./assets/stickers/cat-cap.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-point" aria-label="เพิ่มสติกเกอร์แมวชี้หน้า"><img src="./assets/stickers/cat-point.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-camera" aria-label="เพิ่มสติกเกอร์แมวถือกล้อง"><img src="./assets/stickers/cat-camera.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-grad" aria-label="เพิ่มสติกเกอร์แมวรับปริญญา"><img src="./assets/stickers/cat-grad.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-bleh" aria-label="เพิ่มสติกเกอร์แมว bleh"><img src="./assets/stickers/cat-bleh.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-sleep" aria-label="เพิ่มสติกเกอร์แมวหลับ"><img src="./assets/stickers/cat-sleep.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-win" aria-label="เพิ่มสติกเกอร์แมวผู้ชนะ"><img src="./assets/stickers/cat-win.webp" alt="" loading="lazy"></button><button type="button" data-sticker="year-2027" aria-label="เพิ่มสติกเกอร์ตัวเลข 2027"><img src="./assets/stickers/year-2027.webp" alt="" loading="lazy"></button><button type="button" data-sticker="blossom" aria-label="เพิ่มสติกเกอร์ดอกไม้"><img src="./assets/stickers/blossom.webp" alt="" loading="lazy"></button><button type="button" data-sticker="lily-ink" aria-label="เพิ่มสติกเกอร์ลิลลี่"><img src="./assets/stickers/lily-ink.webp" alt="" loading="lazy"></button><button type="button" data-sticker="bang" aria-label="เพิ่มสติกเกอร์ตกใจ"><img src="./assets/stickers/bang.webp" alt="" loading="lazy"></button><button type="button" data-sticker="burst" aria-label="เพิ่มสติกเกอร์ลายขีด"><img src="./assets/stickers/burst.webp" alt="" loading="lazy"></button></div>
+            <div class="booth__actions">
+              <button type="button" id="booth-bigger">ใหญ่ขึ้น</button><button type="button" id="booth-smaller">เล็กลง</button><button type="button" id="booth-turn">หมุน</button><button type="button" id="booth-undo">ลบอันที่เลือก</button>
+              <button class="button button--primary" type="button" id="booth-save">บันทึกรูป</button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="surprise-section section-pad" id="surprise">
@@ -399,6 +440,7 @@
 
   <script type="module" src="./js/main.js"></script>
   <script type="module" src="./js/scrapbook.js"></script>
+  <script type="module" src="./js/extras.js"></script>
   <!-- NEW YEAR 2027 FESTIVAL MODULE: remove this script to uninstall its behavior. -->
   <script type="module" src="./js/new-year-theme.js"></script>
 </body>
