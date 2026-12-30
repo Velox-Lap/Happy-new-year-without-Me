@@ -4,11 +4,17 @@ on:
   pull_request:
     paths:
       - "services/python-lab/**"
+      - "python-lab.html"
+      - "python-lab.css"
+      - "python-lab.js"
       - ".github/workflows/python-lab.yml"
   push:
     branches: [main]
     paths:
       - "services/python-lab/**"
+      - "python-lab.html"
+      - "python-lab.css"
+      - "python-lab.js"
       - ".github/workflows/python-lab.yml"
 
 jobs:
@@ -25,6 +31,8 @@ jobs:
           cache: pip
           cache-dependency-path: services/python-lab/requirements.txt
       - run: pip install -r requirements.txt
+      - name: Check Python Lab frontend JavaScript syntax
+        run: node --check ../../python-lab.js
       - run: pytest -q
       - name: Build Render Docker image
         run: docker build -f services/python-lab/Dockerfile -t python-lab:ci .
