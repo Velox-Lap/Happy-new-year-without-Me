@@ -37,3 +37,17 @@ jobs:
       - name: Build Render Docker image
         run: docker build -f services/python-lab/Dockerfile -t python-lab:ci .
         working-directory: .
+
+  runtime-smoke:
+    name: Render runtime smoke checks (no credentials)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Probe deployed Render API and origin policy
+        env:
+          PYTHON_LAB_API_BASE: https://new-year-exe-python-lab-o0fh.onrender.com
+          PYTHON_LAB_ALLOWED_ORIGIN: https://new-year-exe-2027.vercel.app
+        run: python services/python-lab/scripts/runtime_smoke.py
