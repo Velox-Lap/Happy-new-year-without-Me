@@ -8,7 +8,11 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="NEW YEAR.EXE 2027 — For หย่งหยี">
   <meta property="og:description" content="A personal New Year experience, created by VELOX.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:url" content="https://new-year-exe-2027.vercel.app/">
+  <meta property="og:image" content="https://new-year-exe-2027.vercel.app/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <title>NEW YEAR.EXE 2027 — For หย่งหยี</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +28,7 @@
   <link rel="stylesheet" href="./css/fun.css">
   <link rel="stylesheet" href="./css/motion.css">
   <link rel="stylesheet" href="./css/space.css">
+  <link rel="stylesheet" href="./css/gift.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b12'/%3E%3Cpath d='M32 8 38 26 56 32 38 38 32 56 26 38 8 32 26 26Z' fill='%2359e1ff'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -33,10 +38,11 @@
   <!-- NEW YEAR 2027 FESTIVAL MODULE: pointer-events are disabled in its stylesheet. -->
   <canvas id="ny27-effects" aria-hidden="true" hidden></canvas>
 
-  <section class="boot-screen" id="boot-screen" aria-label="System initialization">
+  <section class="boot-screen" id="boot-screen" aria-label="หน้าเปิดของขวัญ">
     <div class="boot-panel">
-      <div class="boot-mark"><span class="status-dot"></span> VELOX / PERSONAL SYSTEM</div>
-      <p class="eyebrow">INITIALIZATION SEQUENCE // 2027</p>
+      <div class="boot-mark">✉ จาก VELOX</div>
+      <p class="eyebrow">ของขวัญปีใหม่ ถึง หย่งหยี</p>
+      <p class="gift-big">อยู่รอจนถึง<br><strong>เที่ยงคืน</strong>นะ<br><small>แล้วจะได้ดูอะไรเพิ่ม ♡</small></p>
       <p class="boot-title">NEW YEAR<span>.EXE</span></p>
       <div class="terminal-window" aria-live="polite">
         <div class="terminal-top"><span></span><span></span><span></span><b>BOOT_CONSOLE</b></div>
@@ -44,10 +50,10 @@
       </div>
       <div class="boot-progress"><span id="boot-progress"></span></div>
       <div class="boot-footer">
-        <span id="boot-status">PREPARING YOUR EXPERIENCE</span>
-        <button class="text-button" id="skip-boot" type="button">SKIP SEQUENCE ↗</button>
+        <span id="boot-status">กำลังห่อของขวัญ…</span>
+        <button class="text-button" id="skip-boot" type="button">ข้าม ↗</button>
       </div>
-      <button class="button button--primary boot-enter" id="enter-experience" type="button" disabled>INITIALIZE EXPERIENCE <span aria-hidden="true">↗</span></button>
+      <button class="button button--primary boot-enter" id="enter-experience" type="button" disabled>แตะเปิดของขวัญ <span aria-hidden="true">♡</span></button>
     </div>
   </section>
 
@@ -143,6 +149,12 @@
       </section>
 
       <div class="cloud-strip" id="clouds" aria-hidden="true"><span class="cloud cloud--boil"><img src="./assets/stickers/cloud-dots.webp" alt="" loading="lazy"></span><span class="cloud"><img src="./assets/stickers/cloud-dots.webp" alt="" loading="lazy"></span><svg width="0" height="0"><filter id="ink-boil"><feTurbulence id="ink-noise" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="0"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg></div>
+
+      <section class="wait-note section-pad" id="wait-note" aria-label="คำแนะนำ">
+        <p class="wait-note__big">อยู่จนถึง<strong>เที่ยงคืนนะ</strong></p>
+        <p class="wait-note__sub" id="wait-sub">แล้วจะได้ดูอะไรเพิ่ม ♡</p>
+        <p class="wait-note__clock" id="wait-clock" aria-hidden="true"></p>
+      </section>
 
       <div class="scatter section-pad scatter--right flat">
         <svg class="clock" id="clock" viewBox="0 0 400 400" role="img" aria-label="นาฬิกาเลขโรมันซ้อนวง"></svg>
@@ -304,6 +316,10 @@
       <div class="scatter section-pad scatter--left flat">
         <button type="button" class="bloom bloom--rose" id="rose" aria-label="แตะหรือลากให้กุหลาบแตกเป็นช่อง"><canvas width="560" height="560"></canvas></button>
       </div>
+
+      <section class="section-pad" id="reply">
+<div class="fun-card"><h3>ตอบกลับหาคนส่ง</h3><form id="reply-form" class="reply-form"><label for="reply-text">พิมพ์ข้อความถึง VELOX</label><textarea id="reply-text" rows="3" maxlength="300" placeholder="อยากบอกอะไร…"></textarea><button type="submit">ส่งกลับ ♡</button></form><p id="reply-status" aria-live="polite">ข้อความจะส่งผ่านแอปที่เธอเลือกเอง หน้านี้ไม่เก็บไว้</p></div>
+      </section>
 
       <section class="mission-section section-pad" id="mission">
         <div class="section-kicker reveal"><span>ปีหน้า</span><span>อยากลองอะไรก็ได้</span></div>
@@ -475,6 +491,11 @@
 
       <button type="button" class="hands" id="hands"><img src="./assets/stickers/hands.webp" alt="ภาพพิกเซลมือสองข้างยื่นเข้าหากัน" loading="lazy"><span>แตะให้มือถึงกัน</span></button>
 
+      <section class="section-pad" id="secret">
+        <div class="fun-card secret" id="secret-locked"><h3>🔒 ยังเปิดไม่ได้</h3><p>ของชิ้นนี้จะเปิดตอนเที่ยงคืน</p></div>
+        <div class="fun-card secret" id="secret-open" hidden><h3>อยู่จนถึงจริง ๆ ด้วย ♡</h3><img src="./assets/us/cover.webp" alt="รูปคู่ของเรา" loading="lazy"><p>สวัสดีปีใหม่ 2027 นะ ขอบคุณที่อยู่รอจนถึงตอนนี้<br>ขอให้ปีนี้ใจดีกับเธอมาก ๆ</p></div>
+      </section>
+
       <div class="hole" id="hole" aria-hidden="true"><img src="./assets/stickers/blackhole.webp" alt="" loading="lazy"><i></i></div>
 
       <section class="final-section section-pad" id="final"><img class="deco deco-moon" src="./assets/stickers/moon.webp" alt="" width="360" height="364" loading="lazy" decoding="async"><img class="deco deco-city" src="./assets/stickers/skyline.webp" alt="" loading="lazy">
@@ -527,7 +548,12 @@
   <script type="module" src="./js/fun.js"></script>
   <script type="module" src="./js/motion.js"></script>
   <script type="module" src="./js/space.js"></script>
+  <script type="module" src="./js/gift.js"></script>
   <!-- NEW YEAR 2027 FESTIVAL MODULE: remove this script to uninstall its behavior. -->
   <script type="module" src="./js/new-year-theme.js"></script>
+  <div class="quick" id="quick">
+    <div class="quick__sheet" id="quick-sheet" hidden><a href="#letter">จดหมาย</a><a href="#us">รูปเรา</a><a href="#voice">เทปเสียง</a><a href="#jigsaw">เกม</a><a href="#secret">ของตอนเที่ยงคืน</a><button type="button" id="lite-toggle" aria-pressed="false">โหมดเบาเครื่อง: ปิด</button></div>
+    <button type="button" class="quick__open" id="quick-open" aria-expanded="false" aria-controls="quick-sheet">☰ ทางลัด</button>
+  </div>
 </body>
 </html>

@@ -89,6 +89,7 @@ let beat = 0;
 window.setInterval(() => {
   if (document.hidden) return;
   if (visible.has("clock")) tick();
+  if (document.documentElement.classList.contains("lite")) return;
   beat += 1;
   if (!calm && visible.has("mum") && beat % 30 === 0) glitch(4);
   if (burst) {
@@ -116,5 +117,5 @@ sun.onload = () => drawSea(0);
 sun.src = "./assets/stickers/sunset.webp";
 watch.observe(sea);
 if (!calm) window.setInterval(() => {
-  if (!document.hidden && visible.has("sunset") && sun.naturalWidth) drawSea(Date.now());
+  if (!document.hidden && !document.documentElement.classList.contains("lite") && visible.has("sunset") && sun.naturalWidth) drawSea(Date.now());
 }, 80);

@@ -1,4 +1,5 @@
 // Playful sticker interactions: drag them around, tap them for a little surprise.
+import { trick } from "./tricks.js";
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const colors = ["#f4eee1", "#9fc1ff", "#c8412f", "#d8bc82"];
 
@@ -21,14 +22,6 @@ function burst(x, y) {
   }
 }
 
-function flash() {
-  if (calm) return;
-  const light = document.createElement("div");
-  light.className = "flash";
-  document.body.append(light);
-  light.animate([{ opacity: 0.7 }, { opacity: 0 }], { duration: 380 }).onfinish = () => light.remove();
-}
-
 document.querySelectorAll(".sticker").forEach((sticker) => {
   let start = null;
   let offset = { x: 0, y: 0 };
@@ -47,8 +40,7 @@ document.querySelectorAll(".sticker").forEach((sticker) => {
       sticker.classList.remove("is-pop");
       void sticker.offsetWidth;
       sticker.classList.add("is-pop");
-      if (sticker.classList.contains("sticker--camera")) flash();
-      else burst(event.clientX, event.clientY);
+      if (!trick(sticker, event.clientX, event.clientY)) burst(event.clientX, event.clientY);
     }
     start = null;
   });
@@ -110,7 +102,7 @@ restartNapTimer();
 // Tap an empty spot and a flower pops up.
 let flowerCount = 0;
 document.querySelector("main")?.addEventListener("click", (event) => {
-  if (calm || event.target.closest("a, button, input, summary, iframe, img, article, figure, canvas, p, h1, h2, h3, .calendar, .midnight-note, .countdown-card, .archive-console, .letter-module, .surprise-card, .fun-card")) return;
+  if (calm || event.target.closest("a, button, input, summary, iframe, img, article, figure, canvas, p, h1, h2, h3, .calendar, .midnight-note, .countdown-card, .archive-console, .letter-module, .surprise-card, .fun-card, .quick")) return;
   const flower = document.createElement("img");
   flowerCount += 1;
   flower.src = `./assets/stickers/${flowerCount % 2 ? "blossom" : "lily-ink"}.webp`;

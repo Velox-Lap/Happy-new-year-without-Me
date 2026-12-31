@@ -57,7 +57,7 @@ function drawDove() {
 }
 
 if (!calm) window.setInterval(() => {
-  if (document.hidden) return;
+  if (document.hidden || document.documentElement.classList.contains("lite")) return;
   if (visible.has("dove") && cells.length) drawDove();
   if (visible.has("clouds")) noise.setAttribute("seed", String((seed = (seed + 1) % 6)));
 }, 160);
