@@ -71,3 +71,10 @@ lite.addEventListener("click", () => {
   setLite(on);
   try { localStorage.setItem("lite", on ? "1" : "0"); } catch { /* storage blocked */ }
 });
+
+/* Preview links jump straight to the after-midnight part once the gift is opened. */
+if (preview) {
+  const jump = () => window.setTimeout(() => $("#secret").scrollIntoView({ behavior: "instant", block: "start" }), 1200);
+  $("#enter-experience").addEventListener("click", jump);
+  $("#skip-boot").addEventListener("click", jump);
+}
