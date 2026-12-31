@@ -3,11 +3,6 @@ import { SITE_CONFIG } from "./config.js";
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement;
 
-/* Opening the gift also starts the song: the tap allows the browser to play it. */
-$("#enter-experience").addEventListener("click", () => {
-  if ($("#us-player").getAttribute("aria-pressed") !== "true") $("#us-player").click();
-});
-
 /* Countdown under the big note, and the surprise that opens at midnight. */
 const target = Date.parse(SITE_CONFIG.targetISO);
 const preview = ["midnight", "year"].includes(new URLSearchParams(window.location.search).get("preview"));

@@ -239,29 +239,6 @@ $("#booth-save").addEventListener("click", () => {
 draw();
 document.fonts?.ready.then(() => draw());
 
-/* Mixtape: "The Language of Love" by Elen Lackner, loaded only after a tap. */
-const tape = $("#mixtape");
-const player = $("#us-player");
-const song = new Audio();
-song.preload = "none";
-song.src = "./assets/audio/language-of-love.mp3";
-song.volume = 0.6;
-function showPlaying(playing) {
-  tape.setAttribute("aria-pressed", String(playing));
-  player.setAttribute("aria-pressed", String(playing));
-  tape.querySelector("span").textContent = playing ? "กำลังเล่น… กดเพื่อหยุด" : "กดฟังเทปปีใหม่";
-}
-function toggleSong() {
-  if (!song.paused) return song.pause();
-  song.play().catch(() => showPlaying(false));
-}
-song.addEventListener("play", () => { showPlaying(true); document.dispatchEvent(new Event("song-play")); });
-document.addEventListener("voice-play", () => song.pause());
-song.addEventListener("pause", () => showPlaying(false));
-tape.addEventListener("click", toggleSong);
-player.addEventListener("click", toggleSong);
-document.addEventListener("visibilitychange", () => { if (document.hidden) song.pause(); });
-
 /* Fan cat: petals blow across the screen. */
 $("#fan").addEventListener("click", () => {
   if (calm) return;

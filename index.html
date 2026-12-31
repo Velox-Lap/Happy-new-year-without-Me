@@ -166,7 +166,9 @@
           <figure class="us-frame us-frame--guitar"><img class="us-photo" src="./assets/us/bf.webp" alt="รูปเซลฟี่ของเจ้าของเว็บ" loading="lazy"><img class="us-border" src="./assets/stickers/frame-guitar.webp" alt="" loading="lazy" decoding="async"><img class="sticker us-melon" src="./assets/stickers/cat-melon.webp" alt="" loading="lazy" decoding="async"></figure>
         </div>
         <button type="button" class="us-player" id="us-player" aria-label="เล่นหรือหยุดเพลง"><img class="us-player__face" src="./assets/us/cover.webp" alt="" loading="lazy"><img class="us-border" src="./assets/stickers/player.webp" alt="" loading="lazy" decoding="async"></button>
-        <p class="us-credit">เพลง: The Language of Love · Elen Lackner</p>
+        <p class="us-credit">เพลงที่เธอชอบ เลือกฟังได้เลย</p>
+        <div class="song-list" id="song-list"></div>
+        <div class="song-box" id="song-box" hidden></div>
         <div class="us-bits"><button type="button" class="us-slurp" id="us-slurp" aria-label="ป้อนบะหมี่ให้แมว"><img src="./assets/stickers/cat-noodle.webp" alt="" loading="lazy"><span>แตะให้แมวซู้ดบะหมี่</span></button><img class="sticker us-fish" src="./assets/stickers/fish.webp" alt="" loading="lazy" decoding="async"><img class="sticker us-star" src="./assets/stickers/star-collage.webp" alt="" loading="lazy" decoding="async"></div>
       </section>
 
@@ -290,7 +292,7 @@
       <section class="play-section section-pad" id="play">
         <div class="section-kicker reveal"><span>มาเล่นกัน</span><span>ขูดก่อน แล้วค่อยแต่งรูป</span></div>
         <div class="toybox">
-          <button type="button" class="toy" id="mixtape" aria-pressed="false"><img class="deco toy__cat" src="./assets/stickers/cat-music.webp" alt="" width="300" height="310" loading="lazy" decoding="async"><img class="deco toy__main" src="./assets/stickers/cassette.webp" alt="" width="360" height="286" loading="lazy" decoding="async"><span>กดฟังเทปปีใหม่</span></button>
+          <button type="button" class="toy" id="mixtape" aria-pressed="false"><img class="deco toy__cat" src="./assets/stickers/cat-music.webp" alt="" width="300" height="310" loading="lazy" decoding="async"><img class="deco toy__main" src="./assets/stickers/cassette.webp" alt="" width="360" height="286" loading="lazy" decoding="async"><span>กดฟังเพลงของเธอ</span></button>
           <button type="button" class="toy" id="fan"><img class="deco toy__main" src="./assets/stickers/cat-fan.webp" alt="" width="340" height="334" loading="lazy" decoding="async"><span>เปิดพัดลม</span></button>
         </div>
         <div class="play-grid">
@@ -547,6 +549,7 @@
   <script type="module" src="./js/fun.js"></script>
   <script type="module" src="./js/motion.js"></script>
   <script type="module" src="./js/space.js"></script>
+  <script type="module" src="./js/music.js"></script>
   <script type="module" src="./js/sfx.js"></script>
   <script type="module" src="./js/sparkle.js"></script>
   <script type="module" src="./js/gift.js"></script>
