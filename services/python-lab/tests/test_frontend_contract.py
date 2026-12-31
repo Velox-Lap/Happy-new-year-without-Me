@@ -80,7 +80,12 @@ def test_vercel_preview_uses_staging_backend_and_production_keeps_stable_backend
     parser = _page_contract()
     assert parser.api_bases == ["https://new-year-exe-python-lab-o0fh.onrender.com"]
     assert parser.preview_api_bases == ["https://new-year-exe-python-lab-staging.onrender.com"]
-    assert "new-year-exe-2027.vercel.app" in parser.production_hosts
+    expected_production_hosts = {
+        "new-year-exe-2027.vercel.app",
+        "new-year-exe-2027-velox19.vercel.app",
+        "new-year-exe-2027-git-main-velox19.vercel.app",
+    }
+    assert set(parser.production_hosts) == expected_production_hosts
 
     javascript = (ROOT / "python-lab.js").read_text(encoding="utf-8")
     assert "hostname.endsWith(\".vercel.app\")" in javascript

@@ -16,7 +16,7 @@ from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconn
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from .renderer import render_heart_frame
+from .renderer import render_heart_frame, render_kor_guller_frame
 from .sandbox import run_python
 
 SESSION_TTL_SECONDS = 12 * 60 * 60
@@ -153,6 +153,7 @@ async def info():
     return {
         "runtime": "Python 3.11",
         "renderer": "Pygame + NumPy + Pillow",
+        "available_scenes": ["heart", "kor-guller"],
         "mode": "private-realtime-websocket",
         "code_runner": "restricted-python-subset",
         "max_connections": MAX_CONNECTIONS,
@@ -209,6 +210,12 @@ async def heart_stream(websocket: WebSocket):
         await websocket.close(code=1008, reason="Private Lab authentication required")
         return
 
+    query_params = getattr(websocket, "query_params", {})
+    scene = query_params.get("scene", "heart")
+    if scene not in {"heart", "kor-guller"}:
+        await websocket.close(code=1008, reason="Unknown render scene")
+        return
+
     if active_connections >= MAX_CONNECTIONS:
         await websocket.close(code=1013, reason="Private Lab is busy. Try again shortly.")
         return
@@ -225,7 +232,7 @@ async def heart_stream(websocket: WebSocket):
             speed = 0.8
         speed = max(0.1, min(speed, 2.0))
 
-        fps = 8
+        fps = 8 if scene == "heart" else 3
         frame = 0
         angle = 0.0
         interval = 1.0 / fps
@@ -238,10 +245,19 @@ async def heart_stream(websocket: WebSocket):
                 break
             started = time.perf_counter()
             loop = asyncio.get_running_loop()
-            jpeg = await loop.run_in_executor(RENDER_EXECUTOR, render_heart_frame, angle, frame)
+            if scene == "heart":
+                jpeg = await loop.run_in_executor(RENDER_EXECUTOR, render_heart_frame, angle, frame)
+                angle = (angle + 0.035 * speed) % math.tau
+            else:
+                elapsed = time.perf_counter() - connected_at
+                jpeg = await loop.run_in_executor(
+                    RENDER_EXECUTOR,
+                    render_kor_guller_frame,
+                    elapsed,
+                    speed,
+                )
             await websocket.send_bytes(jpeg)
             frame += 1
-            angle = (angle + 0.035 * speed) % math.tau
             next_frame += interval
             await asyncio.sleep(max(0.0, next_frame - time.perf_counter()))
             if time.perf_counter() - started > interval:

@@ -49,5 +49,5 @@ jobs:
       - name: Probe deployed Render API and origin policy
         env:
           PYTHON_LAB_API_BASE: https://new-year-exe-python-lab-staging.onrender.com
-          PYTHON_LAB_ALLOWED_ORIGIN: https://new-year-exe-2027-git-agent-python-labradical-st-212bde-velox19.vercel.app
+          PYTHON_LAB_ALLOWED_ORIGIN: https://new-year-exe-2027-git-feat-kor-guller-procedural-d4b0e2-velox19.vercel.app
         run: python services/python-lab/scripts/runtime_smoke.py

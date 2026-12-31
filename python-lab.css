@@ -135,6 +135,11 @@ button{color:inherit}
 .aside-heading{display:flex;justify-content:space-between;gap:10px;margin-bottom:20px;color:#c3d0dd;font-size:8px;letter-spacing:.12em}
 .aside-heading span:last-child{color:#687c91;font-size:7px}
 .parameter-content{padding:2px 0}
+.scene-control{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.scene-control .range-heading{display:block;margin-bottom:9px}
+.scene-picker{width:100%;padding:10px 11px;border:1px solid var(--line-bright);background:#0b1420;color:#c3d2e0;font-family:"IBM Plex Mono",monospace;font-size:9px;letter-spacing:.02em;outline:none}
+.scene-picker:focus{border-color:var(--cyan)}
+.scene-control .parameter-note{margin-top:10px}
 .range-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#a9b7c7;font-size:8px;letter-spacing:.1em}
 .range-heading output{color:var(--cyan);font-size:11px}
 .velocity-range{width:100%;margin:18px 0 8px;accent-color:var(--cyan);cursor:pointer}
