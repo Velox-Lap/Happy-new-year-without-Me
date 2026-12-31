@@ -239,7 +239,7 @@ function setBootReady() {
   const status = $("#boot-status");
   const progress = $("#boot-progress");
   if (button) button.disabled = false;
-  if (status) status.textContent = "READY / YOUR EXPERIENCE IS WAITING";
+  if (status) status.textContent = "พร้อมแล้ว เปิดได้เลย";
   if (progress) progress.style.width = "100%";
 }
 
@@ -270,7 +270,7 @@ function startBootSequence() {
   const progress = $("#boot-progress");
   if (output) output.replaceChildren();
   if (button) button.disabled = true;
-  if (status) status.textContent = "PREPARING YOUR EXPERIENCE";
+  if (status) status.textContent = "กำลังห่อของขวัญ…";
   if (progress) progress.style.width = "0%";
 
   if (reducedMotion) {
@@ -380,7 +380,7 @@ function initializeMemories() {
   const dialog = $("#memory-dialog");
   const memories = Array.isArray(SITE_CONFIG.memories) ? SITE_CONFIG.memories : [];
 
-  setText("#memory-count", memories.length + (memories.length === 1 ? " ENTRY" : " ENTRIES"));
+  setText("#memory-count", memories.length + " รายการ");
   if (!grid || !empty || memories.length === 0) return;
   empty.hidden = true;
 
@@ -507,7 +507,7 @@ function initializeLetter() {
       copy.textContent = text;
       copy.classList.add("is-complete");
     }
-    if (progress) progress.textContent = "MESSAGE DELIVERED";
+    if (progress) progress.textContent = "อ่านจบแล้ว ♡";
   }
 
   function startTyping() {
@@ -550,7 +550,7 @@ function renderMissions() {
     card.className = "mission-card" + (isComplete ? " is-complete" : "");
 
     const number = document.createElement("small");
-    number.textContent = "MISSION / " + mission.number;
+    number.textContent = "ข้อที่ " + mission.number;
 
     const title = document.createElement("h3");
     title.textContent = mission.title;
@@ -560,14 +560,14 @@ function renderMissions() {
 
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = isComplete ? "MARKED COMPLETE" : mission.action;
+    button.textContent = isComplete ? "ทำแล้ว ✓" : mission.action;
     button.setAttribute("aria-pressed", String(isComplete));
 
     button.addEventListener("click", () => {
       const next = button.getAttribute("aria-pressed") !== "true";
       const saved = storage.setMissionComplete(mission.id, next);
       button.setAttribute("aria-pressed", String(next));
-      button.textContent = next ? "MARKED COMPLETE" : mission.action;
+      button.textContent = next ? "ทำแล้ว ✓" : mission.action;
       card.classList.toggle("is-complete", next);
       button.setAttribute("aria-label", (next ? "Mark incomplete: " : "Mark complete: ") + mission.title);
       if (!saved) setText("#mission-storage-note", "Progress may not persist in this browser.");

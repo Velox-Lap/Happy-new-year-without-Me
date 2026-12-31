@@ -22,3 +22,6 @@ html.lite .cloud-strip,html.lite .crowd,html.lite .walker-cat,html.lite .hero-to
 html.lite .cloud--boil img { filter:none; }
 html.lite .lantern { bottom:55%; }
 .trick { position:fixed; z-index:90; pointer-events:none; line-height:1; white-space:nowrap; color:#ffd76a; font-family:Mali,sans-serif; text-shadow:0 2px 6px rgba(0,0,0,.6); } img.trick { height:auto; }
+.quick__sheet .ny27-theme-toggle { position:static; inset:auto; transform:none; width:100%; justify-content:flex-start; margin:0; }
+html.ny27-off .quick__sheet .ny27-theme-toggle { opacity:1; }
+.quick__sheet { max-height:70vh; overflow:auto; }
