@@ -8,15 +8,28 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="NEW YEAR.EXE 2027 — For หย่งหยี">
   <meta property="og:description" content="A personal New Year experience, created by VELOX.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:url" content="https://new-year-exe-2027.vercel.app/">
+  <meta property="og:image" content="https://new-year-exe-2027.vercel.app/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <title>NEW YEAR.EXE 2027 — For หย่งหยี</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/main.css">
   <!-- NEW YEAR 2027 FESTIVAL MODULE: remove this link to uninstall its styling. -->
   <link rel="stylesheet" href="./css/new-year-2027.css">
   <link rel="stylesheet" href="./css/greeting-visual.css">
+  <link rel="stylesheet" href="./css/stickers.css">
+  <link rel="stylesheet" href="./css/scrapbook.css">
+  <link rel="stylesheet" href="./css/extras.css">
+  <link rel="stylesheet" href="./css/us.css">
+  <link rel="stylesheet" href="./css/fun.css">
+  <link rel="stylesheet" href="./css/motion.css">
+  <link rel="stylesheet" href="./css/space.css">
+  <link rel="stylesheet" href="./css/gift.css">
+  <link rel="stylesheet" href="./css/after.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b12'/%3E%3Cpath d='M32 8 38 26 56 32 38 38 32 56 26 38 8 32 26 26Z' fill='%2359e1ff'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -26,10 +39,11 @@
   <!-- NEW YEAR 2027 FESTIVAL MODULE: pointer-events are disabled in its stylesheet. -->
   <canvas id="ny27-effects" aria-hidden="true" hidden></canvas>
 
-  <section class="boot-screen" id="boot-screen" aria-label="System initialization">
+  <section class="boot-screen" id="boot-screen" aria-label="หน้าเปิดของขวัญ">
     <div class="boot-panel">
-      <div class="boot-mark"><span class="status-dot"></span> VELOX / PERSONAL SYSTEM</div>
-      <p class="eyebrow">INITIALIZATION SEQUENCE // 2027</p>
+      <div class="boot-mark">✉ จาก VELOX</div>
+      <p class="eyebrow">ของขวัญปีใหม่ ถึง หย่งหยี</p>
+      <p class="gift-big">อยู่รอจนถึง<br><strong>เที่ยงคืน</strong>นะ<br><small>แล้วจะได้ดูอะไรเพิ่ม ♡</small></p>
       <p class="boot-title">NEW YEAR<span>.EXE</span></p>
       <div class="terminal-window" aria-live="polite">
         <div class="terminal-top"><span></span><span></span><span></span><b>BOOT_CONSOLE</b></div>
@@ -37,10 +51,10 @@
       </div>
       <div class="boot-progress"><span id="boot-progress"></span></div>
       <div class="boot-footer">
-        <span id="boot-status">PREPARING YOUR EXPERIENCE</span>
-        <button class="text-button" id="skip-boot" type="button">SKIP SEQUENCE ↗</button>
+        <span id="boot-status">กำลังห่อของขวัญ…</span>
+        <button class="text-button" id="skip-boot" type="button">ข้าม ↗</button>
       </div>
-      <button class="button button--primary boot-enter" id="enter-experience" type="button" disabled>INITIALIZE EXPERIENCE <span aria-hidden="true">↗</span></button>
+      <button class="button button--primary boot-enter" id="enter-experience" type="button" disabled>แตะเปิดของขวัญ <span aria-hidden="true">♡</span></button>
     </div>
   </section>
 
@@ -59,14 +73,14 @@
     <header class="site-header">
       <a class="brand" href="#home" aria-label="NEW YEAR.EXE home">
         <span class="brand-symbol">N<span>·</span></span>
-        <span class="brand-name">NEW YEAR<span>.EXE</span><small>PERSONAL EXPERIENCE / 2027</small></span>
+        <span class="brand-name">NEW YEAR<span>.EXE</span><small>ของขวัญปีใหม่ 2027</small></span>
       </a>
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-        <a href="#countdown">COUNTDOWN</a>
-        <a href="#archive">ARCHIVE</a>
-        <a href="#wishes">WISHES</a>
-        <a href="#letter">LETTER</a>
-        <a href="#mission">FUTURE</a>
+        <a href="#us">รูปเรา</a>
+        <a href="#letter">จดหมาย</a>
+        <a href="#wishes">คำอวยพร</a>
+        <a href="#countdown">นับถอยหลัง</a>
+        <a href="#mission">ปีหน้า</a>
       </nav>
       <div class="header-actions">
         <button class="icon-button" id="sound-toggle" type="button" aria-label="Turn sound on" aria-pressed="false" title="Sound off">
@@ -81,20 +95,24 @@
     </header>
 
     <main>
+      
+
       <section class="hero section-pad" id="home">
+        <div class="hero-towers" aria-hidden="true"></div>
         <div class="hero-grid" aria-hidden="true"></div>
         <div class="hero-orbit hero-orbit--one" aria-hidden="true"></div>
         <div class="hero-orbit hero-orbit--two" aria-hidden="true"></div>
         <div class="hero-composition">
           <div class="hero-content">
-            <div class="eyebrow reveal"><span class="eyebrow-line"></span> A PERSONAL NEW YEAR EXPERIENCE <span class="eyebrow-year">NO. 001 / 2027</span></div>
+            <div class="eyebrow reveal"><span class="eyebrow-line"></span> ของขวัญปีใหม่ชิ้นเล็ก ๆ <span class="eyebrow-year">NO. 001 / 2027</span></div>
             <p class="hero-pretitle reveal">A NEW CHAPTER BEGINS.</p>
-            <h1 class="hero-year reveal" aria-label="2027">20<span>2</span>7</h1>
+            <h1 class="hero-year reveal" aria-label="2027"><img class="sticker sticker--year" src="./assets/stickers/year-2027.webp" alt="" width="741" height="398" decoding="async"></h1>
             <div class="hero-message reveal">
               <span class="recipient-tag">TO: <strong id="recipient-name">หย่งหยี</strong></span>
               <h2>Happy New Year<span class="accent-dot">.</span></h2>
               <p class="hero-lead">Another year begins. Even from afar, I wanted to make a little place where this moment could reach you.</p>
               <p class="hero-thai">ถึงปีนี้เราจะไม่ได้อยู่ตรงนั้นด้วยกัน เค้าก็อยากมีอะไรสักอย่างที่ส่งคำอวยพรไปถึงเธอได้ ขอให้ปีใหม่นี้เต็มไปด้วยโอกาส ความสำเร็จ และเรื่องราวดี ๆ</p>
+              <span class="drag-hint">ลองลากหรือแตะสติกเกอร์ดูสิ ↝</span>
               <div class="hero-actions">
                 <a class="button button--primary" href="#countdown">EXPLORE YOUR 2027 <span aria-hidden="true">↘</span></a>
                 <a class="button button--outline" href="./python-lab.html">OPEN PYTHON LAB <span aria-hidden="true">↗</span></a>
@@ -104,8 +122,7 @@
 
           <figure class="hero-visual reveal" aria-label="NEW YEAR.EXE 2027 personal greeting visual">
             <div class="hero-visual__topline">
-              <span>PRIVATE TRANSMISSION / 001</span>
-              <span class="hero-visual__signal"><i aria-hidden="true"></i> SIGNAL DELIVERED</span>
+              <span>♡ การ์ดใบนี้ของเธอ ♡</span>
             </div>
             <div class="hero-visual__frame">
               <img
@@ -123,9 +140,10 @@
               <span>TO <strong>YONGYEE</strong></span>
               <span>01 JAN 2027 / 00:00 ICT</span>
             </figcaption>
+            <img class="sticker sticker--burst" src="./assets/stickers/burst.webp" alt="" width="420" height="257" decoding="async"><img class="sticker sticker--cat-cap" src="./assets/stickers/cat-cap.webp" alt="" width="619" height="783" decoding="async">
           </figure>
         </div>
-        <div class="hero-side-note"><span>01</span><i></i><span>THE NEXT CHAPTER</span></div>
+        <img class="deco deco-sparkle" src="./assets/stickers/sparkle.webp" alt="" width="420" height="559" loading="lazy" decoding="async"><div class="hero-side-note"><span>01</span><i></i><span>THE NEXT CHAPTER</span></div>
         <div class="hero-bottom">
           <div class="live-clock"><span class="live-indicator"></span><span>LIVE // BANGKOK</span><strong id="live-clock">--:--:--</strong></div>
           <a class="scroll-cue" href="#countdown"><span>SCROLL TO BEGIN</span><i></i></a>
@@ -133,12 +151,82 @@
         </div>
       </section>
 
+      <div class="cloud-strip" id="clouds" aria-hidden="true"><span class="cloud cloud--boil"><img src="./assets/stickers/cloud-dots.webp" alt="" loading="lazy"></span><span class="cloud"><img src="./assets/stickers/cloud-dots.webp" alt="" loading="lazy"></span><svg width="0" height="0"><filter id="ink-boil"><feTurbulence id="ink-noise" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="0"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg></div>
+
+      <section class="wait-note section-pad" id="wait-note" aria-label="คำแนะนำ">
+        <p class="wait-note__big">อยู่จนถึง<strong>เที่ยงคืนนะ</strong></p>
+        <p class="wait-note__sub" id="wait-sub">แล้วจะได้ดูอะไรเพิ่ม ♡</p>
+        <p class="wait-note__clock" id="wait-clock" aria-hidden="true"></p>
+      </section>
+
+      <section class="us-section section-pad" id="us">
+        <div class="section-kicker reveal"><span>เราสองคน</span><span>ลากสติกเกอร์เล่นได้</span></div>
+        <div class="us-grid">
+          <figure class="us-frame us-frame--paint"><img class="us-photo" src="./assets/us/gf.webp" alt="รูปแฟนในชุดสีฟ้าหน้าสวนต้นไม้" loading="lazy"><img class="us-border" src="./assets/stickers/frame-paint.webp" alt="" loading="lazy" decoding="async"></figure>
+          <figure class="us-frame us-frame--guitar"><img class="us-photo" src="./assets/us/bf.webp" alt="รูปเซลฟี่ของเจ้าของเว็บ" loading="lazy"><img class="us-border" src="./assets/stickers/frame-guitar.webp" alt="" loading="lazy" decoding="async"><img class="sticker us-melon" src="./assets/stickers/cat-melon.webp" alt="" loading="lazy" decoding="async"></figure>
+        </div>
+        <button type="button" class="us-player" id="us-player" aria-label="เล่นหรือหยุดเพลง"><img class="us-player__face" src="./assets/us/cover.webp" alt="" loading="lazy"><img class="us-border" src="./assets/stickers/player.webp" alt="" loading="lazy" decoding="async"></button>
+        <p class="us-credit">เพลง: The Language of Love · Elen Lackner</p>
+        <div class="us-bits"><button type="button" class="us-slurp" id="us-slurp" aria-label="ป้อนบะหมี่ให้แมว"><img src="./assets/stickers/cat-noodle.webp" alt="" loading="lazy"><span>แตะให้แมวซู้ดบะหมี่</span></button><img class="sticker us-fish" src="./assets/stickers/fish.webp" alt="" loading="lazy" decoding="async"><img class="sticker us-star" src="./assets/stickers/star-collage.webp" alt="" loading="lazy" decoding="async"></div>
+      </section>
+
+      <section class="letter-section section-pad" id="letter">
+        <div class="section-kicker reveal"><span>จดหมาย</span><span>เขียนจากใจ</span></div>
+        <img class="deco deco-clouds" src="./assets/stickers/clouds.webp" alt="" loading="lazy">
+        <div class="letter-layout">
+          <div class="letter-aside reveal"><p class="eyebrow">ข้อความถึงเธอคนเดียว</p><h2>บางคำ<br>อยากเก็บไว้<br><em>ให้เธออ่าน</em></h2><div class="letter-meta"><span>ชื่อไฟล์</span><strong>LETTER_2027.txt</strong><span>FROM</span><strong>VELOX</strong><span>TO</span><strong>YONGYEE</strong></div><img class="sticker sticker--lily-panel" src="./assets/stickers/lily-panel.webp" alt="" width="420" height="830" loading="lazy" decoding="async"></div>
+          <div class="letter-module reveal">
+            <div class="letter-module-head"><span><span class="status-dot"></span> จดหมายของเธอ</span><span>READ WHENEVER YOU'RE READY</span></div>
+            <div class="letter-locked" id="letter-locked">
+              <div class="letter-seal" aria-hidden="true">V.</div>
+              <p class="eyebrow">มีจดหมายถึงเธอ</p>
+              <h3>จดหมายของเธอ</h3>
+              <p>มีข้อความหนึ่งที่อยากส่งให้เธอ ก่อนที่เราจะเริ่มต้นปีใหม่นี้</p>
+              <button class="button button--primary" id="open-letter" type="button">เปิดอ่าน <span aria-hidden="true">↗</span></button>
+            </div>
+            <article class="letter-paper" id="letter-paper" hidden>
+              <div class="letter-paper-top"><span>01 JANUARY 2027</span><span>PERSONAL / PRIVATE</span></div>
+              <div class="letter-copy" id="letter-copy" aria-live="polite"></div>
+              <div class="letter-actions"><button class="text-button" id="skip-letter" type="button">SHOW ALL TEXT ↗</button><span id="letter-progress">READING...</span></div>
+              <div class="letter-signature"><span>WITH CARE,</span><strong>VELOX<span>.</span></strong></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="wishes-section section-pad" id="wishes">
+        <div class="section-kicker reveal"><span>คำอวยพร</span><span>แตะอ่านทีละใบ</span></div>
+        <img class="deco deco-branch" src="./assets/stickers/branch.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+        <div class="section-heading-row reveal">
+          <div><p class="eyebrow">คำอวยพรจากเค้า</p><h2>ขอให้เธอ<span class="accent-dot">.</span></h2></div>
+          <p class="section-side-copy">Things I hope the universe<br>gives you this year.</p>
+        </div>
+        <div class="sticker-host"><img class="sticker sticker--lily-ink" src="./assets/stickers/lily-ink.webp" alt="" width="380" height="362" loading="lazy" decoding="async"></div>
+        <div class="wish-grid" id="wish-grid"></div>
+        <div class="deco-row"><img class="sticker s-md" src="./assets/stickers/lotus.webp" alt="" width="360" height="313" loading="lazy" decoding="async"><img class="deco s-paper" src="./assets/stickers/jellyfish.webp" alt="" width="420" height="438" loading="lazy" decoding="async"><img class="sticker s-sm" src="./assets/stickers/clover.webp" alt="" width="360" height="418" loading="lazy" decoding="async"></div>
+        <div class="fortune">
+          <img class="fortune-arrow" src="./assets/stickers/arrow.webp" alt="" loading="lazy">
+          <img class="pendant" src="./assets/us/pendant.webp" alt="จี้นำโชค" loading="lazy">
+          <button class="fortune-cat" id="fortune-draw" type="button" aria-label="จับเซียมซีปีใหม่ 2027">
+            <img src="./assets/stickers/cat-point.webp" alt="" width="445" height="446" loading="lazy">
+          </button>
+          <p class="fortune-slip" id="fortune-slip" aria-live="polite">แตะแมว แล้วรับคำทำนายปี 2027 ของเธอ</p>
+          <button type="button" class="shake-btn" id="shake-enable">เปิดโหมดเขย่าเสี่ยงคำทำนาย</button>
+        </div>
+        <p class="wish-footnote reveal"><span class="tiny-star">✳</span> เปิดอ่านทีละข้อความ — ไม่มีข้อกำหนดว่าปีนี้เธอต้องเป็นแบบไหน</p>
+      </section>
+
+      <div class="scatter section-pad scatter--right flat">
+        <svg class="clock" id="clock" viewBox="0 0 400 400" role="img" aria-label="นาฬิกาเลขโรมันซ้อนวง"></svg>
+      </div>
+
       <section class="countdown-section section-pad" id="countdown">
-        <div class="section-kicker reveal"><span>01 / THE MOMENT</span><span>TIME IS MOVING FORWARD</span></div>
+        <div class="section-kicker reveal"><span>อีกนิดเดียว</span><span>นับถอยหลังด้วยกัน</span></div>
+        <div class="deco-row"><img class="sticker s-md" src="./assets/stickers/cat-coffee.webp" alt="" width="320" height="267" loading="lazy" decoding="async"><span class="deco-note">รอเที่ยงคืนด้วยกัน</span><img class="deco s-arrow" src="./assets/stickers/brush-arrow.webp" alt="" width="300" height="110" loading="lazy" decoding="async"></div>
         <div class="countdown-layout">
           <div class="section-intro reveal">
-            <p class="eyebrow">THE NEW CHAPTER</p>
-            <h2>One moment.<br><em>A thousand possibilities.</em></h2>
+            <p class="eyebrow">อีกไม่นาน</p>
+            <h2>อีกนิดเดียว<br><em>ก็ปีใหม่แล้ว</em></h2>
             <p>อีกไม่นาน ปฏิทินจะเริ่มต้นหน้าใหม่ และเราจะได้ต้อนรับอีกหนึ่งปีไปพร้อมกับความหวังดีที่ส่งถึงเธอ</p>
             <div class="target-date"><span class="target-dot"></span> TARGET // 01 JAN 2027 · 00:00 (GMT+7)</div>
           </div>
@@ -156,7 +244,7 @@
             <div class="countdown-bottom"><span id="countdown-caption">UNTIL THE FIRST MOMENT OF 2027</span><span class="mono-label">ASIA / BANGKOK</span></div>
             <div class="celebration-panel" id="celebration-panel" hidden>
               <div class="celebration-orb" aria-hidden="true"><span></span></div>
-              <p class="eyebrow">A NEW CHAPTER IS HERE</p>
+              <p class="eyebrow">ถึงแล้วนะ</p>
               <h3>WELCOME TO <span>2027</span></h3>
               <p>ขอให้ปีนี้ใจดีกับเธอ และพาเธอไปพบกับสิ่งดี ๆ ที่รออยู่</p>
               <button class="button button--outline" id="replay-celebration" type="button">REPLAY CELEBRATION ↗</button>
@@ -165,17 +253,119 @@
         </div>
       </section>
 
-      <section class="archive-section section-pad" id="archive">
-        <div class="section-kicker reveal"><span>02 / THE ARCHIVE</span><span>PERSONAL DATA / 2026</span></div>
+      <section class="midnight-section section-pad" id="midnight" hidden aria-live="polite">
+        <div class="midnight-note">
+          <p class="midnight-note__title">00:00 แล้ว! สวัสดีปี 2027 🎉</p>
+          <img class="yay" src="./assets/stickers/cat-yay.webp" alt="">
+          <p>ข้อความลับปลดล็อกแล้ว: ปีใหม่นี้ขอให้เธอยิ้มบ่อย ๆ นอนหลับสบาย และมีเรื่องดี ๆ เข้ามาแบบไม่ต้องรอ</p>
+          <button class="button button--primary" id="midnight-again" type="button">จุดพลุอีกรอบ</button>
+          <a class="button" href="#secret">ดูของหลังเที่ยงคืน ↓</a>
+        </div>
+      </section>
+
+      <section class="section-pad" id="voice">
+<div class="fun-card"><h3>เทปเสียงถึงเธอ</h3><button type="button" class="voice-disc" id="voice-disc" aria-pressed="false" aria-label="เล่นหรือหยุดเสียง"><img src="./assets/stickers/vinyl.webp" alt="" loading="lazy"></button><p id="voice-label" aria-live="polite">แตะแผ่นเสียงเพื่อฟัง</p></div>
+      </section>
+
+      <div class="scatter section-pad scatter--left">
+<div class="fun-card"><h3>ต่อจิ๊กซอว์รูปเรา</h3><p>แตะ 2 ชิ้นเพื่อสลับที่</p><div class="jigsaw" id="jigsaw"></div><p id="jigsaw-message" aria-live="polite" hidden>ต่อครบแล้ว! ปีหน้าขอถ่ายรูปด้วยกันอีกเยอะ ๆ นะ ♡</p><div class="fun-row"><button type="button" id="jigsaw-shuffle">สลับใหม่</button></div></div>
+      </div>
+
+      <div class="calendar-wrap section-pad">
+        <p class="play-label">ฉีกปฏิทินดูสิ ↓</p>
+        <div class="calendar">
+          <div class="calendar__page calendar__next"><span>มกราคม 2027</span><strong>1</strong><em>วันแรกของปีใหม่</em></div>
+          <button class="calendar__page calendar__top" id="calendar-tear" type="button" aria-label="ฉีกปฏิทินวันที่ 31 ธันวาคม 2026"><span>ธันวาคม 2026</span><strong>31</strong><em>ลากลง หรือแตะเพื่อฉีก</em></button>
+        </div>
+        <img class="sticker s-sm" src="./assets/stickers/cat-cry.webp" alt="" width="222" height="254" loading="lazy" decoding="async">
+        <button class="text-button" id="calendar-reset" type="button" hidden>ติดหน้าเดิมกลับ ↺</button>
+      </div>
+
+      <figure class="sunset"><canvas id="sunset" width="480" height="480" role="img" aria-label="พระอาทิตย์ตกน้ำ"></canvas><figcaption>ตะวันดวงสุดท้ายของปี 2026</figcaption></figure>
+
+      <div class="scatter section-pad scatter--left">
+<div class="fun-card"><img class="signals" src="./assets/stickers/signals.webp" alt="" loading="lazy"><h3>เกมงูเก็บหัวใจ</h3><p id="snake-score" aria-live="polite"></p><canvas id="snake-canvas" width="320" height="320" aria-label="กระดานเกมงู"></canvas><div class="snake-pad"><button type="button" data-way="up" aria-label="ขึ้น">▲</button><button type="button" data-way="left" aria-label="ซ้าย">◀</button><button type="button" data-way="down" aria-label="ลง">▼</button><button type="button" data-way="right" aria-label="ขวา">▶</button></div><div class="fun-row"><button type="button" id="snake-start">เริ่มเกม</button></div></div>
+      </div>
+
+      <section class="play-section section-pad" id="play">
+        <div class="section-kicker reveal"><span>มาเล่นกัน</span><span>ขูดก่อน แล้วค่อยแต่งรูป</span></div>
+        <div class="toybox">
+          <button type="button" class="toy" id="mixtape" aria-pressed="false"><img class="deco toy__cat" src="./assets/stickers/cat-music.webp" alt="" width="300" height="310" loading="lazy" decoding="async"><img class="deco toy__main" src="./assets/stickers/cassette.webp" alt="" width="360" height="286" loading="lazy" decoding="async"><span>กดฟังเทปปีใหม่</span></button>
+          <button type="button" class="toy" id="fan"><img class="deco toy__main" src="./assets/stickers/cat-fan.webp" alt="" width="340" height="334" loading="lazy" decoding="async"><span>เปิดพัดลม</span></button>
+        </div>
+        <div class="play-grid">
+          <div class="scratch">
+            <p class="play-label">ใช้นิ้วขูดแผ่นสีเงิน</p>
+            <div class="scratch__card">
+              <p class="scratch__prize">คูปองปีใหม่ 1 ใบ<br><strong>ขออะไรก็ได้ 1 อย่าง</strong><br>ใช้ได้ตลอดปี 2027</p>
+              <canvas id="scratch-canvas" aria-hidden="true"></canvas>
+            </div>
+            <img class="yay" id="scratch-yay" src="./assets/stickers/cat-yay.webp" alt="แมวดีใจ" hidden>
+            <button class="text-button" id="scratch-reveal" type="button">เปิดเลยไม่ขูด</button>
+          </div>
+          <div class="booth">
+            <p class="play-label">ตู้โพลารอยด์: แตะสติกเกอร์ แล้วลากจัดวาง</p>
+            <img class="sticker booth__camera" src="./assets/stickers/camera-blue.webp" alt="" width="360" height="425" loading="lazy" decoding="async">
+            <canvas id="booth-canvas" width="600" height="720" role="img" aria-label="โพลารอยด์ที่กำลังแต่ง"></canvas>
+            <div class="booth__tray"><button type="button" data-sticker="cat-noodle" aria-label="เพิ่มสติกเกอร์แมวกินบะหมี่"><img src="./assets/stickers/cat-noodle.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-music" aria-label="เพิ่มสติกเกอร์ cat-music"><img src="./assets/stickers/cat-music.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-coffee" aria-label="เพิ่มสติกเกอร์ cat-coffee"><img src="./assets/stickers/cat-coffee.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-pixel" aria-label="เพิ่มสติกเกอร์ cat-pixel"><img src="./assets/stickers/cat-pixel.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-yay" aria-label="เพิ่มสติกเกอร์ cat-yay"><img src="./assets/stickers/cat-yay.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-fan" aria-label="เพิ่มสติกเกอร์ cat-fan"><img src="./assets/stickers/cat-fan.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-cry" aria-label="เพิ่มสติกเกอร์ cat-cry"><img src="./assets/stickers/cat-cry.webp" alt="" loading="lazy"></button><button type="button" data-sticker="clover" aria-label="เพิ่มสติกเกอร์ clover"><img src="./assets/stickers/clover.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cassette" aria-label="เพิ่มสติกเกอร์ cassette"><img src="./assets/stickers/cassette.webp" alt="" loading="lazy"></button><button type="button" data-sticker="moon" aria-label="เพิ่มสติกเกอร์ moon"><img src="./assets/stickers/moon.webp" alt="" loading="lazy"></button><button type="button" data-sticker="lotus" aria-label="เพิ่มสติกเกอร์ lotus"><img src="./assets/stickers/lotus.webp" alt="" loading="lazy"></button><button type="button" data-sticker="sparkle" aria-label="เพิ่มสติกเกอร์ sparkle"><img src="./assets/stickers/sparkle.webp" alt="" loading="lazy"></button><button type="button" data-sticker="camera-blue" aria-label="เพิ่มสติกเกอร์ camera-blue"><img src="./assets/stickers/camera-blue.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-cap" aria-label="เพิ่มสติกเกอร์แมวหมวกน้ำเงิน"><img src="./assets/stickers/cat-cap.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-point" aria-label="เพิ่มสติกเกอร์แมวชี้หน้า"><img src="./assets/stickers/cat-point.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-camera" aria-label="เพิ่มสติกเกอร์แมวถือกล้อง"><img src="./assets/stickers/cat-camera.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-grad" aria-label="เพิ่มสติกเกอร์แมวรับปริญญา"><img src="./assets/stickers/cat-grad.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-bleh" aria-label="เพิ่มสติกเกอร์แมว bleh"><img src="./assets/stickers/cat-bleh.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-sleep" aria-label="เพิ่มสติกเกอร์แมวหลับ"><img src="./assets/stickers/cat-sleep.webp" alt="" loading="lazy"></button><button type="button" data-sticker="cat-win" aria-label="เพิ่มสติกเกอร์แมวผู้ชนะ"><img src="./assets/stickers/cat-win.webp" alt="" loading="lazy"></button><button type="button" data-sticker="year-2027" aria-label="เพิ่มสติกเกอร์ตัวเลข 2027"><img src="./assets/stickers/year-2027.webp" alt="" loading="lazy"></button><button type="button" data-sticker="blossom" aria-label="เพิ่มสติกเกอร์ดอกไม้"><img src="./assets/stickers/blossom.webp" alt="" loading="lazy"></button><button type="button" data-sticker="lily-ink" aria-label="เพิ่มสติกเกอร์ลิลลี่"><img src="./assets/stickers/lily-ink.webp" alt="" loading="lazy"></button><button type="button" data-sticker="bang" aria-label="เพิ่มสติกเกอร์ตกใจ"><img src="./assets/stickers/bang.webp" alt="" loading="lazy"></button><button type="button" data-sticker="burst" aria-label="เพิ่มสติกเกอร์ลายขีด"><img src="./assets/stickers/burst.webp" alt="" loading="lazy"></button></div>
+            <div class="booth__actions">
+              <button type="button" id="booth-bigger">ใหญ่ขึ้น</button><button type="button" id="booth-smaller">เล็กลง</button><button type="button" id="booth-turn">หมุน</button><button type="button" id="booth-undo">ลบอันที่เลือก</button>
+              <button class="button button--primary" type="button" id="booth-save">บันทึกรูป</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="scatter section-pad scatter--right flat">
+<div class="fun-card"><h3>วาดเล่นบนรูป</h3><canvas id="paint-canvas" width="600" height="800" aria-label="กระดานวาดรูป"></canvas><div class="fun-row"><button type="button" data-ink="#e8604c" style="background:#e8604c" aria-label="แดง" aria-pressed="true"></button><button type="button" data-ink="#ffd76a" style="background:#ffd76a" aria-label="เหลือง" aria-pressed="false"></button><button type="button" data-ink="#2f6fed" style="background:#2f6fed" aria-label="น้ำเงิน" aria-pressed="false"></button><button type="button" data-ink="#ffffff" style="background:#ffffff" aria-label="ขาว" aria-pressed="false"></button><button type="button" data-ink="#111111" style="background:#111111" aria-label="ดำ" aria-pressed="false"></button></div><div class="fun-row"><button type="button" id="paint-switch">เปลี่ยนรูป</button><button type="button" id="paint-clear">ลบเส้น</button><button type="button" id="paint-save">บันทึกรูป</button></div></div>
+      </div>
+
+      <div class="scatter section-pad scatter--left flat">
+        <button type="button" class="bloom bloom--rose" id="rose" aria-label="แตะหรือลากให้กุหลาบแตกเป็นช่อง"><canvas width="560" height="560"></canvas></button>
+      </div>
+
+      <div class="scatter section-pad scatter--right">
+<figure class="dove" id="dove"><canvas id="dove-canvas" width="600" height="600" role="img" aria-label="นกพิราบวาดด้วยตัวอักษร"></canvas></figure>
+      </div>
+
+      <section class="mission-section section-pad" id="mission">
+        <div class="section-kicker reveal"><span>ปีหน้า</span><span>อยากลองอะไรก็ได้</span></div>
+        <div class="sticker-host"><img class="sticker sticker--cat-grad" src="./assets/stickers/cat-grad.webp" alt="" width="537" height="626" loading="lazy" decoding="async"></div>
         <div class="section-heading-row reveal">
-          <div><p class="eyebrow">A YEAR WORTH KEEPING</p><h2>Memory Archive<span class="accent-dot">.</span></h2></div>
+          <div><p class="eyebrow">ปีหน้าของเธอ</p><h2>เผื่อที่ไว้ให้เรื่องดี ๆ<span class="accent-dot">.</span></h2></div>
+          <p class="section-side-copy">A new year is another opportunity<br>to build something meaningful.</p>
+        </div>
+        <div class="posters"><img class="deco poster poster--vision" src="./assets/stickers/vision.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><img class="deco poster poster--year" src="./assets/stickers/myyear.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></div>
+        <div class="mission-intro reveal"><span class="mission-orbit" aria-hidden="true"></span><p>ไม่จำเป็นต้องมีแผนที่สมบูรณ์ตั้งแต่วันแรก ค่อย ๆ เลือกสิ่งที่อยากลอง แล้วเติบโตไปในจังหวะของตัวเอง</p><span class="mono-label">YOUR YEAR / YOUR PACE</span></div>
+        <div class="mission-grid" id="mission-grid"></div>
+        <div class="victory" id="victory" hidden>
+          <img class="victory__stamp" src="./assets/stickers/success.webp" alt="SUCCESS" loading="lazy">
+          <img class="victory__cat" src="./assets/stickers/cat-win.webp" alt="แมวพูดว่า Nope, I'd win" loading="lazy">
+        </div>
+        <p class="storage-note" id="mission-storage-note" aria-live="polite"></p>
+        <div class="mission-bottom"><span class="mono-label">PROGRESS IS PERSONAL — NO DEADLINES ATTACHED</span><button class="text-button" id="reset-missions" type="button">RESET CHECKLIST ↺</button></div>
+      </section>
+
+      <div class="scatter section-pad scatter--left">
+<div class="geo" id="geo" aria-hidden="true"><img src="./assets/stickers/geometry.webp" alt="" loading="lazy"><img src="./assets/stickers/geometry.webp" alt="" loading="lazy"><img src="./assets/stickers/geometry.webp" alt="" loading="lazy"></div>
+      </div>
+
+      <div class="scatter section-pad scatter--right">
+        <button type="button" class="bloom bloom--mum" id="mum" aria-label="แตะให้ดอกไม้กระตุก"><canvas width="560" height="560"></canvas></button>
+      </div>
+
+      <section hidden class="archive-section section-pad" id="archive">
+        <div class="section-kicker reveal"><span>สมุดความทรงจำ</span><span>ปี 2026</span></div>
+        <div class="sticker-host"><img class="sticker sticker--cat-camera" src="./assets/stickers/cat-camera.webp" alt="" width="457" height="418" loading="lazy" decoding="async"><img class="sticker sticker--camera" src="./assets/stickers/camera.webp" alt="" width="473" height="520" loading="lazy" decoding="async"></div>
+        <div class="section-heading-row reveal">
+          <div><p class="eyebrow">ปีที่อยากเก็บไว้</p><h2>ความทรงจำ<span class="accent-dot">.</span></h2></div>
           <p class="section-side-copy">Every year leaves something behind.<br>Some moments deserve to stay.</p>
         </div>
         <div class="archive-console reveal">
-          <div class="console-header"><div><span class="status-dot"></span> MEMORY_DATABASE / 2026</div><span id="memory-count">0 ENTRIES</span></div>
+          <div class="console-header"><div><span class="status-dot"></span> ความทรงจำ / 2026</div><span id="memory-count">0 รายการ</span></div>
           <div class="archive-empty" id="archive-empty">
             <div class="empty-orbit" aria-hidden="true"><span></span><i></i></div>
-            <p class="mono-label">ARCHIVE READY / WAITING FOR PERSONAL MEMORIES</p>
+            <p class="mono-label">ยังมีหน้าว่างรออยู่</p>
             <h3>บางเรื่องราวไม่จำเป็นต้องยิ่งใหญ่<br>ก็มีความหมายให้จดจำ</h3>
             <p>พื้นที่นี้เว้นไว้สำหรับความทรงจำจริงที่ VELOX อยากเก็บไว้ ไม่มีการสร้างเรื่องราวแทนคุณ</p>
           </div>
@@ -184,58 +374,16 @@
         </div>
       </section>
 
-      <section class="wishes-section section-pad" id="wishes">
-        <div class="section-kicker reveal"><span>03 / GOOD INTENTIONS</span><span>TRANSMITTED WITH CARE</span></div>
-        <div class="section-heading-row reveal">
-          <div><p class="eyebrow">A LITTLE UNIVERSE OF WISHES</p><h2>For your becoming<span class="accent-dot">.</span></h2></div>
-          <p class="section-side-copy">Things I hope the universe<br>gives you this year.</p>
-        </div>
-        <div class="wish-grid" id="wish-grid"></div>
-        <p class="wish-footnote reveal"><span class="tiny-star">✳</span> เปิดอ่านทีละข้อความ — ไม่มีข้อกำหนดว่าปีนี้เธอต้องเป็นแบบไหน</p>
-      </section>
-
-      <section class="letter-section section-pad" id="letter">
-        <div class="section-kicker reveal"><span>04 / PRIVATE TRANSMISSION</span><span>ENCRYPTION: NONE / SINCERITY: FULL</span></div>
-        <div class="letter-layout">
-          <div class="letter-aside reveal"><p class="eyebrow">A MESSAGE, JUST FOR YOU</p><h2>Some words<br>are better<br><em>kept close.</em></h2><div class="letter-meta"><span>FILE NAME</span><strong>LETTER_2027.txt</strong><span>FROM</span><strong>VELOX</strong><span>TO</span><strong>YONGYEE</strong></div></div>
-          <div class="letter-module reveal">
-            <div class="letter-module-head"><span><span class="status-dot"></span> PERSONAL_MESSAGE.DAT</span><span>READ WHENEVER YOU'RE READY</span></div>
-            <div class="letter-locked" id="letter-locked">
-              <div class="letter-seal" aria-hidden="true">V.</div>
-              <p class="eyebrow">PERSONAL MESSAGE DETECTED</p>
-              <h3>A letter for you.</h3>
-              <p>มีข้อความหนึ่งที่อยากส่งให้เธอ ก่อนที่เราจะเริ่มต้นปีใหม่นี้</p>
-              <button class="button button--primary" id="open-letter" type="button">OPEN LETTER <span aria-hidden="true">↗</span></button>
-            </div>
-            <article class="letter-paper" id="letter-paper" hidden>
-              <div class="letter-paper-top"><span>01 JANUARY 2027</span><span>PERSONAL / PRIVATE</span></div>
-              <div class="letter-copy" id="letter-copy" aria-live="polite"></div>
-              <div class="letter-actions"><button class="text-button" id="skip-letter" type="button">SHOW ALL TEXT ↗</button><span id="letter-progress">READING...</span></div>
-              <div class="letter-signature"><span>WITH CARE,</span><strong>VELOX<span>.</span></strong></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="mission-section section-pad" id="mission">
-        <div class="section-kicker reveal"><span>05 / THE ROAD AHEAD</span><span>YEAR 2027 / OPEN POSSIBILITIES</span></div>
-        <div class="section-heading-row reveal">
-          <div><p class="eyebrow">FUTURE MISSION CONTROL</p><h2>Make room for wonder<span class="accent-dot">.</span></h2></div>
-          <p class="section-side-copy">A new year is another opportunity<br>to build something meaningful.</p>
-        </div>
-        <div class="mission-intro reveal"><span class="mission-orbit" aria-hidden="true"></span><p>ไม่จำเป็นต้องมีแผนที่สมบูรณ์ตั้งแต่วันแรก ค่อย ๆ เลือกสิ่งที่อยากลอง แล้วเติบโตไปในจังหวะของตัวเอง</p><span class="mono-label">YOUR YEAR / YOUR PACE</span></div>
-        <div class="mission-grid" id="mission-grid"></div>
-        <p class="storage-note" id="mission-storage-note" aria-live="polite"></p>
-        <div class="mission-bottom"><span class="mono-label">PROGRESS IS PERSONAL — NO DEADLINES ATTACHED</span><button class="text-button" id="reset-missions" type="button">RESET CHECKLIST ↺</button></div>
-      </section>
+      <div class="cloud-strip cloud-strip--stray" aria-hidden="true"><span class="cloud"><img src="./assets/stickers/cloud-dots.webp" alt="" loading="lazy"></span></div>
 
       <section class="surprise-section section-pad" id="surprise">
-        <div class="section-kicker reveal"><span>06 / UNEXPECTED SIGNAL</span><span>THERE IS ONE MORE THING</span></div>
+        <div class="section-kicker reveal"><span>เดี๋ยวก่อน</span><span>ยังมีอีกอย่าง</span></div>
+        <div class="sticker-host"><img class="sticker sticker--bang" src="./assets/stickers/bang.webp" alt="" width="300" height="370" loading="lazy" decoding="async"><img class="sticker sticker--bleh" src="./assets/stickers/cat-bleh.webp" alt="" width="480" height="327" loading="lazy" decoding="async"></div>
         <div class="surprise-card reveal">
           <div class="surprise-decoration" aria-hidden="true"><span></span><i></i><b></b></div>
           <div class="surprise-copy" id="surprise-intro">
-            <p class="eyebrow">A SMALL UNIVERSE</p>
-            <h2>One more thing<span class="accent-dot">.</span></h2>
+            <p class="eyebrow">ยังมีอีก</p>
+            <h2>อีกอย่างหนึ่ง<span class="accent-dot">.</span></h2>
             <p>มีสัญญาณเล็ก ๆ ซ่อนอยู่ในจักรวาลนี้ ลองค้นหาดาวทั้งสามดวง แล้วดูว่ามีข้อความอะไรส่งมาถึงเธอ</p>
             <button class="button button--primary" id="investigate" type="button">INVESTIGATE SIGNAL <span aria-hidden="true">↗</span></button>
           </div>
@@ -337,11 +485,34 @@
         </div>
       </section>
 
-      <section class="final-section section-pad" id="final">
+      <div class="scatter section-pad scatter--right">
+<div class="fun-card"><h3>ปล่อยโคมคำอธิษฐาน</h3><div class="lantern-sky" id="lantern-sky"></div><form class="lantern-form" id="lantern-form"><input id="lantern-wish" maxlength="40" placeholder="พิมพ์คำอธิษฐาน" aria-label="คำอธิษฐาน"><button type="submit">ปล่อยโคม</button></form><p id="lantern-status" aria-live="polite">คำอธิษฐานไม่ถูกส่งหรือบันทึกไว้</p></div>
+      </div>
+
+      <button type="button" class="hands" id="hands"><img src="./assets/stickers/hands.webp" alt="ภาพพิกเซลมือสองข้างยื่นเข้าหากัน" loading="lazy"><span>แตะให้มือถึงกัน</span></button>
+
+      <section class="section-pad" id="secret">
+        <div class="fun-card secret" id="secret-locked"><h3>🔒 ยังเปิดไม่ได้</h3><p>หลังเที่ยงคืนมีของรออยู่: พระอาทิตย์ดวงแรก ซองจดหมาย 12 เดือน และการ์ดของปี 2027</p></div>
+        <div class="fun-card secret" id="secret-open" hidden><h3>อยู่จนถึงจริง ๆ ด้วย ♡</h3><img src="./assets/us/cover.webp" alt="รูปคู่ของเรา" loading="lazy"><p>สวัสดีปีใหม่ 2027 นะ ขอบคุณที่อยู่รอจนถึงตอนนี้<br>ขอให้ปีนี้ใจดีกับเธอมาก ๆ</p></div>
+        <div id="after" hidden>
+          <figure class="sunrise" id="sunrise"><div class="sunrise__sky"><i></i></div><figcaption>พระอาทิตย์ดวงแรกของปี 2027</figcaption></figure>
+          <div class="fun-card"><h3>ซองจดหมาย 12 เดือน</h3><p>เปิดได้เดือนละซอง กลับมาเปิดใหม่ได้ทั้งปี</p><div class="months" id="months"></div><p class="months__letter" id="month-letter" aria-live="polite">แตะซองของเดือนนี้สิ</p></div>
+          <div class="fun-card"><h3>ปีนี้ฉันอยาก…</h3><form class="goals" id="goals-form"><input maxlength="40" placeholder="ข้อ 1" aria-label="เป้าหมายข้อ 1"><input maxlength="40" placeholder="ข้อ 2" aria-label="เป้าหมายข้อ 2"><input maxlength="40" placeholder="ข้อ 3" aria-label="เป้าหมายข้อ 3"><button type="submit">ทำเป็นการ์ดเก็บไว้</button></form><canvas id="goals-card" width="720" height="900" role="img" aria-label="การ์ดเป้าหมายปี 2027" hidden></canvas><p id="goals-status" aria-live="polite">ข้อความไม่ถูกส่งไปไหน</p></div>
+        </div>
+      </section>
+
+      <section class="section-pad" id="reply">
+<div class="fun-card"><h3>ตอบกลับหาคนส่ง</h3><form id="reply-form" class="reply-form"><label for="reply-text">พิมพ์ข้อความถึง VELOX</label><textarea id="reply-text" rows="3" maxlength="300" placeholder="อยากบอกอะไร…"></textarea><button type="submit">ส่งกลับ ♡</button></form><p id="reply-status" aria-live="polite">ข้อความจะส่งผ่านแอปที่เธอเลือกเอง หน้านี้ไม่เก็บไว้</p></div>
+      </section>
+
+      <div class="hole" id="hole" aria-hidden="true"><img src="./assets/stickers/blackhole.webp" alt="" loading="lazy"><i></i></div>
+
+      <section class="final-section section-pad" id="final"><img class="deco deco-moon" src="./assets/stickers/moon.webp" alt="" width="360" height="364" loading="lazy" decoding="async"><img class="deco deco-city" src="./assets/stickers/skyline.webp" alt="" loading="lazy">
         <div class="final-starfield" aria-hidden="true"></div>
+        <img class="sticker sticker--blossom" src="./assets/stickers/blossom.webp" alt="" width="420" height="414" loading="lazy" decoding="async">
         <div class="final-content reveal">
-          <p class="eyebrow"><span class="status-dot"></span> END OF TRANSMISSION</p>
-          <h2>BEGINNING OF<br><em>ANOTHER CHAPTER.</em></h2>
+          <p class="eyebrow"><span class="status-dot"></span> ส่งถึงแล้ว ♡</p>
+          <h2>เริ่มต้น<br><em>บทใหม่ด้วยกัน</em></h2>
           <div class="final-rule"></div>
           <p class="final-greeting">Happy New Year 2027, <strong>หย่งหยี.</strong></p>
           <p class="final-thai">ขอให้ปีนี้เป็นปีที่ดีสำหรับเธอ</p>
@@ -351,20 +522,13 @@
       </section>
     </main>
 
-    <footer class="site-footer"><a class="footer-brand" href="#home">NEW YEAR<span>.EXE</span></a><span>A PERSONAL DIGITAL GIFT / 2027</span><a href="#home">BACK TO TOP ↑</a></footer>
+    <button class="nap-cat" id="nap-cat" type="button" aria-label="ปลุกแมว" hidden><img src="./assets/stickers/cat-sleep.webp" alt=""><span>ZZZ… แตะเพื่อปลุก</span></button>
+    <div class="walker" aria-hidden="true"><img class="deco walker__cat" src="./assets/stickers/cat-pixel.webp" alt="" width="209" height="155" loading="lazy" decoding="async"></div>
+    <div class="crowd" id="crowd" aria-hidden="true"><img src="./assets/stickers/crowd.svg" alt=""></div>
+  <footer class="site-footer"><a class="footer-brand" href="#home">NEW YEAR<span>.EXE</span></a><span>A PERSONAL DIGITAL GIFT / 2027</span><a href="#home">BACK TO TOP ↑</a></footer>
 
     <!-- NEW YEAR 2027 FESTIVAL MODULE: standalone switch; does not modify core controls. -->
-    <button
-      class="ny27-theme-toggle"
-      id="ny27-theme-toggle"
-      type="button"
-      aria-label="ปิดธีมปีใหม่ 2027"
-      aria-pressed="true"
-    >
-      <span class="ny27-theme-toggle__track" aria-hidden="true"><span class="ny27-theme-toggle__knob"></span></span>
-      <span>NEW YEAR THEME</span>
-      <span class="ny27-theme-toggle__state" id="ny27-theme-state">ON</span>
-    </button>
+    
   </div>
 
   <dialog class="memory-dialog" id="memory-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
@@ -378,7 +542,28 @@
   </dialog>
 
   <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/scrapbook.js"></script>
+  <script type="module" src="./js/extras.js"></script>
+  <script type="module" src="./js/fun.js"></script>
+  <script type="module" src="./js/motion.js"></script>
+  <script type="module" src="./js/space.js"></script>
+  <script type="module" src="./js/gift.js"></script>
+  <script type="module" src="./js/after.js"></script>
   <!-- NEW YEAR 2027 FESTIVAL MODULE: remove this script to uninstall its behavior. -->
   <script type="module" src="./js/new-year-theme.js"></script>
+  <div class="quick" id="quick">
+    <div class="quick__sheet" id="quick-sheet" hidden><a href="#letter">จดหมาย</a><a href="#us">รูปเรา</a><a href="#voice">เทปเสียง</a><a href="#jigsaw">เกม</a><a href="#secret">ของตอนเที่ยงคืน</a><button
+      class="ny27-theme-toggle"
+      id="ny27-theme-toggle"
+      type="button"
+      aria-label="ปิดธีมปีใหม่ 2027"
+      aria-pressed="true"
+    >
+      <span class="ny27-theme-toggle__track" aria-hidden="true"><span class="ny27-theme-toggle__knob"></span></span>
+      <span>ธีมปีใหม่</span>
+      <span class="ny27-theme-toggle__state" id="ny27-theme-state">ON</span>
+    </button><button type="button" id="lite-toggle" aria-pressed="false">โหมดเบาเครื่อง: ปิด</button></div>
+    <button type="button" class="quick__open" id="quick-open" aria-expanded="false" aria-controls="quick-sheet">☰ ทางลัด</button>
+  </div>
 </body>
 </html>

@@ -1,0 +1,90 @@
+/* Handmade scrapbook layer. Remove this link and js/scrapbook.js to restore the previous look. */
+:root { --paper: #f4eee1; --ink: #17274a; --berry: #c8412f; --hand: "Mali", "IBM Plex Sans Thai", cursive; }
+
+/* quieter backdrop: paper grain instead of glows and orbits */
+.ambient, #particle-canvas, .hero-grid, .hero-orbit, .hero-side-note, .hero-coordinates, .mission-orbit, .surprise-decoration { display: none !important; }
+body { background: #101b33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.countdown-section, .wishes-section, .letter-section, .final-section { background: none; }
+
+/* handwriting */
+.section-intro h2, .section-heading-row h2, .letter-aside h2, .surprise-copy h2, .final-content h2, .hero-message h2,
+.wish-card h3, .mission-card h3, .letter-locked h3, .surprise-reveal h3, .archive-empty h3, .hero-thai, .letter-copy, .section-side-copy { font-family: var(--hand); letter-spacing: 0; font-style: normal; }
+.section-intro h2 em, .letter-aside h2 em, .final-content h2 em { font-family: var(--hand); color: #9fc1ff; }
+.eyebrow, .section-kicker { font-family: var(--hand); letter-spacing: .02em; text-transform: none; font-size: 13px; }
+.section-kicker { border: 0; }
+.section-kicker span { background: rgba(244, 238, 225, .86); color: var(--ink); padding: 4px 14px; transform: rotate(-1.5deg); clip-path: polygon(2% 8%, 100% 0, 97% 100%, 0 90%); }
+.section-kicker span + span { transform: rotate(1.2deg); background: rgba(159, 193, 255, .9); }
+
+/* paper pieces */
+.countdown-card, .archive-console, .wish-card, .letter-module, .mission-card, .mission-intro {
+  --white: #17274a; --muted: #4a5570; --cyan: #1f4fa8; --line: rgba(23, 39, 74, .2); --gold: #8a5a12; --text-muted-strong: #56607a;
+  background: var(--paper); color: var(--ink); border: 0; border-radius: 4px; box-shadow: 4px 8px 0 rgba(0, 0, 0, .28); position: relative;
+}
+.countdown-card::before { display: block; content: ""; width: 120px; height: 26px; top: -12px; left: calc(50% - 60px); right: auto; opacity: 1; background: rgba(159, 193, 255, .75); transform: rotate(-3deg); }
+.countdown-card { overflow: visible; }
+.letter-module::before, .archive-console::before, .mission-intro::before { content: ""; position: absolute; width: 110px; height: 25px; top: -12px; left: 24px; background: rgba(216, 188, 130, .8); transform: rotate(-4deg); }
+.time-unit strong { font-family: var(--hand); }
+.time-unit span, .countdown-bottom, .console-header, .console-footer, .letter-module-head, .letter-module-head > span:first-child, .letter-paper-top, .letter-actions { color: #56607a; }
+.letter-copy, .mission-intro p { color: #26345a; }
+.letter-signature strong, .letter-signature strong span { color: var(--ink); }
+.memory-grid { background: var(--line); }
+.memory-card, .memory-card:hover { background: var(--paper); color: var(--ink); }
+
+.wish-card:nth-child(3n+1), .mission-card:nth-child(odd) { rotate: -1.4deg; }
+.wish-card:nth-child(3n+2), .mission-card:nth-child(even) { rotate: 1.1deg; }
+.wish-card:nth-child(even) { background: #dce8ff; }
+.wish-card:hover, .wish-card[aria-expanded="true"] { background: #fff6cf; rotate: 0deg; }
+.mission-card.is-complete { background: #dff0d8; }
+
+/* denim patch with stitching */
+.surprise-card { background: #1c3566; border: 2px dashed rgba(244, 238, 225, .55); outline: 10px solid #1c3566; border-radius: 10px; }
+.surprise-card::before { display: none; }
+
+/* buttons feel pressable */
+.button { border-radius: 999px; font-family: var(--hand); font-size: 13px; letter-spacing: 0; }
+.button--primary, .button--primary:hover { background: var(--paper); color: var(--ink); box-shadow: 0 5px 0 var(--berry); }
+.button--primary:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--berry); }
+
+/* greeting card becomes a polaroid */
+.hero-visual__frame { background: #fff; border: 0; padding: 12px 12px 40px; rotate: 1.8deg; box-shadow: 6px 12px 0 rgba(0, 0, 0, .3); transition: rotate .35s ease; }
+.hero-visual__frame:hover { rotate: 0deg; }
+.hero-visual__serial { display: none; }
+.hero-visual__topline { justify-content: center; font-family: var(--hand); font-size: 13px; letter-spacing: 0; }
+
+/* playful stickers */
+.sticker { pointer-events: auto; cursor: grab; touch-action: none; }
+.sticker:active { cursor: grabbing; }
+.sticker.is-pop { animation: pop .45s ease !important; }
+@keyframes pop { 40% { scale: 1.18; } 70% { scale: .94; } }
+.confetto { position: fixed; z-index: 30; pointer-events: none; font: 22px var(--hand); }
+.flash { position: fixed; inset: 0; z-index: 29; pointer-events: none; background: #fff; }
+.drag-hint { display: block; margin: 8px 0 18px; font: 13px var(--hand); color: #9fc1ff; rotate: -3deg; }
+
+/* custom pixel pointer (mouse users only) */
+@media (pointer: fine) { body { cursor: url("../assets/stickers/cursor.png") 1 1, auto; } }
+
+.sticker--lily-panel { width: min(70%, 190px); margin: 40px auto 0; rotate: -3deg; }
+.sticker--cat-camera { width: clamp(100px, 14vw, 180px); margin-right: auto; rotate: -5deg; }
+.sticker--bang { width: clamp(56px, 7vw, 95px); margin-right: auto; align-self: center; rotate: -10deg; }
+.sticker--lily-ink { width: clamp(90px, 11vw, 150px); rotate: 14deg; }
+.final-section .sticker--blossom { position: absolute; z-index: 1; width: clamp(100px, 18vw, 240px); left: 2%; top: 4%; rotate: -12deg; }
+
+.fortune { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin-top: 56px; }
+.fortune-arrow { width: 80px; rotate: 38deg; }
+.fortune-cat { border: 0; background: none; padding: 0; cursor: pointer; }
+.fortune-cat img { display: block; width: clamp(130px, 18vw, 190px); height: auto; }
+.fortune-cat.is-shaking { animation: shake .5s ease; }
+@keyframes shake { 25% { rotate: -9deg; } 50% { rotate: 8deg; } 75% { rotate: -5deg; } }
+.fortune-slip { background: var(--paper); color: var(--ink); font: 16px/1.8 var(--hand); padding: 20px 28px; max-width: 320px; margin: 0; rotate: 2deg; box-shadow: 4px 8px 0 rgba(0, 0, 0, .28); border-top: 6px solid var(--berry); }
+
+.victory { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; margin-top: 34px; }
+.victory__stamp { width: min(80%, 360px); rotate: -7deg; box-shadow: 4px 8px 0 rgba(0, 0, 0, .28); animation: stamp .45s ease-out; }
+.victory__cat { width: min(60%, 200px); }
+@keyframes stamp { from { scale: 2.2; opacity: 0; } }
+
+.nap-cat { position: fixed; z-index: 12; left: 14px; bottom: 14px; border: 0; background: none; padding: 0; cursor: pointer; font: 12px var(--hand); color: var(--paper); }
+.nap-cat img { display: block; width: clamp(92px, 14vw, 150px); }
+
+.sprout { position: absolute; z-index: 2; width: 58px; pointer-events: none; translate: -50% -50%; }
+@media (prefers-reduced-motion: reduce) { .victory__stamp, .fortune-cat.is-shaking { animation: none; } }
+.sticker-host:has(.sticker--lily-ink) { margin-bottom: 14px; }

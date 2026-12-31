@@ -1,0 +1,35 @@
+.hero { isolation:isolate; }
+.hero-towers { position:absolute; inset:0 0 auto; height:clamp(230px,42vw,480px); z-index:-1; pointer-events:none; background:url('../assets/stickers/towers.webp') bottom center / cover no-repeat, linear-gradient(#5d8be0,#a9c8ff); opacity:.5; mask-image:linear-gradient(#000 70%,transparent); }
+.fun-card { max-width:520px; margin:0 auto 48px; padding:22px; background:#fffaf0; color:#17274a; text-align:center; box-shadow:0 10px 24px rgba(0,0,0,.25); }
+.fun-card h3 { margin:0 0 14px; font-family:Mali,sans-serif; }
+.fun-card canvas { display:block; width:100%; height:auto; touch-action:none; }
+.fun-row { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:12px; }
+.fun-row button,.lantern-form button,.shake-btn { min-height:44px; padding:8px 14px; border:2px solid #17274a; border-radius:10px; background:#fff; color:#17274a; font:inherit; cursor:pointer; }
+.voice-disc { display:block; width:min(72vw,300px); margin:0 auto; padding:0; border:0; background:none; cursor:pointer; }
+.voice-disc img { display:block; width:100%; height:auto; border-radius:50%; animation:spin 4s linear infinite paused; }
+.voice-disc[aria-pressed="true"] img { animation-play-state:running; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.jigsaw { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3px; }
+.jigsaw button { aspect-ratio:1; border:0; padding:0; background:url('../assets/us/cover.webp') 0 0 / 300% 300%; cursor:pointer; opacity:1; }
+.jigsaw button.is-picked { outline:4px solid #e8604c; outline-offset:-4px; }
+.jigsaw.is-solved { gap:0; }
+.signals { display:block; width:100%; height:auto; margin:-22px -22px 16px; width:calc(100% + 44px); }
+.snake-pad { display:grid; grid-template-columns:repeat(3,64px); justify-content:center; gap:6px; margin-top:12px; }
+.snake-pad button { height:48px; border:2px solid #17274a; border-radius:10px; background:#fff; color:#17274a; font-size:20px; cursor:pointer; touch-action:manipulation; }
+.snake-pad [data-way="up"] { grid-column:2; } .snake-pad [data-way="left"] { grid-column:1; } .snake-pad [data-way="down"] { grid-column:2; } .snake-pad [data-way="right"] { grid-column:3; }
+[data-ink] { width:44px; }
+[data-ink][aria-pressed="true"] { box-shadow:0 0 0 4px #ffd76a; }
+.lantern-sky { position:relative; height:320px; overflow:hidden; background:url('../assets/stickers/towers.webp') bottom / 100% auto no-repeat, linear-gradient(#081433,#2b4a8c); }
+.lantern { position:absolute; bottom:4%; width:110px; min-height:88px; display:grid; place-items:center; padding:8px; border-radius:45% 45% 18% 18%; background:radial-gradient(circle at 50% 75%,#fff3b0,#ff9d47); box-shadow:0 0 28px #ffb75e; color:#4a2200; font-size:13px; overflow-wrap:anywhere; animation:rise 7s ease-in forwards; }
+@keyframes rise { 80% { opacity:1; } to { bottom:105%; opacity:0; } }
+.lantern-form { display:flex; gap:8px; margin-top:12px; }
+.lantern-form input { flex:1; min-width:0; padding:8px 12px; border:2px solid #17274a; border-radius:10px; font:inherit; font-size:16px; }
+.pendant { display:block; width:96px; height:auto; margin:0 auto 8px; border-radius:50%; aspect-ratio:1; object-fit:cover; object-position:50% 70%; transform-origin:50% 0; animation:swing 3s ease-in-out infinite alternate; }
+@keyframes swing { from { transform:rotate(-6deg); } to { transform:rotate(6deg); } }
+.hands { display:block; position:relative; width:min(100% - 32px,720px); margin:32px auto; padding:0; border:0; background:#05060a; cursor:pointer; }
+.hands img { display:block; width:100%; height:auto; }
+.hands::after { content:"✦"; position:absolute; left:51%; top:50%; translate:-50% -50%; color:#ffd76a; font-size:clamp(34px,8vw,72px); text-shadow:0 0 24px #ffd76a; opacity:0; transition:opacity .4s; }
+.hands span { display:block; padding:10px; color:#f4eee1; font-size:14px; }
+.hands.is-touching::after { opacity:1; }
+@media (prefers-reduced-motion:reduce) { .pendant,.voice-disc img,.lantern { animation:none; } }
+.fun-card .lantern-form input { background:#fff; color:#17274a; }
