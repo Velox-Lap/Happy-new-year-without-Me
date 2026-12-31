@@ -113,8 +113,10 @@ const tricks = {
 };
 
 export function trick(sticker, x, y) {
-  if (calm) return true;
   const name = (sticker.getAttribute("src") || "").split("/").pop().replace(".webp", "");
+  // The fan button has its own sound, so only stickers announce themselves here.
+  if (name !== "cat-fan") document.dispatchEvent(new CustomEvent("sticker-trick", { detail: name }));
+  if (calm) return true;
   if (!tricks[name]) return false;
   tricks[name](sticker, x, y);
   return true;
