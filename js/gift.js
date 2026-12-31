@@ -10,13 +10,15 @@ $("#enter-experience").addEventListener("click", () => {
 
 /* Countdown under the big note, and the surprise that opens at midnight. */
 const target = Date.parse(SITE_CONFIG.targetISO);
-const preview = new URLSearchParams(window.location.search).get("preview") === "midnight";
+const preview = ["midnight", "year"].includes(new URLSearchParams(window.location.search).get("preview"));
 let timer = 0;
 function watchMidnight() {
   const left = target - Date.now();
   if (preview || left <= 0) {
     $("#secret-locked").hidden = true;
     $("#secret-open").hidden = false;
+    $("#after").hidden = false;
+    document.dispatchEvent(new Event("after-midnight"));
     $("#wait-sub").textContent = "เที่ยงคืนแล้ว! เลื่อนลงไปดูของที่ซ่อนไว้ได้เลย ↓";
     $("#wait-clock").textContent = "";
     window.clearInterval(timer);

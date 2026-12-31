@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="./css/motion.css">
   <link rel="stylesheet" href="./css/space.css">
   <link rel="stylesheet" href="./css/gift.css">
+  <link rel="stylesheet" href="./css/after.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080b12'/%3E%3Cpath d='M32 8 38 26 56 32 38 38 32 56 26 38 8 32 26 26Z' fill='%2359e1ff'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -258,6 +259,7 @@
           <img class="yay" src="./assets/stickers/cat-yay.webp" alt="">
           <p>ข้อความลับปลดล็อกแล้ว: ปีใหม่นี้ขอให้เธอยิ้มบ่อย ๆ นอนหลับสบาย และมีเรื่องดี ๆ เข้ามาแบบไม่ต้องรอ</p>
           <button class="button button--primary" id="midnight-again" type="button">จุดพลุอีกรอบ</button>
+          <a class="button" href="#secret">ดูของหลังเที่ยงคืน ↓</a>
         </div>
       </section>
 
@@ -352,7 +354,7 @@
         <button type="button" class="bloom bloom--mum" id="mum" aria-label="แตะให้ดอกไม้กระตุก"><canvas width="560" height="560"></canvas></button>
       </div>
 
-      <section class="archive-section section-pad" id="archive">
+      <section hidden class="archive-section section-pad" id="archive">
         <div class="section-kicker reveal"><span>สมุดความทรงจำ</span><span>ปี 2026</span></div>
         <div class="sticker-host"><img class="sticker sticker--cat-camera" src="./assets/stickers/cat-camera.webp" alt="" width="457" height="418" loading="lazy" decoding="async"><img class="sticker sticker--camera" src="./assets/stickers/camera.webp" alt="" width="473" height="520" loading="lazy" decoding="async"></div>
         <div class="section-heading-row reveal">
@@ -490,8 +492,13 @@
       <button type="button" class="hands" id="hands"><img src="./assets/stickers/hands.webp" alt="ภาพพิกเซลมือสองข้างยื่นเข้าหากัน" loading="lazy"><span>แตะให้มือถึงกัน</span></button>
 
       <section class="section-pad" id="secret">
-        <div class="fun-card secret" id="secret-locked"><h3>🔒 ยังเปิดไม่ได้</h3><p>ของชิ้นนี้จะเปิดตอนเที่ยงคืน</p></div>
+        <div class="fun-card secret" id="secret-locked"><h3>🔒 ยังเปิดไม่ได้</h3><p>หลังเที่ยงคืนมีของรออยู่: พระอาทิตย์ดวงแรก ซองจดหมาย 12 เดือน และการ์ดของปี 2027</p></div>
         <div class="fun-card secret" id="secret-open" hidden><h3>อยู่จนถึงจริง ๆ ด้วย ♡</h3><img src="./assets/us/cover.webp" alt="รูปคู่ของเรา" loading="lazy"><p>สวัสดีปีใหม่ 2027 นะ ขอบคุณที่อยู่รอจนถึงตอนนี้<br>ขอให้ปีนี้ใจดีกับเธอมาก ๆ</p></div>
+        <div id="after" hidden>
+          <figure class="sunrise" id="sunrise"><div class="sunrise__sky"><i></i></div><figcaption>พระอาทิตย์ดวงแรกของปี 2027</figcaption></figure>
+          <div class="fun-card"><h3>ซองจดหมาย 12 เดือน</h3><p>เปิดได้เดือนละซอง กลับมาเปิดใหม่ได้ทั้งปี</p><div class="months" id="months"></div><p class="months__letter" id="month-letter" aria-live="polite">แตะซองของเดือนนี้สิ</p></div>
+          <div class="fun-card"><h3>ปีนี้ฉันอยาก…</h3><form class="goals" id="goals-form"><input maxlength="40" placeholder="ข้อ 1" aria-label="เป้าหมายข้อ 1"><input maxlength="40" placeholder="ข้อ 2" aria-label="เป้าหมายข้อ 2"><input maxlength="40" placeholder="ข้อ 3" aria-label="เป้าหมายข้อ 3"><button type="submit">ทำเป็นการ์ดเก็บไว้</button></form><canvas id="goals-card" width="720" height="900" role="img" aria-label="การ์ดเป้าหมายปี 2027" hidden></canvas><p id="goals-status" aria-live="polite">ข้อความไม่ถูกส่งไปไหน</p></div>
+        </div>
       </section>
 
       <section class="section-pad" id="reply">
@@ -541,6 +548,7 @@
   <script type="module" src="./js/motion.js"></script>
   <script type="module" src="./js/space.js"></script>
   <script type="module" src="./js/gift.js"></script>
+  <script type="module" src="./js/after.js"></script>
   <!-- NEW YEAR 2027 FESTIVAL MODULE: remove this script to uninstall its behavior. -->
   <script type="module" src="./js/new-year-theme.js"></script>
   <div class="quick" id="quick">
